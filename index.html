@@ -1,159 +1,3799 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KAIROX RUSH - Updating</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>KAIROX RUSH BETA 2.1</title>
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+*{box-sizing:border-box}
+body{margin:0;overflow:hidden;background:#080414;color:white;font-family:Arial;touch-action:pan-y}
+canvas{display:block;width:100%;height:100%;touch-action:none}
+button{border:1px solid #bd75ff55;border-radius:12px;padding:13px 18px;background:linear-gradient(135deg,#bd00ff,#6200ff);color:white;font-weight:900;cursor:pointer;box-shadow:0 0 18px #9b00ff55;transition:.2s}
+button:hover{filter:brightness(1.25);transform:translateY(-2px)}
+button:active{transform:scale(.96)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.hidden{display:none!important}
+.screen{position:fixed;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;text-align:center;padding:15px;background:radial-gradient(ellipse at center,#57008caa,#080414f5)}
+.panel{width:min(470px,100%);max-height:92vh;overflow:auto;background:#130b22ee;border:1px solid #a34aff;border-radius:20px;padding:23px;box-shadow:0 0 40px #8b00ff66;backdrop-filter:blur(15px)}
+#menu{background:radial-gradient(ellipse at 50% 40%,#8500d977,transparent 65%),linear-gradient(135deg,#080414,#1b0730)}
+.logo{font-size:clamp(50px,12vw,85px);font-weight:1000;font-style:italic;text-shadow:0 0 15px #b000ff,0 0 45px #8500ff;margin:0}
+@keyframes logoPulse{0%,100%{text-shadow:0 0 15px #b000ff,0 0 45px #8500ff}50%{text-shadow:0 0 22px #d151ff,0 0 58px #8500ff}}
+.logo{animation:logoPulse 4s ease-in-out infinite}
+.screen:not(.hidden){animation:screenIn .24s ease-out}
+@keyframes screenIn{from{opacity:0;transform:scale(.99)}to{opacity:1;transform:scale(1)}}
+.subtitle{letter-spacing:4px;color:#d4a0ff;margin:8px 0 18px;font-size:12px}
+.menuContent{width:min(420px,100%)}
+.menuContent{max-height:92vh;overflow-y:auto;padding:8px}
+.menuButtons{display:flex;flex-direction:column;gap:10px}
+.menuButtons button{width:100%;padding:14px}
+.secondary{background:#ffffff12;border:1px solid #a34aff77;box-shadow:none}
+.coins{display:inline-block;padding:10px 20px;border-radius:30px;background:#ffffff14;color:#ffe77a;margin:10px}
+.menuStats{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;color:#d4a0ff;font-size:12px;margin:10px 0}
+.menuStats span{padding:7px 10px;border:1px solid #a34aff44;border-radius:10px;background:#ffffff0b}
+.shopGrid,.upgradeGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.skin,.upgradeCard{background:#ffffff0b;border:1px solid #ffffff25;border-radius:13px;padding:12px}
+.skin{transition:.2s}
+.skin:hover{transform:translateY(-2px);background:#ffffff12}
+.skinColor{width:45px;height:45px;border-radius:50%;margin:0 auto 10px;box-shadow:0 0 20px currentColor}
+.skin button{font-size:12px;padding:9px;width:100%;margin-top:8px}
+.skinPreview{display:grid;grid-template-columns:minmax(110px,38%) 1fr;align-items:center;gap:14px;padding:10px;margin:12px 0;background:#080414;border:1px solid #a34aff66;border-radius:14px;text-align:left}
+#skinPreview{display:block;width:100%;height:190px}
+.previewDetails{font-size:13px;color:#d4a0ff}
+.rarityLabel{font-size:10px;font-weight:900;letter-spacing:1px;text-transform:uppercase}
+.upgradeCard{text-align:left}
+.upgradeCard h3{margin:0 0 6px}
+.upgradeCard p{font-size:12px;color:#c5afd8;min-height:35px}
+.upgradeCard button{width:100%;padding:9px;font-size:11px}
+.missionSection{text-align:left;margin:14px 0}
+.missionCard{padding:12px;margin:9px 0;border:1px solid #a34aff44;border-radius:12px;background:#ffffff08}
+.missionCard h3{margin:0 0 6px}
+.missionProgress{height:7px;border-radius:5px;background:#ffffff16;overflow:hidden;margin:8px 0}
+.missionProgress span{display:block;height:100%;background:linear-gradient(90deg,#9b35ff,#45dfff)}
+.achievementBadge{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.achievementBadge small{color:#bda8d0}
+.weeklyEvent{padding:13px;border:1px solid #ffe77a77;border-radius:13px;background:linear-gradient(135deg,#b46a1022,#ffffff08);text-align:left}
+.topTabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:18px 0}
+.topTabs button{padding:10px 4px;font-size:10px}
+#hud{position:fixed;z-index:3;top:10px;left:10px;right:10px;display:none;gap:7px;flex-wrap:wrap;pointer-events:none}
+#hud div{background:#10051ddd;padding:9px;border:1px solid #a34aff44;border-radius:9px;font-weight:bold;font-size:13px}
+#controls{position:fixed;z-index:4;bottom:15px;left:0;right:0;display:none;justify-content:center;gap:8px}
+#controls button{padding:15px;min-width:60px}
+#soundButton{position:fixed;z-index:9;right:12px;top:12px;font-size:12px;padding:10px}
+#gameMenuButton{display:none;position:fixed;z-index:8;top:58px;right:12px;padding:10px 15px;font-size:12px}
+#timer{position:fixed;z-index:3;top:60px;left:12px;background:#10051ddd;padding:9px 12px;border-radius:9px;font-weight:bold;display:none}
+#worldBanner{position:fixed;z-index:7;top:22%;left:50%;transform:translateX(-50%);padding:15px 25px;border:1px solid #fff8;border-radius:16px;background:#10051ddd;text-align:center;font-size:clamp(22px,6vw,38px);font-weight:900;letter-spacing:4px;text-shadow:0 0 18px currentColor;pointer-events:none;white-space:nowrap;animation:cityIntro 5s ease-out forwards}
+#worldBanner.hidden{animation:none}
+@keyframes cityIntro{0%{opacity:0;transform:translate(-50%,-18px) scale(.92)}12%{opacity:1;transform:translate(-50%,0) scale(1)}82%{opacity:1;transform:translate(-50%,0) scale(1)}100%{opacity:0;transform:translate(-50%,-8px) scale(1.02)}}
+#worldBanner small{display:block;font-size:12px;letter-spacing:2px;margin-top:8px;color:white}
+.deviceChoices{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.deviceCard{background:#ffffff0b;border:1px solid #a34aff77;border-radius:16px;padding:20px 8px;cursor:pointer}
+.deviceIcon{font-size:42px}
+.supportLink{display:block;text-decoration:none;margin:12px 0}
+.supportLink button{width:100%}
+input{outline:none}
+.topTabs{display:flex;gap:8px;margin:18px 0}
+.topTabs button{flex:1;padding:12px 8px;font-size:12px}
+.topEntry{display:flex;align-items:center;gap:10px;text-align:left;background:#ffffff0b;border:1px solid #a34aff44;border-radius:12px;padding:12px;margin:9px 0}
+.topRank{font-size:21px;font-weight:900;color:#d7a0ff;min-width:35px}
+.topDetails{flex:1;min-width:0}
+.topDetails b{display:block;overflow-wrap:anywhere}
+.topDetails small{color:#c5afd8}
+.topValue{font-weight:bold;color:#ffe77a;white-space:nowrap}
+.topEmpty{color:#bda8d0;padding:25px 5px}
+.musicInfo{color:#d4a0ff;font-size:13px}
+.musicPlayer{width:100%;margin:15px 0;padding:16px;background:#ffffff0b;border:1px solid #a34aff77;border-radius:15px}
+.musicPlayer audio{width:100%;margin-top:12px}
+.musicPlayer input[type=range]{width:100%;accent-color:#b000ff}
+.musicControls{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.musicControls button{padding:10px}
+#musicCode,#ownerCode{width:100%;padding:13px;margin:12px 0;border-radius:10px;border:1px solid #a34aff;background:#21112f;color:white;text-align:center}
+#musicStatus,#musicLockMessage,#ownerStatus{color:#d4a0ff;font-size:13px;min-height:20px}
+.musicDivider{border:0;border-top:1px solid #a34aff55;margin:18px 0}
+#powerHud{position:fixed;top:110px;left:12px;z-index:3;display:none;max-width:calc(100vw - 24px);background:#10051ddd;border:1px solid #bd75ff;padding:9px 12px;border-radius:10px;font-size:12px;font-weight:bold;line-height:1.4}
+#missionHud{position:fixed;top:155px;left:12px;z-index:3;display:none;max-width:calc(100vw - 24px);background:#10051ddd;border:1px solid #ffe77a66;padding:9px 12px;border-radius:10px;font-size:12px;line-height:1.4}
+#toast{position:fixed;z-index:20;top:20%;left:50%;transform:translateX(-50%);padding:12px 20px;border-radius:12px;background:#180729ee;border:1px solid #bd75ff;color:white;font-weight:bold;display:none;text-align:center}
+#pauseButton{position:fixed;z-index:8;top:58px;right:90px;display:none;padding:10px;font-size:12px}
+#ownerAdminButton{
+position:fixed;
+z-index:15;
+top:105px;
+right:12px;
+display:none;
+padding:10px 14px;
+font-size:12px;
+border-color:#ffe77a;
+background:linear-gradient(135deg,#ffb300,#ff6a00);
+box-shadow:0 0 22px #ffb30066;
 }
-
-body {
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    overflow: hidden;
-    font-family: Arial, sans-serif;
-    color: white;
-    background:
-        radial-gradient(circle at center, #102b55 0%, #07152d 40%, #020711 100%);
+#ownerAdminPanel{
+position:fixed;
+z-index:16;
+top:150px;
+right:12px;
+width:min(320px,calc(100vw - 24px));
+max-height:70vh;
+overflow:auto;
+background:#10051df5;
+border:1px solid #ffe77a;
+border-radius:18px;
+padding:16px;
+box-shadow:0 0 35px #ffb30055;
+backdrop-filter:blur(16px);
+display:none;
 }
-
-body::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background:
-        linear-gradient(rgba(20,130,255,.07) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(20,130,255,.07) 1px, transparent 1px);
-    background-size: 45px 45px;
-    transform: perspective(500px) rotateX(55deg) scale(1.8);
-    animation: grid 8s linear infinite;
+#ownerAdminPanel h2{
+margin:0 0 5px;
+color:#ffe77a;
+font-size:21px;
 }
-
-@keyframes grid {
-    from { background-position: 0 0; }
-    to { background-position: 0 45px; }
+.ownerBadge{
+display:inline-block;
+padding:5px 9px;
+border-radius:20px;
+background:#ffe77a18;
+border:1px solid #ffe77a55;
+color:#ffe77a;
+font-size:10px;
+font-weight:900;
+margin-bottom:10px;
 }
-
-.container {
-    position: relative;
-    z-index: 2;
-    width: min(90%, 650px);
-    padding: 50px 30px;
-    text-align: center;
-    background: rgba(5, 15, 35, .78);
-    border: 1px solid rgba(40,145,255,.4);
-    border-radius: 22px;
-    box-shadow: 0 0 70px rgba(0,110,255,.2);
-    backdrop-filter: blur(15px);
+.ownerAdminRow{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:7px;
+margin:8px 0;
 }
-
-.logo {
-    font-size: clamp(35px, 8vw, 65px);
-    font-weight: 900;
-    letter-spacing: 5px;
-    color: #fff;
-    text-shadow: 0 0 25px #168bff;
+.ownerAdminRow button{
+padding:10px 7px;
+font-size:11px;
 }
-
-.logo span {
-    color: #168bff;
+.ownerAdminPanelClose{
+background:#ffffff12;
+border:1px solid #ffffff22;
+box-shadow:none;
 }
-
-.status {
-    display: inline-block;
-    margin: 28px 0 18px;
-    padding: 9px 18px;
-    border: 1px solid #168bff;
-    border-radius: 30px;
-    color: #56b4ff;
-    font-size: 12px;
-    font-weight: bold;
-    letter-spacing: 3px;
-    animation: pulse 1.8s infinite;
+.ownerState{
+padding:10px;
+margin:10px 0;
+border-radius:11px;
+background:#ffffff08;
+border:1px solid #ffffff16;
+font-size:11px;
+line-height:1.5;
+text-align:left;
 }
-
-@keyframes pulse {
-    50% { box-shadow: 0 0 20px rgba(22,139,255,.5); }
-}
-
-h2 {
-    font-size: clamp(22px, 5vw, 34px);
-    margin-bottom: 15px;
-}
-
-.description {
-    color: #9db4d4;
-    line-height: 1.7;
-    font-size: 15px;
-}
-
-.loader {
-    width: 100%;
-    height: 7px;
-    margin: 35px 0 15px;
-    border-radius: 20px;
-    background: #142744;
-    overflow: hidden;
-}
-
-.loader::after {
-    content: "";
-    display: block;
-    width: 35%;
-    height: 100%;
-    background: linear-gradient(90deg, #0874ff, #65caff);
-    border-radius: 20px;
-    animation: loading 2s ease-in-out infinite;
-}
-
-@keyframes loading {
-    0% { transform: translateX(-110%); }
-    100% { transform: translateX(310%); }
-}
-
-.loading-text {
-    color: #62baff;
-    font-size: 12px;
-    letter-spacing: 3px;
-}
-
-.footer {
-    margin-top: 38px;
-    color: #526985;
-    font-size: 11px;
-    letter-spacing: 2px;
+#revivePanel{z-index:12;background:radial-gradient(ellipse at center,#805000bb,#080414f5)}
+#revivePanel .panel{border:1px solid #ffcf45;box-shadow:0 0 40px #ffb70066}
+.reviveIcon{font-size:65px;margin:10px;filter:drop-shadow(0 0 15px #ffcf45)}
+.revivePrice{color:#ffe77a;font-size:28px;font-weight:1000;margin:18px}
+.reviveProtectionText{color:#75f5ff;font-size:12px}
+#reviveCountdown{color:#ffe77a;font-size:23px;font-weight:900;margin:15px 0}
+#reviveCostMessage{color:#ff9999;font-size:13px;min-height:18px}
+.settingsBox{background:#ffffff0b;border:1px solid #a34aff55;border-radius:15px;padding:16px;margin:14px 0;text-align:left}
+.settingsBox h3{margin-top:0;color:#d9a1ff}
+.settingRow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:16px 0}
+.settingRow label{font-weight:bold}
+.settingRow input[type=range]{width:52%;accent-color:#b000ff}
+.volumeValue{min-width:45px;text-align:right;color:#ffe77a;font-weight:bold}
+.toggleButton{width:100%;margin-top:8px}
+.settingsHint{font-size:12px;color:#bda8d0;text-align:center}
+.coinFlash{position:fixed;z-index:9;pointer-events:none;font-size:22px;font-weight:1000;color:#ffe77a;text-shadow:0 0 15px #ffb700;animation:coinFloat .7s ease-out forwards}
+@keyframes coinFloat{0%{opacity:1;transform:translate(-50%,0) scale(.7)}100%{opacity:0;transform:translate(-50%,-55px) scale(1.25)}}
+@media(prefers-reduced-motion:reduce){.logo,.screen:not(.hidden){animation:none}}
+body.mobile-mode #controls{bottom:max(15px,env(safe-area-inset-bottom))}
+body.mobile-mode #controls button{padding:17px 14px;font-size:15px;min-width:65px}
+@media(max-width:600px){
+ .panel{padding:17px}
+ .deviceChoices{gap:7px}
+ .deviceCard{padding:15px 5px}
+ #worldBanner{font-size:21px;white-space:normal;width:90%;letter-spacing:2px}
+ #missionHud{top:145px}
+ .settingRow{flex-wrap:wrap}
+ .settingRow input[type=range]{width:100%}
+ #ownerAdminPanel{top:145px;right:8px}
+ #ownerAdminButton{right:8px}
 }
 </style>
 </head>
 <body>
 
-<div class="container">
-    <div class="logo">KAIROX <span>RUSH</span></div>
+<button id="soundButton" onclick="toggleSound()">🔊 SON ON</button>
+<button id="gameMenuButton" onclick="showMenu()">🏠 MENU</button>
+<button id="pauseButton" onclick="togglePause()">⏸ PAUSE</button>
+<button id="ownerAdminButton" onclick="toggleOwnerAdminPanel()">👑 ADMIN</button>
 
-    <div class="status">● GAME UPDATE IN PROGRESS</div>
+<div id="ownerAdminPanel">
+<h2>👑 KAIROX ADMIN</h2>
+<div class="ownerBadge">OWNER MODE ACTIVÉ</div>
 
-    <h2>We're making things better.</h2>
-
-    <p class="description">
-        KAIROX RUSH is currently undergoing a major update.<br>
-        New features, improvements and exciting content are coming soon.<br><br>
-        Thank you for your patience!
-    </p>
-
-    <div class="loader"></div>
-    <div class="loading-text">UPDATING GAME...</div>
-
-    <div class="footer">
-        KAIROX RUSH © 2026 — SEE YOU SOON
-    </div>
+<div class="ownerState" id="ownerState">
+⚡ Vitesse : x1<br>
+🪙 Pièces : x1<br>
+🛡️ Protection : OFF<br>
+🌎 Monde : 1
 </div>
 
+<div class="ownerAdminRow">
+<button onclick="ownerToggleSpeed()">⚡ VITESSE x2</button>
+<button onclick="ownerToggleCoins()">🪙 PIÈCES x2</button>
+</div>
+
+<div class="ownerAdminRow">
+<button onclick="ownerToggleGod()">🛡️ GOD MODE</button>
+<button onclick="ownerClearObjects()">🧹 CLEAR</button>
+</div>
+
+<div class="ownerAdminRow">
+<button onclick="ownerAddCoins()">💰 +1000</button>
+<button onclick="ownerResetPowers()">🔄 RESET</button>
+</div>
+
+<hr class="musicDivider">
+
+<p style="font-size:11px;color:#bda8d0;margin:7px 0">TÉLÉPORTATION</p>
+
+<div class="ownerAdminRow">
+<button onclick="ownerTeleportWorld(0)">🌆 MONDE 1</button>
+<button onclick="ownerTeleportWorld(1)">🌸 MONDE 2</button>
+</div>
+
+<div class="ownerAdminRow">
+<button onclick="ownerTeleportWorld(2)">☀️ MONDE 3</button>
+<button onclick="ownerTeleportWorld(3)">🌑 MONDE 4</button>
+</div>
+
+<div class="ownerAdminRow">
+<button onclick="ownerTeleportWorld(4)">✨ MONDE 5</button>
+<button class="ownerAdminPanelClose" onclick="toggleOwnerAdminPanel()">FERMER</button>
+</div>
+</div>
+
+<div id="worldBanner" class="hidden"></div>
+<div id="timer">⏱️ 00:00</div>
+<div id="powerHud">⚡ AUCUN BONUS</div>
+<div id="missionHud">🎯 MISSION</div>
+<div id="toast"></div>
+
+<div id="welcome" class="screen hidden"><div class="panel">
+<h1 class="logo">KAIROX</h1><h2 style="color:#d7a0ff">RUSH 2.0</h2>
+<p>Bienvenue dans la nouvelle version !</p>
+<input id="pseudoInput" maxlength="16" placeholder="Ton pseudo..." style="width:100%;padding:14px;border-radius:10px;border:1px solid #a34aff;background:#21112f;color:white;font-size:17px;margin:12px 0">
+<p id="pseudoMessage"></p>
+<button onclick="savePseudo()">CONFIRMER</button>
+</div></div>
+
+<div id="deviceChoice" class="screen hidden"><div class="panel">
+<h1 class="logo" style="font-size:48px">KAIROX</h1>
+<h2 style="color:#d7a0ff">CHOISIS TON APPAREIL</h2>
+<div class="deviceChoices">
+<div class="deviceCard" onclick="selectDevice('pc')"><div class="deviceIcon">🖥️</div><h3>PC</h3><p>Clavier et souris</p><button>CHOISIR</button></div>
+<div class="deviceCard" onclick="selectDevice('mobile')"><div class="deviceIcon">📱</div><h3>MOBILE</h3><p>Commandes tactiles</p><button>CHOISIR</button></div>
+</div>
+<button class="secondary" onclick="showMenu()">RETOUR</button>
+</div></div>
+
+<div id="menu" class="screen hidden"><div class="menuContent">
+<h1 class="logo">KAIROX</h1>
+<div style="font-size:29px;letter-spacing:8px;color:#d9a1ff;font-weight:900">RUSH</div>
+<p class="subtitle">BETA 2.1 • RUN • JUMP • SURVIVE</p>
+<h3>👤 <span id="playerName">Joueur</span></h3>
+<div class="coins">🪙 <span id="menuCoins">0</span> PIÈCES</div>
+<div class="menuStats">
+<span>📏 <b id="menuDistance">0 m</b></span>
+<span>⭐ <b id="menuBestScore">0</b></span>
+<span>🏁 <b id="menuWins">0</b></span>
+<span>🎮 <b id="menuRuns">0</b></span>
+<span>🪙 <b id="menuLifetimeCoins">0</b></span>
+<span>💰 <b id="menuMostCoins">0</b></span>
+</div>
+<div class="menuButtons">
+<button onclick="startTutorial()">▶ JOUER</button>
+<button id="hardModeButton" class="secondary" onclick="toggleHardMode()">🔒 MODE DIFFICILE</button>
+<button id="dailyRewardButton" class="secondary" onclick="claimDailyReward()">🎁 RÉCOMPENSE DU JOUR</button>
+<button class="secondary" onclick="showTop()">🏆 TOP 10</button>
+<button class="secondary" onclick="showShop()">🛍️ BOUTIQUE</button>
+<button class="secondary" onclick="showMissions()">🎯 MISSIONS</button>
+<button class="secondary" onclick="showMusic()">🎵 KAIROX MUSIC</button>
+<button class="secondary" onclick="showSettings()">⚙️ PARAMÈTRES</button>
+<button class="secondary" onclick="showHow()">❔ COMMENT JOUER</button>
+<button class="secondary" onclick="showSupport()">🛟 SUPPORT</button>
+<button class="secondary" onclick="changeDevice()">📱 APPAREIL</button>
+</div>
+<p style="color:#bda8d0;font-size:12px;margin-top:16px">KAIROX RUSH • VERSION 2.1</p>
+</div></div>
+
+<div id="settings" class="screen hidden"><div class="panel">
+<h2>⚙️ PARAMÈTRES</h2>
+<div class="settingsBox">
+<h3>🎵 MUSIQUE</h3>
+<div class="settingRow">
+<label>Volume musique</label>
+<input id="settingsMusicVolume" type="range" min="0" max="1" step=".01" value="1">
+<span class="volumeValue" id="settingsMusicValue">100%</span>
+</div>
+<div class="settingRow">
+<label>Volume effets</label>
+<input id="settingsSfxVolume" type="range" min="0" max="1" step=".01" value="1">
+<span class="volumeValue" id="settingsSfxValue">100%</span>
+</div>
+<button id="settingsMuteButton" class="toggleButton" onclick="toggleSound()">🔊 SON ACTIVÉ</button>
+</div>
+<div class="settingsBox">
+<h3>💾 SAUVEGARDE</h3>
+<p class="settingsHint">Progression, achats, records et paramètres sont sauvegardés sur cet appareil. Aucun serveur de sauvegarde n'est configuré.</p>
+</div>
+<button class="secondary" onclick="showMenu()">RETOUR</button>
+</div></div>
+
+<div id="topPanel" class="screen hidden"><div class="panel">
+<h2>🏆 TOP 10 KAIROX</h2>
+<div class="topTabs">
+<button id="topCoinsTab" onclick="showTopCategory('coins')">🪙 PIÈCES</button>
+<button class="secondary" id="topScoreTab" onclick="showTopCategory('score')">⭐ SCORE</button>
+<button class="secondary" id="topDistanceTab" onclick="showTopCategory('distance')">📏 DIST.</button>
+<button class="secondary" id="topRunsTab" onclick="showTopCategory('runs')">🏁 RUNS</button>
+<button class="secondary" id="topTimeTab" onclick="showTopCategory('time')">⏱️ TEMPS</button>
+</div>
+<div id="topList"></div>
+<p style="font-size:12px;color:#bda8d0">Classement local à cet appareil. Un classement mondial nécessite un serveur en ligne.</p>
+<button class="secondary" onclick="showMenu()">RETOUR</button>
+</div></div>
+
+<div id="shop" class="screen hidden"><div class="panel">
+<h2>🛍️ BOUTIQUE</h2>
+<div class="coins">🪙 <span id="shopCoins">0</span></div>
+<h3>APERÇU 3D</h3>
+<div class="skinPreview">
+<canvas id="skinPreview"></canvas>
+<div class="previewDetails"><strong id="previewSkinName">Kairox violet</strong><p id="previewSkinInfo">Choisis un skin pour le voir en 3D.</p></div>
+</div>
+<h3>SKINS & INVENTAIRE</h3>
+<div class="shopGrid" id="skinGrid"></div>
+<h3>AMÉLIORATIONS</h3>
+<p class="settingsHint">Les niveaux achetés restent actifs entre les parties.</p>
+<div class="upgradeGrid" id="upgradeGrid"></div>
+<button class="secondary" onclick="showMenu()">RETOUR</button>
+</div></div>
+
+<div id="missions" class="screen hidden"><div class="panel">
+<h2>🎯 MISSIONS</h2>
+<div class="missionSection"><h3>📅 QUOTIDIENNES</h3><div id="dailyMissionList"></div></div>
+<div class="missionSection"><h3>🗓️ HEBDOMADAIRES</h3><div id="weeklyMissionList"></div></div>
+<div id="weeklyEventPanel" class="weeklyEvent"></div>
+<div class="missionSection"><h3>🏅 PROGRESSION & BADGES</h3><div id="missionList"></div></div>
+<div class="missionSection"><h3>🎖️ SUCCÈS</h3><div id="achievementList"></div></div>
+<button class="secondary" onclick="showMenu()">RETOUR</button>
+</div></div>
+
+<div id="how" class="screen hidden"><div class="panel">
+<h2>COMMENT JOUER ?</h2>
+<p>⬅️ ➡️ : changer de voie</p>
+<p>W / ESPACE / ↑ : sauter</p>
+<p>↓ : glisser</p>
+<p>🪙 Ramasse les pièces.</p>
+<p>🧲 Aimant : attire les pièces.</p>
+<p>🛡️ Bouclier : protège d'une collision.</p>
+<p>⚡ Boost : augmente temporairement la vitesse.</p>
+<p>🪙 Multiplicateur : double les pièces ramassées.</p>
+<p>Survis aux 5 mondes de 3 minutes !</p>
+<button onclick="showMenu()">RETOUR</button>
+</div></div>
+
+<div id="support" class="screen hidden"><div class="panel">
+<h2>🛟 SUPPORT KAIROX</h2>
+<a class="supportLink" href="https://discord.gg/sYYptVGMp" target="_blank" rel="noopener"><button>💬 DISCORD</button></a>
+<a class="supportLink" href="https://www.roblox.com/communities/60820106/Kairox-Game" target="_blank" rel="noopener"><button>🎮 GROUPE ROBLOX</button></a>
+<button class="secondary" onclick="showMenu()">RETOUR</button>
+</div></div>
+
+<div id="musicPanel" class="screen hidden"><div class="panel">
+<h2>🔐 KAIROX MUSIC</h2>
+<p class="musicInfo">ACCÈS PRIVÉ • KAIROX RUSH</p>
+
+<div class="musicPlayer" id="musicLock">
+<h3>🔒 ACCÈS AU LECTEUR</h3>
+<input id="musicCode" type="password" placeholder="CODE SECRET" autocomplete="off">
+<button onclick="unlockKairoxMusic()">DÉVERROUILLER</button>
+<p id="musicLockMessage"></p>
+</div>
+
+<div class="musicPlayer hidden" id="musicPlayer">
+<h3>🎧 MUSIC LARP FOR MASKO</h3>
+<audio id="kairoxTrack" preload="metadata" loop><source src="./uhq.mp3" type="audio/mpeg"></audio>
+<div class="musicControls">
+<button onclick="playKairoxMusic()">▶ LIRE</button>
+<button class="secondary" onclick="pauseKairoxMusic()">⏸ PAUSE</button>
+<button class="secondary" onclick="stopKairoxMusic()">⏹ STOP</button>
+</div>
+<label>VOLUME LOCAL</label>
+<input id="musicVolume" type="range" min="0" max="1" step=".01" value="1">
+
+<hr class="musicDivider">
+
+<h3>🇫🇷 FRENCH CONNECTION</h3>
+<audio id="frenchTrack" preload="metadata" loop><source src="./TIMAR%20-%20FRENCH%20CONNEXION%20PART.3.mp3" type="audio/mpeg"></audio>
+<div class="musicControls">
+<button onclick="playFrenchMusic()">▶ LIRE</button>
+<button class="secondary" onclick="pauseFrenchMusic()">⏸ PAUSE</button>
+<button class="secondary" onclick="stopFrenchMusic()">⏹ STOP</button>
+</div>
+<label>VOLUME LOCAL</label>
+<input id="frenchVolume" type="range" min="0" max="1" step=".01" value="1">
+
+<p id="musicStatus">Lecteur prêt.</p>
+</div>
+
+<hr class="musicDivider">
+
+<!-- OWNER ACCESS -->
+<div class="musicPlayer" id="ownerAccess">
+<h3 style="color:#ffe77a">👑 OWNER ACCESS</h3>
+<p class="musicInfo">ZONE PRIVÉE • ACCÈS PROPRIÉTAIRE</p>
+
+<div id="ownerLock">
+<p style="font-size:12px;color:#bda8d0">
+Entre le code Owner pour débloquer les commandes administrateur.
+</p>
+
+<input id="ownerCode" type="password" placeholder="OWNER CODE" autocomplete="off">
+
+<button onclick="unlockOwner()">👑 DÉVERROUILLER OWNER</button>
+
+<p id="ownerStatus"></p>
+</div>
+
+<div id="ownerUnlocked" class="hidden">
+<div class="ownerBadge">👑 OWNER UNLOCKED</div>
+<p style="font-size:12px;color:#bda8d0">
+Le bouton ADMIN apparaîtra pendant les parties.
+</p>
+<button onclick="testOwnerPanel()">👑 OUVRIR ADMIN PANEL</button>
+</div>
+</div>
+
+<button class="secondary" onclick="showMenu()">RETOUR</button>
+</div></div>
+
+<div id="tutorial" class="screen hidden"><div class="panel">
+<h2>🎓 TUTORIEL 2.0</h2>
+<p id="tutoStep">ÉTAPE 1 / 3</p>
+<h3 id="tutoText"></h3>
+<button onclick="nextTutorial()" id="nextTuto">SUIVANT</button><br><br>
+<button class="secondary" onclick="startGame()">PASSER</button>
+</div></div>
+
+<div id="pauseScreen" class="screen hidden"><div class="panel">
+<h1>⏸ PAUSE</h1>
+<p>Ta partie est en pause.</p>
+<button onclick="togglePause()">▶ REPRENDRE</button><br><br>
+<button class="secondary" onclick="startGame()">RECOMMENCER</button><br><br>
+<button class="secondary" onclick="showMenu()">QUITTER</button>
+</div></div>
+
+<div id="gameOver" class="screen hidden"><div class="panel">
+<h1 style="color:#ff65e8">GAME OVER</h1>
+<h2 id="overPlayer">Joueur</h2>
+<h2>Score : <span id="finalScore">0</span></h2>
+<p>Record : <span id="finalBest">0</span></p>
+<p>Pièces gagnées : 🪙 <span id="finalCoins">0</span></p>
+<p>Distance : <span id="finalDistance">0</span> m • Bonus : <span id="finalBonus">0</span> 🪙</p>
+<button onclick="startGame()">REJOUER</button><br><br>
+<button class="secondary" onclick="showMenu()">MENU</button>
+</div></div>
+
+<div id="revivePanel" class="screen hidden"><div class="panel">
+<div class="reviveIcon">❤️</div>
+<h1 style="color:#ffe77a">REVIVE KAIROX</h1>
+<h2>Tu as perdu !</h2>
+<p>Veux-tu continuer ta partie ?</p>
+<div class="revivePrice">🪙 2 000 PIÈCES</div>
+<p>Ton score et tes pièces seront conservés.</p>
+<p class="reviveProtectionText">🛡️ Protection temporaire après la réanimation.</p>
+<p id="reviveCountdown">⏳ Retour au menu dans 5 secondes</p>
+<p id="reviveCostMessage"></p>
+<button id="reviveButton" onclick="revivePlayer()">❤️ REVIVRE</button><br><br>
+<button class="secondary" onclick="finishRun(false,true)">ABANDONNER</button>
+<p id="reviveMessage" style="color:#ff7777"></p>
+</div></div>
+
+<div id="victory" class="screen hidden"><div class="panel">
+<h1 style="color:#ffe77a">🏆 VICTOIRE !</h1>
+<h2>Tu as terminé les 5 mondes !</h2>
+<p>Score : <b id="victoryScore">0</b></p>
+<p>Pièces : 🪙 <b id="victoryCoins">0</b></p>
+<p>Récompense de performance : <b id="victoryBonus">0</b> 🪙</p>
+<button onclick="startGame()">REJOUER</button><br><br>
+<button class="secondary" onclick="showMenu()">MENU</button>
+</div></div>
+
+<div id="hud">
+<div>👤 <span id="hudPseudo">Joueur</span></div>
+<div>⭐ <span id="score">0</span></div>
+<div>🏆 <span id="best">0</span></div>
+<div>🪙 <span id="runCoins">0</span></div>
+<div>📏 <span id="runDistance">0</span> m</div>
+<div id="worldHud">🌆 NEO NOVA</div>
+</div>
+
+<div id="controls">
+<button onclick="move(-1)">⬅</button>
+<button onclick="jump()">⬆ SAUT</button>
+<button onclick="slide()">⬇</button>
+<button onclick="move(1)">➡</button>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script>
+"use strict";
+
+const $=id=>document.getElementById(id);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+
+function readNumber(k,f=0){
+let v=Number(localStorage.getItem(k));
+return Number.isFinite(v)&&v>=0?v:f;
+}
+
+function readJson(k,fallback){
+try{
+let value=JSON.parse(localStorage.getItem(k)||"null");
+return value&&typeof value==="object"?value:fallback;
+}catch(e){
+return fallback;
+}
+}
+
+function readArray(k){
+let value=readJson(k,[]);
+return Array.isArray(value)?value:[];
+}
+
+/* =========================
+   DONNÉES
+========================= */
+
+let coins=readNumber("kr_coins"),best=readNumber("kr_best");
+let playerPseudo=localStorage.getItem("kr_pseudo")||"";
+let playerDevice=localStorage.getItem("kr_device")||"";
+
+let owned=readArray("kr_skins");
+if(!owned.length)owned=["violet"];
+
+let equipped=localStorage.getItem("kr_equipped")||"violet";
+
+let moneyTop=readArray("kr_top_money"),timeTop=readArray("kr_top_time");
+let scoreTop=readArray("kr_top_score"),distanceTop=readArray("kr_top_distance");
+let runsTop=readArray("kr_top_runs");
+
+const savedStats=readJson("kr_stats",{});
+const statValue=key=>{
+let value=Number(savedStats[key]);
+return Number.isFinite(value)&&value>=0?value:0;
+};
+let playerStats={
+totalRuns:statValue("totalRuns"),
+completedRuns:statValue("completedRuns"),
+bestScore:statValue("bestScore"),
+longestDistance:statValue("longestDistance"),
+mostCoins:statValue("mostCoins"),
+totalDistance:statValue("totalDistance"),
+totalCoinsEarned:statValue("totalCoinsEarned"),
+chests:statValue("chests")
+};
+
+const savedUpgrades=readJson("kr_upgrades",{});
+let upgrades={
+magnet:Math.max(0,Math.min(5,Math.floor(Number(savedUpgrades.magnet)||0))),
+shield:Math.max(0,Math.min(5,Math.floor(Number(savedUpgrades.shield)||0))),
+speed:Math.max(0,Math.min(5,Math.floor(Number(savedUpgrades.speed)||0))),
+doubleCoins:Math.max(0,Math.min(5,Math.floor(Number(savedUpgrades.doubleCoins)||0)))
+};
+
+let achievements=readArray("kr_achievements");
+const savedDaily=readJson("kr_daily_login",{});
+let dailyLogin={
+lastDate:typeof savedDaily.lastDate==="string"?savedDaily.lastDate:"",
+streak:Math.max(0,Math.floor(Number(savedDaily.streak)||0))
+};
+let periodicMissionState=readJson("kr_periodic_missions",{});
+let hardModeUnlocked=localStorage.getItem("kr_hard_mode")==="true";
+let hardModeSelected=localStorage.getItem("kr_hard_selected")==="true";
+
+/* =========================
+   AUDIO SETTINGS
+========================= */
+
+let musicVolume=readNumber("kr_music_volume",1);
+let sfxVolume=readNumber("kr_sfx_volume",1);
+let sound=localStorage.getItem("kr_muted")==="true"?false:true;
+
+musicVolume=clamp(musicVolume,0,1);
+sfxVolume=clamp(sfxVolume,0,1);
+
+/* =========================
+   OWNER SYSTEM
+========================= */
+
+const OWNER_SECRET_CODE="KX-OWNER-84QF-Z7M2-VP9L";
+
+let ownerUnlocked=false;
+
+let ownerSpeedMultiplier=1;
+let ownerCoinMultiplier=1;
+let ownerGodMode=false;
+
+/* =========================
+   TOP 10 LOCAL
+========================= */
+
+function saveTops(){
+localStorage.setItem("kr_top_money",JSON.stringify(moneyTop));
+localStorage.setItem("kr_top_time",JSON.stringify(timeTop));
+localStorage.setItem("kr_top_score",JSON.stringify(scoreTop));
+localStorage.setItem("kr_top_distance",JSON.stringify(distanceTop));
+localStorage.setItem("kr_top_runs",JSON.stringify(runsTop));
+}
+
+function formatDuration(ms){
+let s=Math.floor(ms/1000);
+return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
+}
+
+function saveRunToTops(){
+let entry={
+name:playerPseudo||"Joueur",
+coins:runCoins,
+time:Math.min(runTime,TOTAL_DURATION),
+score,
+distance:Math.floor(runDistance),
+runs:playerStats.completedRuns,
+date:new Date().toLocaleDateString("fr-CA")
+};
+
+moneyTop.push({...entry});
+timeTop.push({...entry});
+scoreTop.push({...entry});
+distanceTop.push({...entry});
+runsTop.push({...entry});
+
+moneyTop.sort((a,b)=>b.coins-a.coins||b.time-a.time);
+timeTop.sort((a,b)=>b.time-a.time||b.coins-a.coins);
+scoreTop.sort((a,b)=>b.score-a.score||b.time-a.time);
+distanceTop.sort((a,b)=>b.distance-a.distance||b.score-a.score);
+runsTop.sort((a,b)=>b.runs-a.runs||b.score-a.score);
+
+moneyTop=moneyTop.slice(0,10);
+timeTop=timeTop.slice(0,10);
+scoreTop=scoreTop.slice(0,10);
+distanceTop=distanceTop.slice(0,10);
+runsTop=runsTop.slice(0,10);
+
+saveTops();
+}
+
+function showTop(){
+playing=false;
+stopLobbyMusic();
+stopWorldCue();
+hideScreens();
+$("topPanel").classList.remove("hidden");
+showTopCategory("coins");
+}
+
+function showTopCategory(cat){
+const tabs={
+coins:"topCoinsTab",
+score:"topScoreTab",
+distance:"topDistanceTab",
+runs:"topRunsTab",
+time:"topTimeTab"
+};
+Object.keys(tabs).forEach(key=>{
+$(tabs[key]).classList.toggle("secondary",cat!==key);
+});
+
+const boards={
+coins:moneyTop,
+score:scoreTop,
+distance:distanceTop,
+runs:runsTop,
+time:timeTop
+};
+let entries=boards[cat]||moneyTop;
+let list=$("topList");
+list.innerHTML="";
+
+if(!entries.length){
+list.innerHTML='<div class="topEmpty">🏆 Aucun résultat pour le moment.<br><br>Joue une partie pour commencer !</div>';
+return;
+}
+
+entries.forEach((e,i)=>{
+let row=document.createElement("div");
+row.className="topEntry";
+
+let rank=document.createElement("div");
+rank.className="topRank";
+rank.textContent="#"+(i+1);
+
+let details=document.createElement("div");
+details.className="topDetails";
+
+let name=document.createElement("b");
+name.textContent=e.name||"Joueur";
+
+let info=document.createElement("small");
+info.textContent="Score : "+(e.score||0)+" • "+(e.date||"");
+
+let value=document.createElement("div");
+value.className="topValue";
+if(cat==="coins")value.textContent="🪙 "+e.coins;
+else if(cat==="score")value.textContent="⭐ "+e.score;
+else if(cat==="distance")value.textContent="📏 "+e.distance+" m";
+else if(cat==="runs")value.textContent="🏁 "+e.runs;
+else value.textContent="⏱️ "+formatDuration(e.time);
+
+details.append(name,info);
+row.append(rank,details,value);
+list.append(row);
+});
+}
+
+/* =========================
+   SKINS
+========================= */
+
+const skins=[
+{id:"violet",name:"Kairox violet",rarity:"Common",color:0x9b35ff,price:0,accessory:"none",effect:"Aura violette"},
+{id:"red",name:"Flamme rouge",rarity:"Common",color:0xff3030,price:100,accessory:"horns",effect:"Crêtes de feu"},
+{id:"blue",name:"Cyber bleu",rarity:"Common",color:0x20baff,price:200,accessory:"visor",effect:"Visière cyan"},
+{id:"green",name:"Toxique",rarity:"Rare",color:0x55ff70,price:350,accessory:"spikes",effect:"Pointes bio-luminescentes"},
+{id:"sunset",name:"Sunset Runner",rarity:"Rare",color:0xff8b55,price:500,accessory:"shoulders",effect:"Épaulières solaires"},
+{id:"pink",name:"Néon rose",rarity:"Epic",color:0xff38cf,price:850,accessory:"halo",effect:"Halo orbital"},
+{id:"ice",name:"Ice Phantom",rarity:"Epic",color:0x9df7ff,price:1200,accessory:"crystal",effect:"Cristaux glacés"},
+{id:"gold",name:"Légende dorée",rarity:"Legendary",color:0xffd447,price:1800,accessory:"wings",effect:"Ailes de lumière"},
+{id:"dark",name:"Dark Matter",rarity:"Legendary",color:0x542080,price:2400,accessory:"darkWings",effect:"Ailes d'ombre"},
+{id:"prism",name:"Prism Overdrive",rarity:"Mythic",color:0x7effe5,price:4200,accessory:"prism",effect:"Couronne prismatique"},
+{id:"singularity",name:"Singularity",rarity:"Mythic",color:0xffdc72,price:0,accessory:"singularity",effect:"Relique du champion",unlockAchievement:"hard_clear"}
+];
+
+function save(){
+localStorage.setItem("kr_coins",coins);
+localStorage.setItem("kr_best",best);
+localStorage.setItem("kr_pseudo",playerPseudo);
+localStorage.setItem("kr_device",playerDevice);
+localStorage.setItem("kr_skins",JSON.stringify(owned));
+localStorage.setItem("kr_equipped",equipped);
+localStorage.setItem("kr_upgrades",JSON.stringify(upgrades));
+localStorage.setItem("kr_stats",JSON.stringify(playerStats));
+localStorage.setItem("kr_achievements",JSON.stringify(achievements));
+localStorage.setItem("kr_daily_login",JSON.stringify(dailyLogin));
+localStorage.setItem("kr_periodic_missions",JSON.stringify(periodicMissionState));
+localStorage.setItem("kr_hard_mode",String(hardModeUnlocked));
+localStorage.setItem("kr_hard_selected",String(hardModeSelected));
+localStorage.setItem("kr_music_volume",musicVolume);
+localStorage.setItem("kr_sfx_volume",sfxVolume);
+localStorage.setItem("kr_muted",String(!sound));
+updateCoins();
+}
+
+function updateCoins(){
+$("menuCoins").textContent=coins;
+$("shopCoins").textContent=coins;
+$("runCoins").textContent=runCoins;
+$("best").textContent=best;
+}
+
+function updateProfile(){
+$("playerName").textContent=playerPseudo||"Joueur";
+$("hudPseudo").textContent=playerPseudo||"Joueur";
+$("menuDistance").textContent=Math.floor(playerStats.longestDistance)+" m";
+$("menuBestScore").textContent=playerStats.bestScore;
+$("menuWins").textContent=playerStats.completedRuns;
+$("menuRuns").textContent=playerStats.totalRuns;
+$("menuLifetimeCoins").textContent=playerStats.totalCoinsEarned;
+$("menuMostCoins").textContent=playerStats.mostCoins;
+updateDailyRewardButton();
+updateHardModeButton();
+}
+
+function applyDeviceMode(){
+document.body.classList.toggle("mobile-mode",playerDevice==="mobile");
+}
+
+function savePseudo(){
+let p=$("pseudoInput").value.trim();
+
+if(p.length<3||p.length>16||!/^[a-zA-Z0-9_ -]+$/.test(p)){
+$("pseudoMessage").textContent="Pseudo invalide : 3 à 16 caractères.";
+return;
+}
+
+playerPseudo=p;
+save();
+updateProfile();
+showDeviceChoice();
+}
+
+function showDeviceChoice(){
+hideScreens();
+$("deviceChoice").classList.remove("hidden");
+}
+
+function selectDevice(d){
+playerDevice=d;
+applyDeviceMode();
+save();
+showMenu();
+}
+
+function changeDevice(){
+playing=false;
+stopWorldCue();
+showDeviceChoice();
+}
+
+/* =========================
+   ÉCRANS
+========================= */
+
+function hideScreens(){
+[
+"welcome","deviceChoice","menu","settings","topPanel","shop",
+"missions","how","support","musicPanel","tutorial",
+"pauseScreen","gameOver","revivePanel","victory"
+].forEach(x=>$(x).classList.add("hidden"));
+}
+
+function hideGameUI(){
+$("hud").style.display="none";
+$("controls").style.display="none";
+$("timer").style.display="none";
+$("gameMenuButton").style.display="none";
+$("pauseButton").style.display="none";
+$("ownerAdminButton").style.display="none";
+$("ownerAdminPanel").style.display="none";
+$("powerHud").style.display="none";
+$("missionHud").style.display="none";
+$("worldBanner").classList.add("hidden");
+}
+
+function showMenu(){
+stopReviveCountdown();
+stopWorldCue();
+
+playing=false;
+paused=false;
+
+stopLobbyMusic();
+
+hideScreens();
+hideGameUI();
+
+$("menu").classList.remove("hidden");
+
+applyDeviceMode();
+updateCoins();
+updateProfile();
+updateSettingsUI();
+
+if(sound&&kairoxTrack.paused&&frenchTrack.paused){
+lobbyMusic();
+}
+}
+
+function showHow(){
+sfx("click");
+hideScreens();
+$("how").classList.remove("hidden");
+}
+
+function showSupport(){
+sfx("click");
+hideScreens();
+$("support").classList.remove("hidden");
+}
+
+function showShop(){
+sfx("click");
+hideScreens();
+$("shop").classList.remove("hidden");
+renderShop();
+}
+
+function showMissions(){
+sfx("click");
+hideScreens();
+$("missions").classList.remove("hidden");
+renderMissions();
+}
+
+const upgradeCatalog=[
+{id:"magnet",name:"Aimant à pièces",basePrice:250,max:5},
+{id:"shield",name:"Bouclier",basePrice:300,max:5},
+{id:"speed",name:"Boost de vitesse",basePrice:350,max:5},
+{id:"doubleCoins",name:"Double pièces",basePrice:400,max:5}
+];
+
+const rarityColors={
+Common:"#c8d0dc",
+Rare:"#49d9ff",
+Epic:"#c785ff",
+Legendary:"#ffd447",
+Mythic:"#ff6ee8"
+};
+
+function renderShop(){
+let box=$("skinGrid");
+box.innerHTML="";
+skins.forEach(skin=>{
+let isOwned=owned.includes(skin.id);
+let isEquipped=equipped===skin.id;
+let isLocked=skin.unlockAchievement&&!achievements.includes(skin.unlockAchievement);
+let card=document.createElement("div");
+card.className="skin";
+card.style.borderColor=rarityColors[skin.rarity]||"#ffffff25";
+let color=document.createElement("div");
+color.className="skinColor";
+color.style.color="#"+skin.color.toString(16).padStart(6,"0");
+color.style.backgroundColor=color.style.color;
+let title=document.createElement("strong");
+title.textContent=skin.name;
+let rarity=document.createElement("div");
+rarity.className="rarityLabel";
+rarity.style.color=rarityColors[skin.rarity];
+rarity.textContent=skin.rarity;
+let info=document.createElement("p");
+info.textContent=skin.effect;
+let previewButton=document.createElement("button");
+previewButton.className="secondary";
+previewButton.textContent="APERÇU 3D";
+previewButton.onclick=()=>updateSkinPreview(skin.id);
+let action=document.createElement("button");
+if(isEquipped){
+action.textContent="ÉQUIPÉ • RETIRER";
+action.disabled=skin.id==="violet";
+action.onclick=()=>equipSkin(skin.id);
+}else if(isOwned){
+action.textContent="ÉQUIPER";
+action.onclick=()=>equipSkin(skin.id);
+}else if(isLocked){
+action.textContent="SUCCÈS REQUIS";
+action.disabled=true;
+}else{
+action.textContent="ACHETER • "+skin.price+" 🪙";
+action.disabled=coins<skin.price;
+action.onclick=()=>buySkin(skin.id);
+}
+card.append(color,title,rarity,info,previewButton,action);
+box.append(card);
+});
+let upgradeBox=$("upgradeGrid");
+upgradeBox.innerHTML="";
+upgradeCatalog.forEach(upgrade=>{
+let level=upgrades[upgrade.id]||0;
+let card=document.createElement("div");
+card.className="upgradeCard";
+let title=document.createElement("h3");
+title.textContent=upgrade.name;
+let levelText=document.createElement("strong");
+levelText.textContent="NIVEAU "+level+" / "+upgrade.max;
+let description=document.createElement("p");
+if(upgrade.id==="magnet")description.textContent="Aimant : durée "+(9+level*2)+" s, portée "+(18+level*4)+" m.";
+if(upgrade.id==="shield")description.textContent="Bouclier : protection pendant "+(10+level*2)+" s.";
+if(upgrade.id==="speed")description.textContent="Bonus vitesse : +"+(35+level*5)+" % pendant "+(8+level*1.5)+" s.";
+if(upgrade.id==="doubleCoins")description.textContent="Double les pièces ramassées pendant "+(10+level*2.5)+" s.";
+let button=document.createElement("button");
+if(level>=upgrade.max){
+button.textContent="NIVEAU MAXIMUM";
+button.disabled=true;
+}else{
+let price=upgrade.basePrice*(level+1);
+button.textContent="AMÉLIORER • "+price+" 🪙";
+button.disabled=coins<price;
+button.onclick=()=>buyUpgrade(upgrade.id);
+}
+card.append(title,levelText,description,button);
+upgradeBox.append(card);
+});
+updateSkinPreview(selectedPreviewSkin||equipped);
+}
+
+let selectedPreviewSkin="violet";
+
+function selectSkinPreview(id){
+if(!skins.some(skin=>skin.id===id))return;
+selectedPreviewSkin=id;
+updateSkinPreview(id);
+}
+
+function buySkin(id){
+let skin=skins.find(item=>item.id===id);
+if(!skin||owned.includes(id))return;
+if(skin.unlockAchievement&&!achievements.includes(skin.unlockAchievement)){
+toast("🔒 Succès requis pour ce skin.");
+return;
+}
+if(coins<skin.price){
+toast("❌ Pas assez de pièces.");
+return;
+}
+coins-=skin.price;
+owned.push(id);
+equipped=id;
+save();
+applySkin();
+renderShop();
+sfx("power");
+}
+
+function equipSkin(id){
+if(!owned.includes(id))return;
+equipped=equipped===id&&id!=="violet"?"violet":id;
+save();
+applySkin();
+renderShop();
+sfx("click");
+}
+
+function buyUpgrade(id){
+let upgrade=upgradeCatalog.find(item=>item.id===id);
+if(!upgrade)return;
+let level=upgrades[id]||0;
+if(level>=upgrade.max)return;
+let price=upgrade.basePrice*(level+1);
+if(coins<price){
+toast("❌ Il te faut "+price+" pièces.");
+return;
+}
+coins-=price;
+upgrades[id]=level+1;
+save();
+unlockAchievement("first_upgrade");
+renderShop();
+toast(upgrade.name+" • NIVEAU "+upgrades[id]);
+sfx("power");
+}
+
+/* =========================
+   KAIROX MUSIC
+========================= */
+
+function showMusic(){
+sfx("click");
+stopLobbyMusic();
+stopWorldCue();
+
+hideScreens();
+$("musicPanel").classList.remove("hidden");
+
+if(musicUnlockedThisSession){
+$("musicLock").classList.add("hidden");
+$("musicPlayer").classList.remove("hidden");
+}else{
+$("musicLock").classList.remove("hidden");
+$("musicPlayer").classList.add("hidden");
+}
+
+if(ownerUnlocked){
+$("ownerLock").classList.add("hidden");
+$("ownerUnlocked").classList.remove("hidden");
+}else{
+$("ownerLock").classList.remove("hidden");
+$("ownerUnlocked").classList.add("hidden");
+}
+}
+
+/* =========================
+   PARAMÈTRES
+========================= */
+
+function updateSettingsUI(){
+$("settingsMusicVolume").value=musicVolume;
+$("settingsSfxVolume").value=sfxVolume;
+
+$("settingsMusicValue").textContent=Math.round(musicVolume*100)+"%";
+$("settingsSfxValue").textContent=Math.round(sfxVolume*100)+"%";
+
+$("settingsMuteButton").textContent=sound
+?"🔊 SON ACTIVÉ"
+:"🔇 SON COUPÉ";
+
+$("soundButton").textContent=sound
+?"🔊 SON ON"
+:"🔇 SON OFF";
+}
+
+function showSettings(){
+sfx("click");
+stopLobbyMusic();
+stopWorldCue();
+
+hideScreens();
+$("settings").classList.remove("hidden");
+updateSettingsUI();
+}
+
+function applyAudioSettings(){
+if(audio){
+musicGain.gain.setTargetAtTime(
+sound?musicVolume:0,
+audio.currentTime,
+.02
+);
+
+sfxGain.gain.setTargetAtTime(
+sound?sfxVolume:0,
+audio.currentTime,
+.02
+);
+
+}
+
+syncPrivateTrackVolumes();
+
+localStorage.setItem("kr_music_volume",musicVolume);
+localStorage.setItem("kr_sfx_volume",sfxVolume);
+localStorage.setItem("kr_muted",String(!sound));
+
+updateSettingsUI();
+}
+
+$("settingsMusicVolume").oninput=()=>{
+musicVolume=Number($("settingsMusicVolume").value);
+applyAudioSettings();
+};
+
+$("settingsSfxVolume").oninput=()=>{
+sfxVolume=Number($("settingsSfxVolume").value);
+applyAudioSettings();
+};
+
+/* =========================
+   MISSIONS
+========================= */
+
+let missionProgress=readJson("kr_missions",{});
+if(Array.isArray(missionProgress))missionProgress={};
+["coins","score","runs","distance","chests","wins"].forEach(id=>{
+missionProgress[id]=Math.max(0,Number(missionProgress[id])||0);
+});
+let missionClaimed=readArray("kr_claimed");
+
+const missions=[
+{id:"coins",name:"Collectionneur",desc:"Ramasse 100 pièces au total.",goal:100,reward:250},
+{id:"score",name:"Champion",desc:"Atteins 5 000 points dans une partie.",goal:5000,reward:350},
+{id:"runs",name:"Persévérant",desc:"Termine 5 parties.",goal:5,reward:200},
+{id:"distance",name:"Grand voyageur",desc:"Parcours 5 000 m au total.",goal:5000,reward:400},
+{id:"chests",name:"Chasseur de trésors",desc:"Trouve 3 coffres secrets.",goal:3,reward:500},
+{id:"wins",name:"Conquérant",desc:"Termine les cinq mondes.",goal:1,reward:700}
+];
+
+const dailyMissions=[
+{id:"coins",name:"Poche pleine",desc:"Ramasse 30 pièces aujourd'hui.",goal:30,reward:100},
+{id:"distance",name:"Petit marathon",desc:"Parcours 1 500 m aujourd'hui.",goal:1500,reward:150},
+{id:"runs",name:"Présence quotidienne",desc:"Termine une partie aujourd'hui.",goal:1,reward:125}
+];
+
+const weeklyMissions=[
+{id:"coins",name:"Réserve de la semaine",desc:"Ramasse 200 pièces cette semaine.",goal:200,reward:500},
+{id:"distance",name:"Explorateur hebdomadaire",desc:"Parcours 10 000 m cette semaine.",goal:10000,reward:750},
+{id:"wins",name:"Finaliste",desc:"Termine une partie de cinq mondes.",goal:1,reward:1000}
+];
+
+const weeklyEvents=[
+{name:"NEON RUSH",goal:250,reward:800},
+{name:"SAKURA FESTIVAL",goal:300,reward:900},
+{name:"SOLAR SPRINT",goal:350,reward:1000},
+{name:"NOCTIS HUNT",goal:300,reward:1100},
+{name:"ZENITH ASCENSION",goal:400,reward:1200}
+];
+
+const achievementDefinitions=[
+{id:"first_coin",name:"Premier éclat",desc:"Ramasse ta première pièce.",reward:50},
+{id:"world_hopper",name:"Visiteur des mondes",desc:"Découvre un deuxième monde.",reward:100},
+{id:"first_chest",name:"À la clé",desc:"Ouvre ton premier coffre secret.",reward:150},
+{id:"collector",name:"Collectionneur expert",desc:"Ramasse 100 pièces.",reward:250},
+{id:"all_worlds",name:"Au-delà de l'horizon",desc:"Termine les cinq mondes.",reward:500,skin:"prism"},
+{id:"hard_clear",name:"Singularité",desc:"Termine les cinq mondes en mode difficile.",reward:1000,skin:"singularity"},
+{id:"first_upgrade",name:"En amélioration",desc:"Achète une amélioration.",reward:75}
+];
+
+function currentDayKey(date=new Date()){
+return date.toISOString().slice(0,10);
+}
+
+function currentWeekKey(date=new Date()){
+let start=new Date(Date.UTC(date.getUTCFullYear(),date.getUTCMonth(),date.getUTCDate()));
+start.setUTCDate(start.getUTCDate()-((start.getUTCDay()+6)%7));
+return start.toISOString().slice(0,10);
+}
+
+function ensurePeriodicMissions(){
+let day=currentDayKey();
+let week=currentWeekKey();
+if(periodicMissionState.dayKey!==day){
+periodicMissionState.dayKey=day;
+periodicMissionState.daily={};
+periodicMissionState.dailyClaimed=[];
+}
+if(periodicMissionState.weekKey!==week){
+periodicMissionState.weekKey=week;
+periodicMissionState.week={};
+periodicMissionState.weekClaimed=[];
+periodicMissionState.eventClaimed=false;
+}
+if(!periodicMissionState.daily||typeof periodicMissionState.daily!=="object")periodicMissionState.daily={};
+if(!periodicMissionState.week||typeof periodicMissionState.week!=="object")periodicMissionState.week={};
+if(!Array.isArray(periodicMissionState.dailyClaimed))periodicMissionState.dailyClaimed=[];
+if(!Array.isArray(periodicMissionState.weekClaimed))periodicMissionState.weekClaimed=[];
+localStorage.setItem("kr_periodic_missions",JSON.stringify(periodicMissionState));
+}
+
+function updateDailyRewardButton(){
+let button=$("dailyRewardButton");
+if(!button)return;
+let today=currentDayKey();
+let claimed=dailyLogin.lastDate===today;
+let nextStreak=dailyLogin.lastDate&&
+new Date(today).getTime()-new Date(dailyLogin.lastDate).getTime()===86400000
+?dailyLogin.streak+1:1;
+let reward=[50,75,100,150,200,300,500][(nextStreak-1)%7];
+button.disabled=claimed;
+button.textContent=claimed
+?"🎁 RÉCLAMÉ • SÉRIE "+dailyLogin.streak+" J"
+:"🎁 BONUS QUOTIDIEN • "+reward+" 🪙";
+}
+
+function claimDailyReward(){
+let today=currentDayKey();
+if(dailyLogin.lastDate===today){
+toast("🎁 BONUS DÉJÀ RÉCLAMÉ AUJOURD'HUI");
+return;
+}
+let yesterday=new Date();
+yesterday.setUTCDate(yesterday.getUTCDate()-1);
+let streak=dailyLogin.lastDate===currentDayKey(yesterday)
+?dailyLogin.streak+1:1;
+streak=((streak-1)%7)+1;
+let reward=[50,75,100,150,200,300,500][streak-1];
+dailyLogin={lastDate:today,streak};
+coins+=reward;
+playerStats.totalCoinsEarned+=reward;
+save();
+updateDailyRewardButton();
+toast("🎁 BONUS QUOTIDIEN : +"+reward+" 🪙");
+sfx("mission");
+}
+
+function updateHardModeButton(){
+let button=$("hardModeButton");
+if(!button)return;
+button.disabled=!hardModeUnlocked;
+button.textContent=!hardModeUnlocked
+?"🔒 MODE DIFFICILE • À DÉBLOQUER"
+:hardModeSelected
+?"🔥 MODE DIFFICILE ACTIVÉ"
+:"⚡ MODE DIFFICILE DÉSACTIVÉ";
+button.classList.toggle("secondary",!hardModeSelected);
+}
+
+function toggleHardMode(){
+if(!hardModeUnlocked){
+toast("🔒 Termine les cinq mondes pour débloquer ce mode.");
+return;
+}
+hardModeSelected=!hardModeSelected;
+save();
+updateHardModeButton();
+sfx("click");
+}
+
+function missionCard(mission,value,claimed,claimAction){
+let card=document.createElement("div");
+card.className="missionCard";
+let title=document.createElement("h3");
+title.textContent=mission.name;
+let description=document.createElement("small");
+description.textContent=mission.desc;
+let progress=document.createElement("div");
+progress.className="missionProgress";
+let fill=document.createElement("span");
+fill.style.width=Math.min(100,value/mission.goal*100)+"%";
+progress.append(fill);
+let amount=document.createElement("small");
+amount.textContent=Math.min(value,mission.goal)+" / "+mission.goal+" • Récompense : "+mission.reward+" 🪙";
+let button=document.createElement("button");
+button.textContent=claimed?"RÉCOMPENSE RÉCUPÉRÉE"
+:value>=mission.goal?"RÉCLAMER "+mission.reward+" 🪙":"EN COURS";
+button.disabled=claimed||value<mission.goal;
+button.onclick=claimAction;
+card.append(title,description,progress,amount,button);
+return card;
+}
+
+function claimMission(scope,id){
+ensurePeriodicMissions();
+let definition=(scope==="daily"?dailyMissions:scope==="weekly"?weeklyMissions:missions)
+.find(mission=>mission.id===id);
+if(!definition)return;
+let progress=scope==="daily"?periodicMissionState.daily
+:scope==="weekly"?periodicMissionState.week:missionProgress;
+let claimed=scope==="daily"?periodicMissionState.dailyClaimed
+:scope==="weekly"?periodicMissionState.weekClaimed:missionClaimed;
+if((progress[id]||0)<definition.goal||claimed.includes(id))return;
+claimed.push(id);
+coins+=definition.reward;
+playerStats.totalCoinsEarned+=definition.reward;
+save();
+localStorage.setItem("kr_claimed",JSON.stringify(missionClaimed));
+localStorage.setItem("kr_periodic_missions",JSON.stringify(periodicMissionState));
+renderMissions();
+toast("Mission terminée ! +"+definition.reward+" pièces");
+sfx("mission");
+}
+
+function renderMissions(){
+ensurePeriodicMissions();
+const renderList=(elementId,definitions,progress,claimed,scope)=>{
+let box=$(elementId);
+box.innerHTML="";
+definitions.forEach(mission=>{
+box.append(missionCard(
+mission,
+Number(progress[mission.id])||0,
+claimed.includes(mission.id),
+()=>claimMission(scope,mission.id)
+));
+});
+};
+renderList("dailyMissionList",dailyMissions,periodicMissionState.daily,periodicMissionState.dailyClaimed,"daily");
+renderList("weeklyMissionList",weeklyMissions,periodicMissionState.week,periodicMissionState.weekClaimed,"weekly");
+renderList("missionList",missions,missionProgress,missionClaimed,"lifetime");
+
+let weekNumber=Math.floor(new Date(currentWeekKey()+"T00:00:00Z").getTime()/604800000);
+let event=weeklyEvents[((weekNumber%weeklyEvents.length)+weeklyEvents.length)%weeklyEvents.length];
+let eventProgress=Number(periodicMissionState.week.coins)||0;
+let eventPanel=$("weeklyEventPanel");
+eventPanel.innerHTML="";
+let eventTitle=document.createElement("h3");
+eventTitle.textContent="🎉 ÉVÉNEMENT HEBDOMADAIRE • "+event.name;
+let eventText=document.createElement("p");
+eventText.textContent="Ramasse "+event.goal+" pièces cette semaine pour obtenir "+event.reward+" pièces.";
+let eventProgressText=document.createElement("p");
+eventProgressText.textContent=Math.min(eventProgress,event.goal)+" / "+event.goal+" pièces";
+let eventBar=document.createElement("div");
+eventBar.className="missionProgress";
+let eventFill=document.createElement("span");
+eventFill.style.width=Math.min(100,eventProgress/event.goal*100)+"%";
+eventBar.append(eventFill);
+let eventButton=document.createElement("button");
+eventButton.textContent=periodicMissionState.eventClaimed?"ÉVÉNEMENT RÉCLAMÉ"
+:eventProgress>=event.goal?"RÉCLAMER "+event.reward+" 🪙":"PARTICIPER";
+eventButton.disabled=periodicMissionState.eventClaimed||eventProgress<event.goal;
+eventButton.onclick=()=>claimWeeklyEvent(event);
+eventPanel.append(eventTitle,eventText,eventProgressText,eventBar,eventButton);
+renderAchievements();
+}
+
+function claimWeeklyEvent(event){
+ensurePeriodicMissions();
+if(periodicMissionState.eventClaimed||(periodicMissionState.week.coins||0)<event.goal)return;
+periodicMissionState.eventClaimed=true;
+coins+=event.reward;
+playerStats.totalCoinsEarned+=event.reward;
+save();
+renderMissions();
+toast("Événement terminé ! +"+event.reward+" pièces");
+sfx("mission");
+}
+
+function unlockAchievement(id){
+if(achievements.includes(id))return false;
+let achievement=achievementDefinitions.find(item=>item.id===id);
+if(!achievement)return false;
+achievements.push(id);
+coins+=achievement.reward;
+playerStats.totalCoinsEarned+=achievement.reward;
+if(achievement.skin&&!owned.includes(achievement.skin))owned.push(achievement.skin);
+if(id==="all_worlds"){
+hardModeUnlocked=true;
+}
+save();
+toast("🏅 SUCCÈS : "+achievement.name+" • +"+achievement.reward+" 🪙");
+sfx("mission");
+return true;
+}
+
+function renderAchievements(){
+let box=$("achievementList");
+if(!box)return;
+box.innerHTML="";
+achievementDefinitions.forEach(achievement=>{
+let unlocked=achievements.includes(achievement.id);
+let card=document.createElement("div");
+card.className="missionCard achievementBadge";
+let name=document.createElement("strong");
+name.textContent=(unlocked?"🏅 ":"🔒 ")+achievement.name;
+let detail=document.createElement("small");
+detail.textContent=unlocked?"DÉBLOQUÉ":achievement.desc+" • "+achievement.reward+" 🪙";
+card.append(name,detail);
+box.append(card);
+});
+}
+
+function updateMission(id,amount){
+if(amount<=0)return;
+if(id==="score"){
+missionProgress.score=Math.max(missionProgress.score||0,amount);
+}else{
+missionProgress[id]=(missionProgress[id]||0)+amount;
+incrementPeriodicMission(id,amount);
+}
+localStorage.setItem("kr_missions",JSON.stringify(missionProgress));
+if(id==="coins"&&missionProgress.coins>=100)unlockAchievement("collector");
+if(id==="chests"&&missionProgress.chests>=1)unlockAchievement("first_chest");
+}
+
+function incrementPeriodicMission(id,amount){
+ensurePeriodicMissions();
+periodicMissionState.daily[id]=(Number(periodicMissionState.daily[id])||0)+amount;
+periodicMissionState.week[id]=(Number(periodicMissionState.week[id])||0)+amount;
+localStorage.setItem("kr_periodic_missions",JSON.stringify(periodicMissionState));
+}
+
+/* =========================
+   AUDIO ENGINE
+========================= */
+
+let audio=null;
+let musicTimer=null;
+let note=0;
+let noiseBuffer=null;
+let worldCueTimeout=null;
+let worldCueSources=[];
+let introGain=null;
+let musicGain=null;
+let sfxGain=null;
+let currentAudioBus="sfx";
+
+function initAudio(){
+try{
+let created=false;
+if(!audio){
+audio=new(window.AudioContext||window.webkitAudioContext)();
+created=true;
+
+musicGain=audio.createGain();
+sfxGain=audio.createGain();
+introGain=audio.createGain();
+
+musicGain.gain.value=sound?musicVolume:0;
+sfxGain.gain.value=sound?sfxVolume:0;
+introGain.gain.value=0;
+
+musicGain.connect(audio.destination);
+sfxGain.connect(audio.destination);
+introGain.connect(sfxGain);
+
+noiseBuffer=audio.createBuffer(
+1,
+audio.sampleRate*2,
+audio.sampleRate
+);
+
+let data=noiseBuffer.getChannelData(0);
+
+for(let i=0;i<data.length;i++){
+data[i]=Math.random()*2-1;
+}
+}
+
+if(audio.state==="suspended"){
+audio.resume();
+}
+
+if(created)applyAudioSettings();
+
+}catch(e){
+console.warn("Audio indisponible :",e);
+}
+}
+
+function getAudioBus(){
+return currentAudioBus==="music"?musicGain:sfxGain;
+}
+
+function tone(f,d=.2,v=.06,type="sine",delay=0){
+if(!audio||!sound)return;
+
+try{
+let o=audio.createOscillator();
+let g=audio.createGain();
+
+o.type=type;
+o.frequency.setValueAtTime(f,audio.currentTime+delay);
+g.gain.setValueAtTime(.001,audio.currentTime+delay);
+g.gain.exponentialRampToValueAtTime(Math.max(.001,v),audio.currentTime+delay+.015);
+g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+delay+d);
+
+o.connect(g);
+
+let bus=getAudioBus();
+if(bus)g.connect(bus);
+
+o.start(audio.currentTime+delay);
+o.stop(audio.currentTime+delay+d+.03);
+}catch(e){}
+}
+
+function sweep(start,end,duration,volume=.07,type="sawtooth"){
+if(!audio||!sound)return;
+
+try{
+let o=audio.createOscillator();
+let g=audio.createGain();
+
+o.type=type;
+o.frequency.setValueAtTime(start,audio.currentTime);
+o.frequency.exponentialRampToValueAtTime(Math.max(1,end),audio.currentTime+duration);
+
+g.gain.setValueAtTime(.001,audio.currentTime);
+g.gain.exponentialRampToValueAtTime(volume,audio.currentTime+.015);
+g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+duration);
+
+o.connect(g);
+
+let bus=getAudioBus();
+if(bus)g.connect(bus);
+
+o.start();
+o.stop(audio.currentTime+duration+.03);
+}catch(e){}
+}
+
+function noiseBurst(duration=.12,volume=.04,filterType="highpass",frequency=1200){
+if(!audio||!sound||!noiseBuffer)return;
+
+try{
+let src=audio.createBufferSource();
+src.buffer=noiseBuffer;
+
+let filter=audio.createBiquadFilter();
+filter.type=filterType;
+filter.frequency.value=frequency;
+
+let gain=audio.createGain();
+gain.gain.setValueAtTime(.001,audio.currentTime);
+gain.gain.exponentialRampToValueAtTime(Math.max(.001,volume),audio.currentTime+.01);
+gain.gain.exponentialRampToValueAtTime(.001,audio.currentTime+duration);
+
+src.connect(filter);
+filter.connect(gain);
+
+let bus=getAudioBus();
+if(bus)gain.connect(bus);
+
+src.start();
+src.stop(audio.currentTime+duration+.02);
+}catch(e){}
+}
+
+/* =========================
+   WORLD CUES
+========================= */
+
+function stopWorldCue(){
+if(worldCueTimeout!==null){
+clearTimeout(worldCueTimeout);
+worldCueTimeout=null;
+}
+
+if(audio&&introGain){
+let now=audio.currentTime;
+introGain.gain.cancelScheduledValues(now);
+introGain.gain.setValueAtTime(0,now);
+}
+
+currentAudioBus="sfx";
+worldCueSources.forEach(source=>source.stop(audio?audio.currentTime:0));
+worldCueSources=[];
+}
+
+function playWorldCue(index){
+stopWorldCue();
+stopLobbyMusic();
+
+if(!sound)return;
+
+initAudio();
+
+if(!audio)return;
+
+let theme=worlds[index];
+let start=audio.currentTime;
+introGain.gain.cancelScheduledValues(start);
+introGain.gain.setValueAtTime(1,start);
+introGain.gain.setValueAtTime(0,start+5);
+
+const playIntroTone=(frequency,delay,duration,volume,type)=>{
+let oscillator=audio.createOscillator();
+let gain=audio.createGain();
+let filter=audio.createBiquadFilter();
+filter.type=theme.filter;
+filter.frequency.setValueAtTime(theme.filterHz,start+delay);
+oscillator.type=type;
+oscillator.frequency.setValueAtTime(frequency,start+delay);
+oscillator.frequency.exponentialRampToValueAtTime(theme.cueEnd,start+delay+duration);
+gain.gain.setValueAtTime(.001,start+delay);
+gain.gain.exponentialRampToValueAtTime(volume,start+delay+.02);
+gain.gain.exponentialRampToValueAtTime(.001,start+delay+duration);
+oscillator.connect(filter);
+filter.connect(gain);
+gain.connect(introGain);
+oscillator.onended=()=>{
+let sourceIndex=worldCueSources.indexOf(oscillator);
+if(sourceIndex!==-1)worldCueSources.splice(sourceIndex,1);
+};
+worldCueSources.push(oscillator);
+oscillator.start(start+delay);
+oscillator.stop(start+delay+duration);
+};
+
+playIntroTone(theme.cueStart/4,0,5,.008,"sine");
+for(let i=0;i<20;i++){
+let delay=i*.25;
+let frequency=theme.cueStart*(i%4===3?.75:1);
+playIntroTone(frequency,delay,.22,.035,i%2?"sine":"triangle");
+}
+
+noiseBurst(.18,.035,theme.filter,theme.filterHz);
+worldCueTimeout=setTimeout(stopWorldCue,5000);
+}
+
+/* =========================
+   SFX
+========================= */
+
+function sfx(n){
+if(!sound)return;
+
+initAudio();
+
+if(!audio)return;
+
+currentAudioBus="sfx";
+
+switch(n){
+case "click":
+tone(620,.055,.035,"sine");
+tone(900,.045,.018,"sine",.025);
+break;
+
+case "lane":
+sweep(500,250,.09,.035,"triangle");
+tone(760,.045,.025,"sine",.035);
+break;
+
+case "coin":
+tone(880,.12,.075,"sine");
+tone(1320,.16,.065,"sine",.07);
+tone(1760,.10,.025,"triangle",.13);
+break;
+
+case "jump":
+sweep(220,620,.19,.065,"triangle");
+noiseBurst(.055,.018,"highpass",1800);
+break;
+
+case "land":
+noiseBurst(.12,.075,"lowpass",500);
+tone(90,.13,.045,"sine");
+break;
+
+case "slide":
+noiseBurst(.22,.045,"bandpass",900);
+sweep(420,180,.18,.025,"triangle");
+break;
+
+case "power":
+tone(440,.16,.05,"triangle");
+tone(660,.2,.06,"sine",.08);
+tone(990,.28,.055,"sine",.16);
+break;
+
+case "dead":
+sweep(260,55,.55,.085,"sawtooth");
+noiseBurst(.35,.045,"lowpass",400);
+break;
+
+case "gameover":
+sweep(320,65,.8,.09,"sawtooth");
+tone(110,.55,.05,"triangle",.3);
+noiseBurst(.25,.025,"lowpass",350);
+break;
+
+case "shield":
+tone(250,.16,.055,"triangle");
+tone(520,.22,.06,"sine",.08);
+tone(850,.3,.05,"sine",.16);
+break;
+
+case "revive":
+tone(330,.16,.055,"sine");
+tone(494,.18,.06,"sine",.12);
+tone(659,.22,.065,"sine",.24);
+tone(988,.35,.07,"triangle",.36);
+break;
+
+case "world":
+tone(220,.3,.04,"sine");
+tone(330,.3,.045,"triangle",.16);
+tone(440,.4,.05,"sine",.32);
+tone(660,.5,.045,"triangle",.48);
+break;
+
+case "countdown":
+tone(660,.12,.055,"sine");
+tone(880,.1,.025,"triangle",.03);
+break;
+
+case "start":
+tone(330,.16,.05,"triangle");
+tone(440,.16,.055,"triangle",.12);
+tone(660,.25,.065,"sine",.24);
+tone(880,.35,.055,"sine",.36);
+break;
+
+case "win":
+tone(523,.2,.06,"sine");
+tone(659,.2,.06,"sine",.14);
+tone(784,.25,.065,"sine",.28);
+tone(1046,.45,.07,"triangle",.42);
+break;
+
+case "mission":
+tone(660,.12,.045,"sine");
+tone(880,.16,.05,"sine",.1);
+tone(1100,.25,.06,"triangle",.2);
+break;
+
+case "footstep":
+noiseBurst(.045,.018,"lowpass",300);
+tone(75,.055,.018,"sine");
+break;
+}
+}
+
+function lobbyMusic(){
+stopLobbyMusic();
+}
+
+function stopLobbyMusic(){
+if(musicTimer!==null){
+clearInterval(musicTimer);
+musicTimer=null;
+}
+currentAudioBus="sfx";
+}
+
+/* =========================
+   SON ON/OFF
+========================= */
+
+function toggleSound(){
+sound=!sound;
+
+if(sound){
+initAudio();
+applyAudioSettings();
+
+$("soundButton").textContent="🔊 SON ON";
+$("settingsMuteButton").textContent="🔊 SON ACTIVÉ";
+
+sfx("click");
+
+}else{
+stopLobbyMusic();
+stopWorldCue();
+
+if(audio){
+musicGain.gain.setTargetAtTime(0,audio.currentTime,.02);
+sfxGain.gain.setTargetAtTime(0,audio.currentTime,.02);
+}
+
+kairoxTrack.pause();
+frenchTrack.pause();
+
+$("soundButton").textContent="🔇 SON OFF";
+$("settingsMuteButton").textContent="🔇 SON COUPÉ";
+
+localStorage.setItem("kr_muted","true");
+}
+
+updateSettingsUI();
+}
+
+/* =========================
+   MUSIQUE PRIVÉE
+========================= */
+
+const kairoxTrack=$("kairoxTrack");
+const frenchTrack=$("frenchTrack");
+
+let musicUnlockedThisSession=false;
+
+const MUSIC_SECRET_CODE="KRX-9VQ7-MX42-ZP8L-6TN5";
+
+function syncPrivateTrackVolumes(){
+if(typeof kairoxTrack==="undefined"||typeof frenchTrack==="undefined")return;
+
+kairoxTrack.volume=clamp(
+Number($("musicVolume")?.value||1)*musicVolume,
+0,
+1
+);
+
+frenchTrack.volume=clamp(
+Number($("frenchVolume")?.value||1)*musicVolume,
+0,
+1
+);
+
+kairoxTrack.muted=!sound;
+frenchTrack.muted=!sound;
+}
+
+function unlockKairoxMusic(){
+initAudio();
+
+if($("musicCode").value.trim()===MUSIC_SECRET_CODE){
+musicUnlockedThisSession=true;
+
+$("musicLock").classList.add("hidden");
+$("musicPlayer").classList.remove("hidden");
+
+$("musicLockMessage").textContent="";
+$("musicCode").value="";
+
+sfx("power");
+}else{
+$("musicLockMessage").textContent="❌ CODE INCORRECT.";
+$("musicCode").value="";
+sfx("dead");
+}
+}
+
+function playKairoxMusic(){
+initAudio();
+stopLobbyMusic();
+stopWorldCue();
+
+frenchTrack.pause();
+syncPrivateTrackVolumes();
+
+kairoxTrack.play().then(()=>{
+$("musicStatus").textContent="▶ MUSIC LARP FOR MASKO";
+}).catch(()=>{
+$("musicStatus").textContent="Vérifie le fichier uhq.mp3.";
+});
+}
+
+function pauseKairoxMusic(){
+kairoxTrack.pause();
+$("musicStatus").textContent="⏸ Pause";
+sfx("click");
+}
+
+function stopKairoxMusic(){
+kairoxTrack.pause();
+kairoxTrack.currentTime=0;
+$("musicStatus").textContent="⏹ Arrêtée";
+sfx("click");
+}
+
+function playFrenchMusic(){
+initAudio();
+stopLobbyMusic();
+stopWorldCue();
+
+kairoxTrack.pause();
+syncPrivateTrackVolumes();
+
+frenchTrack.play().then(()=>{
+$("musicStatus").textContent="▶ FRENCH CONNECTION";
+}).catch(()=>{
+$("musicStatus").textContent="Vérifie le fichier MP3.";
+});
+}
+
+function pauseFrenchMusic(){
+frenchTrack.pause();
+$("musicStatus").textContent="⏸ Pause";
+sfx("click");
+}
+
+function stopFrenchMusic(){
+frenchTrack.pause();
+frenchTrack.currentTime=0;
+$("musicStatus").textContent="⏹ Arrêtée";
+sfx("click");
+}
+
+$("musicVolume").oninput=()=>{
+syncPrivateTrackVolumes();
+};
+
+$("frenchVolume").oninput=()=>{
+syncPrivateTrackVolumes();
+};
+
+/* =========================
+   OWNER ACCESS
+========================= */
+
+function unlockOwner(){
+let entered=$("ownerCode").value.trim();
+
+if(entered===OWNER_SECRET_CODE){
+
+ownerUnlocked=true;
+
+$("ownerLock").classList.add("hidden");
+$("ownerUnlocked").classList.remove("hidden");
+
+$("ownerStatus").textContent="";
+$("ownerCode").value="";
+
+sfx("power");
+toast("👑 OWNER MODE ACTIVÉ");
+
+}else{
+
+$("ownerStatus").textContent="❌ CODE OWNER INCORRECT.";
+$("ownerCode").value="";
+
+sfx("dead");
+}
+}
+
+function testOwnerPanel(){
+if(!ownerUnlocked){
+toast("🔒 OWNER LOCKED");
+return;
+}
+
+if(playing){
+toggleOwnerAdminPanel();
+}else{
+toast("▶ Lance une partie pour utiliser l'Admin Panel.");
+}
+}
+
+function toggleOwnerAdminPanel(){
+if(!ownerUnlocked){
+toast("🔒 OWNER LOCKED");
+return;
+}
+
+if(!playing){
+toast("▶ L'Admin Panel est disponible pendant une partie.");
+return;
+}
+
+let panel=$("ownerAdminPanel");
+
+if(panel.style.display==="block"){
+panel.style.display="none";
+}else{
+updateOwnerState();
+panel.style.display="block";
+sfx("click");
+}
+}
+
+function updateOwnerState(){
+
+let speedText=ownerSpeedMultiplier===2?"x2":"x1";
+let coinText=ownerCoinMultiplier===2?"x2":"x1";
+let godText=ownerGodMode?"ON":"OFF";
+
+$("ownerState").innerHTML=
+"⚡ Vitesse : "+speedText+
+"<br>🪙 Pièces : "+coinText+
+"<br>🛡️ Protection : "+godText+
+"<br>🌎 Monde : "+(worldIndex+1);
+}
+
+function ownerToggleSpeed(){
+
+if(!ownerUnlocked)return;
+
+ownerSpeedMultiplier=ownerSpeedMultiplier===1?2:1;
+
+toast(
+ownerSpeedMultiplier===2
+?"⚡ VITESSE x2 ACTIVÉE"
+:"⚡ VITESSE x1"
+);
+
+updateOwnerState();
+sfx("power");
+}
+
+function ownerToggleCoins(){
+
+if(!ownerUnlocked)return;
+
+ownerCoinMultiplier=ownerCoinMultiplier===1?2:1;
+
+toast(
+ownerCoinMultiplier===2
+?"🪙 PIÈCES x2 ACTIVÉES"
+:"🪙 PIÈCES x1"
+);
+
+updateOwnerState();
+sfx("power");
+}
+
+function ownerToggleGod(){
+
+if(!ownerUnlocked)return;
+
+ownerGodMode=!ownerGodMode;
+
+toast(
+ownerGodMode
+?"🛡️ GOD MODE ACTIVÉ"
+:"🛡️ GOD MODE DÉSACTIVÉ"
+);
+
+updateOwnerState();
+sfx("shield");
+}
+
+function ownerClearObjects(){
+
+if(!ownerUnlocked)return;
+
+for(let i=objects.length-1;i>=0;i--){
+disposeGameObject(objects[i].group);
+scene.remove(objects[i].group);
+objects.splice(i,1);
+}
+
+toast("🧹 OBSTACLES SUPPRIMÉS");
+sfx("power");
+}
+
+function ownerAddCoins(){
+
+if(!ownerUnlocked)return;
+
+coins+=1000;
+
+save();
+updateCoins();
+
+toast("💰 +1 000 PIÈCES");
+sfx("coin");
+}
+
+function ownerResetPowers(){
+
+if(!ownerUnlocked)return;
+
+ownerSpeedMultiplier=1;
+ownerCoinMultiplier=1;
+ownerGodMode=false;
+
+toast("🔄 POUVOIRS OWNER RESET");
+updateOwnerState();
+sfx("click");
+}
+
+function ownerTeleportWorld(index){
+
+if(!ownerUnlocked||!playing)return;
+
+if(index<0||index>=worlds.length)return;
+
+worldIndex=index;
+
+/*
+On place le temps de la partie au début
+du monde choisi.
+*/
+runTime=(index*WORLD_DURATION)+1000;
+
+setWorld(index);
+
+$("worldBanner").classList.remove("hidden");
+
+toast("🌎 TÉLÉPORTATION : "+worlds[index].name);
+
+updateOwnerState();
+sfx("world");
+}
+
+/* =========================
+   TUTORIEL
+========================= */
+
+const tuto=[
+"Bienvenue dans KAIROX RUSH 2.0 ! Évite les obstacles.",
+"Change de voie pour éviter les trains et ramasser des pièces.",
+"Saute, glisse et utilise les bonus pour survivre."
+];
+
+let tutoIndex=0;
+
+function startTutorial(){
+initAudio();
+sfx("click");
+
+stopLobbyMusic();
+stopWorldCue();
+
+tutoIndex=0;
+hideScreens();
+
+$("tutorial").classList.remove("hidden");
+updateTuto();
+}
+
+function updateTuto(){
+$("tutoStep").textContent="ÉTAPE "+(tutoIndex+1)+" / 3";
+$("tutoText").textContent=tuto[tutoIndex];
+$("nextTuto").textContent=tutoIndex===2?"COMMENCER !":"SUIVANT →";
+}
+
+function nextTutorial(){
+sfx("click");
+
+if(tutoIndex<2){
+tutoIndex++;
+updateTuto();
+}else{
+startGame();
+}
+}
+
+/* =========================
+   THREE.JS
+========================= */
+
+if(!window.THREE){
+alert("Impossible de charger Three.js. Vérifie Internet.");
+}
+
+const renderer=new THREE.WebGLRenderer({
+antialias:true,
+powerPreference:"high-performance"
+});
+
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));
+renderer.setSize(innerWidth,innerHeight);
+renderer.shadowMap.enabled=true;
+renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+
+document.body.insertBefore(renderer.domElement,document.body.firstChild);
+
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0x10051e);
+scene.fog=new THREE.Fog(0x10051e,35,115);
+
+const camera=new THREE.PerspectiveCamera(68,innerWidth/innerHeight,.1,200);
+camera.position.set(0,4.2,9);
+scene.add(camera);
+
+scene.add(new THREE.HemisphereLight(0xb78cff,0x21102d,2));
+
+const sun=new THREE.DirectionalLight(0xffffff,2.2);
+sun.position.set(-5,12,5);
+sun.castShadow=true;
+scene.add(sun);
+
+const neon=new THREE.PointLight(0x9b00ff,30,55);
+neon.position.set(0,6,-10);
+scene.add(neon);
+
+/* =========================
+   SOL
+========================= */
+
+const groundMat=new THREE.MeshStandardMaterial({color:0x171323,roughness:.9});
+
+const groundTiles=[];
+for(let z of [-55,-255]){
+let tile=new THREE.Mesh(new THREE.PlaneGeometry(12,200),groundMat);
+tile.rotation.x=-Math.PI/2;
+tile.position.set(0,-.12,z);
+tile.receiveShadow=true;
+scene.add(tile);
+groundTiles.push(tile);
+}
+
+/* RAILS */
+
+const railMat=new THREE.MeshStandardMaterial({color:0xaaaabb,metalness:.8,roughness:.3});
+
+const railTiles=[];
+for(let x of [-1.5,1.5]){
+for(let z of [-55,-255]){
+let rail=new THREE.Mesh(new THREE.BoxGeometry(.12,.12,200),railMat);
+rail.position.set(x,0,z);
+scene.add(rail);
+railTiles.push(rail);
+}
+}
+
+/* TRAVERSES */
+
+const sleepers=[];
+const sleeperMat=new THREE.MeshStandardMaterial({color:0x66556f});
+
+for(let z=8;z>-190;z-=2){
+let s=new THREE.Mesh(new THREE.BoxGeometry(5,.12,.35),sleeperMat);
+s.position.set(0,-.04,z);
+scene.add(s);
+sleepers.push(s);
+}
+
+/* =========================
+   VILLE
+========================= */
+
+const buildings=[];
+const cityObjects=[];
+const windowMaterials=[];
+const accentMaterials=[];
+const CITY_LENGTH=245;
+const atmosphereGeometry=new THREE.BufferGeometry();
+const atmospherePositions=new Float32Array(90*3);
+for(let i=0;i<90;i++){
+atmospherePositions[i*3]=(Math.random()-.5)*20;
+atmospherePositions[i*3+1]=.5+Math.random()*11;
+atmospherePositions[i*3+2]=-135+Math.random()*150;
+}
+atmosphereGeometry.setAttribute("position",new THREE.BufferAttribute(atmospherePositions,3));
+const atmosphereMaterial=new THREE.PointsMaterial({
+color:0xbd75ff,
+size:.14,
+transparent:true,
+opacity:.55,
+depthWrite:false
+});
+const atmosphere=new THREE.Points(atmosphereGeometry,atmosphereMaterial);
+scene.add(atmosphere);
+
+for(let side of [-1,1]){
+for(let i=0;i<35;i++){
+let h=7+Math.random()*18;
+let w=3+Math.random()*3;
+
+let mat=new THREE.MeshStandardMaterial({color:0x291343,emissive:0x17002d});
+
+let b=new THREE.Mesh(new THREE.BoxGeometry(w,h,4),mat);
+b.position.set(side*(9+Math.random()*3),h/2,-i*7-10);
+scene.add(b);
+
+buildings.push({mesh:b,mat});
+cityObjects.push(b);
+
+for(let y=2;y<h-1;y+=2){
+let windowMat=new THREE.MeshBasicMaterial({color:Math.random()>.5?0x9c5aff:0x35bfff});
+let win=new THREE.Mesh(
+new THREE.BoxGeometry(.35,.5,.05),
+windowMat
+);
+win.position.set(b.position.x,y,b.position.z+2.03);
+scene.add(win);
+cityObjects.push(win);
+windowMaterials.push(windowMat);
+}
+
+if(Math.random()>.45){
+let accentMat=new THREE.MeshBasicMaterial({color:Math.random()>.5?0xbd00ff:0x35bfff});
+let strip=new THREE.Mesh(
+new THREE.BoxGeometry(.07,h*.8,.07),
+accentMat
+);
+strip.position.set(b.position.x-side*(w/2+.04),h*.5,b.position.z-2.04);
+scene.add(strip);
+cityObjects.push(strip);
+accentMaterials.push(accentMat);
+}
+
+if(Math.random()>.65){
+let antenna=new THREE.Mesh(
+new THREE.CylinderGeometry(.04,.04,2.5,6),
+new THREE.MeshBasicMaterial({color:0xbd75ff})
+);
+antenna.position.set(b.position.x,h+1.25,b.position.z);
+scene.add(antenna);
+cityObjects.push(antenna);
+}
+}
+}
+
+const worlds=[
+{
+name:"NEO NOVA",subtitle:"MÉTROPOLE CYBERPUNK",icon:"🌆",sky:0x10051e,fog:0x10051e,ground:0x171323,coin:0xb34cff,light:0x9b00ff,building:0x291343,emissive:0x17002d,window:0x54dfff,accent:0xbd56ff,filter:"highpass",filterHz:3000,cueStart:1650,cueEnd:180
+},
+{
+name:"SAKURA BAY",subtitle:"JARDINS DE CERISIERS",icon:"🌸",sky:0x260d28,fog:0x35152e,ground:0x241322,coin:0xff75c8,light:0xff5ebd,building:0x4b203f,emissive:0x2b0820,window:0xffb4d9,accent:0xff75c8,filter:"bandpass",filterHz:2200,cueStart:900,cueEnd:350
+},
+{
+name:"SOL AZTECA",subtitle:"RIVIERA TROPICALE",icon:"🌴",sky:0x45bce2,fog:0x85d3d7,ground:0x34413b,coin:0xffda55,light:0x25dfc1,building:0x28716a,emissive:0x10483e,window:0xffe28a,accent:0xff9d64,filter:"lowpass",filterHz:750,cueStart:260,cueEnd:55
+},
+{
+name:"NOCTIS CORE",subtitle:"MÉTROPOLE DES OMBRES",icon:"🌑",sky:0x090713,fog:0x15102b,ground:0x100d19,coin:0xb782ff,light:0x7546ed,building:0x211a35,emissive:0x100920,window:0xad8bff,accent:0x5635ac,filter:"lowpass",filterHz:520,cueStart:320,cueEnd:45
+},
+{
+name:"ZENITH PRIME",subtitle:"CITÉ DU GRAND FINAL",icon:"✨",sky:0x111a35,fog:0x26375d,ground:0x141b2c,coin:0xffdc72,light:0x67dfff,building:0x263756,emissive:0x172746,window:0xffe7aa,accent:0x67dfff,filter:"bandpass",filterHz:1650,cueStart:780,cueEnd:130
+}
+];
+
+let worldIndex=0;
+let worldBannerTimer=0;
+const worldLandmarks=[];
+
+function createWorldLandmark(index,side,z){
+let theme=worlds[index];
+let group=new THREE.Group();
+group.position.set(side*6.5,0,z);
+group.userData.worldIndex=index;
+
+let base=new THREE.MeshStandardMaterial({color:theme.building,metalness:.45,roughness:.35,emissive:theme.emissive,emissiveIntensity:.55});
+let glow=new THREE.MeshBasicMaterial({color:theme.light});
+const part=(geometry,material,x,y,scaleX=1,scaleY=1,scaleZ=1)=>{
+let mesh=new THREE.Mesh(geometry,material);
+mesh.position.set(x,y,0);
+mesh.scale.set(scaleX,scaleY,scaleZ);
+mesh.castShadow=true;
+mesh.receiveShadow=true;
+group.add(mesh);
+};
+
+if(index===0){
+part(new THREE.CylinderGeometry(.12,.85,13,8),base,0,6.5);
+part(new THREE.TorusGeometry(1.5,.08,8,28),glow,0,4.6);
+part(new THREE.TorusGeometry(1.1,.07,8,28),glow,0,8.1);
+part(new THREE.OctahedronGeometry(.8),glow,0,12.2);
+}else if(index===1){
+part(new THREE.CylinderGeometry(1.3,1.6,2,8),base,0,1);
+for(let tier=0;tier<3;tier++){
+let y=3+tier*2.2;
+part(new THREE.CylinderGeometry(1.3-tier*.2,1.5-tier*.2,1.4,8),base,0,y);
+part(new THREE.ConeGeometry(2.5-tier*.45,.7,8),glow,0,y+.95,1,1,.8);
+}
+}else if(index===2){
+let trunk=new THREE.Mesh(new THREE.CylinderGeometry(.12,.28,8,7),base);
+trunk.position.y=4;
+trunk.rotation.z=-.08;
+trunk.castShadow=true;
+group.add(trunk);
+for(let branch=0;branch<6;branch++){
+let angle=branch*Math.PI/3;
+let leaf=new THREE.Mesh(new THREE.ConeGeometry(.4,3.4,6),glow);
+leaf.position.set(Math.cos(angle)*1.25,7.5+Math.sin(angle)*.55,0);
+leaf.rotation.z=-angle-Math.PI/2;
+leaf.scale.z=.5;
+leaf.castShadow=true;
+group.add(leaf);
+}
+}else if(index===3){
+part(new THREE.CylinderGeometry(.05,1.1,13,6),glow,0,6.5,1,1,1.3);
+part(new THREE.OctahedronGeometry(1.25),base,-1.4,4.5,.7,2,.7);
+part(new THREE.OctahedronGeometry(1.05),glow,1.4,6.3,.65,2.2,.65);
+part(new THREE.TorusGeometry(1.7,.06,6,24),glow,0,3.4);
+}else{
+part(new THREE.CylinderGeometry(1.6,2,2.4,12),base,0,1.2);
+part(new THREE.TorusGeometry(2.5,.12,10,32),glow,0,4.2,1,1,.6);
+part(new THREE.TorusGeometry(1.7,.1,10,32),glow,0,7.4,1,1,.6);
+part(new THREE.OctahedronGeometry(1.2),base,0,5.8);
+part(new THREE.CylinderGeometry(.15,.65,4,8),glow,0,9.5);
+}
+
+scene.add(group);
+group.visible=false;
+cityObjects.push(group);
+worldLandmarks.push(group);
+}
+
+for(let index=0;index<worlds.length;index++){
+for(let part=0;part<4;part++){
+createWorldLandmark(index,part%2===0?-1:1,-28-part*62);
+}
+}
+
+/* =========================
+   PERSONNAGE
+========================= */
+
+function setWorld(i){
+worldIndex=i;
+let w=worlds[i];
+
+scene.background.setHex(w.sky);
+scene.fog.color.setHex(w.fog);
+groundMat.color.setHex(w.ground);
+neon.color.setHex(w.light);
+atmosphereMaterial.color.setHex(w.accent);
+
+buildings.forEach(b=>{
+b.mat.color.setHex(w.building);
+b.mat.emissive.setHex(w.emissive);
+});
+
+windowMaterials.forEach(mat=>mat.color.setHex(w.window));
+accentMaterials.forEach(mat=>mat.color.setHex(w.accent));
+worldLandmarks.forEach(landmark=>{
+landmark.visible=landmark.userData.worldIndex===i;
+});
+
+$("worldHud").textContent=w.icon+" "+w.name;
+
+$("worldBanner").innerHTML=w.name+"<small>"+w.subtitle+" • "+(i+1)+" / "+worlds.length+"</small>";
+$("worldBanner").style.color="#"+w.coin.toString(16).padStart(6,"0");
+ $("worldBanner").style.animationDuration="5s";
+$("worldBanner").classList.remove("hidden");
+
+worldBannerTimer=5000;
+
+playWorldCue(i);
+
+sfx("world");
+
+if(ownerUnlocked)updateOwnerState();
+if(i>0)unlockAchievement("world_hopper");
+}
+
+const player=new THREE.Group();
+scene.add(player);
+player.position.set(0,0,3);
+
+const bodyMat=new THREE.MeshStandardMaterial({color:0x9b35ff,emissive:0x4c00a0,emissiveIntensity:.3});
+const darkMat=new THREE.MeshStandardMaterial({color:0x171020});
+
+const head=new THREE.Mesh(new THREE.SphereGeometry(.34,20,20),darkMat);
+head.position.y=1.65;
+player.add(head);
+
+const body=new THREE.Mesh(new THREE.BoxGeometry(.7,.85,.4),bodyMat);
+body.position.y=1.05;
+player.add(body);
+
+function limb(w,h,d,mat,x,y){
+let p=new THREE.Group();
+p.position.set(x,y,0);
+
+let m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);
+m.position.y=-h/2;
+
+p.add(m);
+player.add(p);
+return p;
+}
+
+const legL=limb(.25,.7,.3,darkMat,-.2,.72);
+const legR=limb(.25,.7,.3,darkMat,.2,.72);
+const armL=limb(.2,.65,.25,bodyMat,-.48,1.35);
+const armR=limb(.2,.65,.25,bodyMat,.48,1.35);
+
+function applySkin(){
+let s=skins.find(x=>x.id===equipped)||skins[0];
+bodyMat.color.setHex(s.color);
+bodyMat.emissive.setHex(s.color);
+bodyMat.emissiveIntensity=s.rarity==="Mythic"?.85:s.rarity==="Legendary"?.65:.3;
+playerRing.material.color.setHex(s.color);
+if(skinAccessory){
+player.remove(skinAccessory);
+disposeGroupResources(skinAccessory);
+}
+skinAccessory=createSkinAccessory(player,s);
+}
+
+/* =========================
+   EFFETS
+========================= */
+
+const particles=[];
+const particleGeometry=new THREE.SphereGeometry(.055,6,6);
+const particleMaterials=new Map();
+
+function burst(position,color,count=12){
+let material=particleMaterials.get(color);
+if(!material){
+material=new THREE.MeshBasicMaterial({color});
+particleMaterials.set(color,material);
+}
+for(let i=0;i<count;i++){
+let mesh=new THREE.Mesh(particleGeometry,material);
+
+mesh.position.copy(position);
+scene.add(mesh);
+
+particles.push({
+mesh,
+life:500+Math.random()*300,
+v:new THREE.Vector3((Math.random()-.5)*.16,Math.random()*.15+.03,(Math.random()-.5)*.16)
+});
+}
+}
+
+function updateParticles(dt){
+for(let i=particles.length-1;i>=0;i--){
+let p=particles[i];
+p.life-=dt;
+p.mesh.position.addScaledVector(p.v,dt/16);
+p.mesh.scale.multiplyScalar(.98);
+
+if(p.life<=0){
+scene.remove(p.mesh);
+particles.splice(i,1);
+}
+}
+}
+
+const playerRing=new THREE.Mesh(
+new THREE.TorusGeometry(.65,.035,8,32),
+new THREE.MeshBasicMaterial({color:0xbd75ff,transparent:true,opacity:.5})
+);
+
+playerRing.rotation.x=Math.PI/2;
+playerRing.position.y=.05;
+player.add(playerRing);
+let skinAccessory=null;
+
+function createSkinAccessory(parent,skin){
+let group=new THREE.Group();
+let standard=new THREE.MeshStandardMaterial({
+color:skin.color,
+emissive:skin.color,
+emissiveIntensity:skin.rarity==="Mythic"?1.2:.65,
+metalness:.45,
+roughness:.25
+});
+let glow=new THREE.MeshBasicMaterial({color:skin.color});
+const add=(geometry,material,x,y,z,scaleX=1,scaleY=1,scaleZ=1)=>{
+let mesh=new THREE.Mesh(geometry,material);
+mesh.position.set(x,y,z);
+mesh.scale.set(scaleX,scaleY,scaleZ);
+mesh.castShadow=true;
+group.add(mesh);
+};
+
+switch(skin.accessory){
+case "horns":
+for(let side of [-1,1])add(new THREE.ConeGeometry(.11,.42,6),standard,side*.2,2.02,.02,1,1,1);
+break;
+case "visor":
+add(new THREE.BoxGeometry(.55,.13,.1),glow,0,1.72,.31);
+break;
+case "spikes":
+for(let side of [-1,1])add(new THREE.ConeGeometry(.14,.52,5),standard,side*.42,1.48,-.04,1,1,.8);
+add(new THREE.ConeGeometry(.12,.38,5),glow,0,1.55,-.25);
+break;
+case "shoulders":
+for(let side of [-1,1])add(new THREE.OctahedronGeometry(.28),standard,side*.43,1.48,0,1.35,.8,1);
+break;
+case "halo":
+add(new THREE.TorusGeometry(.43,.055,8,28),glow,0,2.23,0,1,1,.8);
+break;
+case "crystal":
+for(let i=0;i<3;i++)add(new THREE.OctahedronGeometry(.17),standard,(i-1)*.32,1.45+(i===1?.28:0),-.12,1,1.6,1);
+break;
+case "wings":
+case "darkWings":
+for(let side of [-1,1]){
+add(new THREE.ConeGeometry(.28,1.2,5),standard,side*.62,1.3,-.2,1,.8,.55);
+add(new THREE.ConeGeometry(.2,.9,5),glow,side*.77,1.65,-.18,1,.8,.5);
+}
+break;
+case "prism":
+for(let i=0;i<3;i++){
+let ring=new THREE.Mesh(new THREE.TorusGeometry(.38+i*.12,.025,6,24),glow);
+ring.position.set(0,1.55+i*.18,-.06);
+ring.rotation.x=Math.PI/2+i*.38;
+group.add(ring);
+}
+add(new THREE.OctahedronGeometry(.22),standard,0,2.05,0,1,1.4,1);
+break;
+case "singularity":
+add(new THREE.OctahedronGeometry(.32),standard,0,2.18,-.1,1,1.35,1);
+for(let axis=0;axis<3;axis++){
+let ring=new THREE.Mesh(new THREE.TorusGeometry(.52,.035,8,28),glow);
+ring.position.y=1.5;
+ring.rotation.set(axis*.65,axis*.85,axis*.5);
+group.add(ring);
+}
+break;
+}
+
+parent.add(group);
+return group;
+}
+
+applySkin();
+
+let previewRenderer=null;
+let previewScene=null;
+let previewCamera=null;
+let previewAvatar=null;
+
+function createPreviewAvatar(skin){
+let avatar=new THREE.Group();
+let bodyMaterial=new THREE.MeshStandardMaterial({
+color:skin.color,
+emissive:skin.color,
+emissiveIntensity:.45,
+metalness:.3,
+roughness:.3
+});
+let darkMaterial=new THREE.MeshStandardMaterial({color:0x171020,metalness:.25,roughness:.35});
+let torso=new THREE.Mesh(new THREE.BoxGeometry(.7,.85,.4),bodyMaterial);
+torso.position.y=1.05;
+avatar.add(torso);
+let head=new THREE.Mesh(new THREE.SphereGeometry(.34,20,20),darkMaterial);
+head.position.y=1.65;
+avatar.add(head);
+for(let side of [-1,1]){
+let leg=new THREE.Mesh(new THREE.BoxGeometry(.25,.7,.3),darkMaterial);
+leg.position.set(side*.2,.37,0);
+avatar.add(leg);
+let arm=new THREE.Mesh(new THREE.BoxGeometry(.2,.65,.25),bodyMaterial);
+arm.position.set(side*.48,1.02,0);
+avatar.add(arm);
+}
+let ring=new THREE.Mesh(
+new THREE.TorusGeometry(.65,.035,8,32),
+new THREE.MeshBasicMaterial({color:skin.color})
+);
+ring.rotation.x=Math.PI/2;
+ring.position.y=.05;
+avatar.add(ring);
+createSkinAccessory(avatar,skin);
+return avatar;
+}
+
+function updateSkinPreview(id){
+let skin=skins.find(item=>item.id===id)||skins[0];
+$("previewSkinName").textContent=skin.name;
+$("previewSkinInfo").textContent=skin.rarity+" • "+skin.effect;
+if(!previewRenderer){
+let canvas=$("skinPreview");
+previewRenderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true});
+previewRenderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
+previewScene=new THREE.Scene();
+previewScene.background=new THREE.Color(0x080414);
+previewCamera=new THREE.PerspectiveCamera(34,1,.1,40);
+previewCamera.position.set(0,1.45,5.4);
+previewCamera.lookAt(0,1.12,0);
+previewScene.add(new THREE.HemisphereLight(0xb78cff,0x21102d,2.4));
+let keyLight=new THREE.DirectionalLight(0xffffff,2.5);
+keyLight.position.set(-3,5,4);
+previewScene.add(keyLight);
+}
+if(previewAvatar){
+previewScene.remove(previewAvatar);
+previewAvatar.traverse(item=>{
+if(item.isMesh){
+item.geometry.dispose();
+if(Array.isArray(item.material))item.material.forEach(material=>material.dispose());
+else item.material.dispose();
+}
+});
+}
+previewAvatar=createPreviewAvatar(skin);
+previewScene.add(previewAvatar);
+let width=Math.max(1,$("skinPreview").clientWidth);
+let height=Math.max(1,$("skinPreview").clientHeight);
+previewCamera.aspect=width/height;
+previewCamera.updateProjectionMatrix();
+previewRenderer.setSize(width,height,false);
+previewRenderer.render(previewScene,previewCamera);
+}
+
+/* =========================
+   OBSTACLES
+========================= */
+
+const objects=[];
+
+const shellMat=new THREE.MeshStandardMaterial({color:0x303044,metalness:.65,roughness:.3,emissive:0x16002c});
+const trainFront=new THREE.MeshStandardMaterial({color:0x9b35ff,emissive:0x4b00aa,emissiveIntensity:.8});
+const glassMat=new THREE.MeshStandardMaterial({color:0x35cfff,emissive:0x087ca0,emissiveIntensity:.7});
+
+function disposeGroupResources(group,sharedMaterials=[]){
+let geometries=new Set();
+let materials=new Set();
+group.traverse(child=>{
+if(!child.isMesh)return;
+if(!geometries.has(child.geometry)){
+geometries.add(child.geometry);
+child.geometry.dispose();
+}
+let list=Array.isArray(child.material)?child.material:[child.material];
+list.forEach(material=>{
+if(!sharedMaterials.includes(material)&&!materials.has(material)){
+materials.add(material);
+material.dispose();
+}
+});
+});
+}
+
+function disposeGameObject(group){
+disposeGroupResources(group,[shellMat,trainFront,glassMat]);
+}
+
+function makeTrain(g){
+for(let car=0;car<3;car++){
+let z=-5+car*5.7;
+let len=car===0?5.4:5;
+
+let base=new THREE.Mesh(new THREE.BoxGeometry(2.45,2.9,len),car===0?trainFront:shellMat);
+base.position.set(0,1.65,z);
+g.add(base);
+
+let roof=new THREE.Mesh(new THREE.BoxGeometry(2.5,.18,len+.15),shellMat);
+roof.position.set(0,3.13,z);
+g.add(roof);
+
+for(let x of [-.78,.78]){
+let win=new THREE.Mesh(new THREE.BoxGeometry(.08,.72,1.05),glassMat);
+win.position.set(x,2.1,z-(car===0?1.1:0));
+g.add(win);
+}
+}
+}
+
+function addObject(type,lane,z=-85){
+let group=new THREE.Group();
+group.position.set([-3,0,3][lane],0,z);
+
+if(type==="coin"){
+let color=worlds[worldIndex].coin;
+let m=new THREE.Mesh(
+new THREE.TorusGeometry(.38,.12,8,18),
+new THREE.MeshStandardMaterial({color,emissive:color,emissiveIntensity:1.4})
+);
+m.position.y=1.1;
+group.add(m);
+
+}else if(type==="barrier"||type==="crate"){
+let m=new THREE.Mesh(
+new THREE.BoxGeometry(1.7,1.05,.8),
+new THREE.MeshStandardMaterial({color:type==="crate"?0xc47a35:0xff3030,emissive:0x550000})
+);
+m.position.y=.53;
+group.add(m);
+
+}else if(type==="overhead"){
+let m=new THREE.Mesh(
+new THREE.BoxGeometry(2.2,.55,.8),
+new THREE.MeshStandardMaterial({color:0x29bfff,emissive:0x005577})
+);
+m.position.y=1.8;
+group.add(m);
+
+for(let x of [-.95,.95]){
+let p=new THREE.Mesh(new THREE.BoxGeometry(.15,2,.15),glassMat);
+p.position.set(x,1,0);
+group.add(p);
+}
+
+}else if(type==="train"){
+makeTrain(group);
+
+}else if(type==="magnet"||type==="shield"||type==="double"||type==="speed"){
+let color=type==="magnet"?0x42dfff:type==="shield"?0x42ffad:type==="speed"?0xff7b42:0xffd447;
+
+let m=new THREE.Mesh(
+new THREE.OctahedronGeometry(.65),
+new THREE.MeshStandardMaterial({color,emissive:color,emissiveIntensity:1.5,metalness:.5,roughness:.2})
+);
+m.position.y=1.3;
+group.add(m);
+
+let ring=new THREE.Mesh(
+new THREE.TorusGeometry(.85,.06,8,20),
+new THREE.MeshBasicMaterial({color})
+);
+ring.position.y=1.3;
+group.add(ring);
+}else if(type==="chest"){
+let wood=new THREE.MeshStandardMaterial({color:0x75431c,metalness:.3,roughness:.55});
+let gold=new THREE.MeshStandardMaterial({color:0xffd447,metalness:.7,roughness:.25,emissive:0x704400,emissiveIntensity:.6});
+let base=new THREE.Mesh(new THREE.BoxGeometry(1.15,.68,.8),wood);
+base.position.y=.42;
+group.add(base);
+let lid=new THREE.Mesh(new THREE.BoxGeometry(1.2,.25,.85),gold);
+lid.position.set(0,.82,0);
+group.add(lid);
+let band=new THREE.Mesh(new THREE.BoxGeometry(.16,.83,.86),gold);
+band.position.set(0,.5,0);
+group.add(band);
+let lock=new THREE.Mesh(new THREE.BoxGeometry(.23,.25,.12),gold);
+lock.position.set(0,.53,.47);
+group.add(lock);
+}
+
+scene.add(group);
+objects.push({group,type,lane,passed:false});
+}
+
+function spawnObject(){
+let r=Math.random();
+let lane=Math.floor(Math.random()*3);
+
+let type=r<.32?"barrier":r<.52?"overhead":r<.68?"crate":"train";
+addObject(type,lane);
+}
+
+function spawnCoinPattern(){
+let lane=Math.floor(Math.random()*3);
+let pattern=Math.floor(Math.random()*3);
+
+if(pattern===0){
+for(let i=0;i<10;i++)addObject("coin",lane,-85-i*2.8);
+}else if(pattern===1){
+for(let i=0;i<10;i++)addObject("coin",i%2===0?0:2,-85-i*2.8);
+}else{
+for(let i=0;i<6;i++){
+for(let l=0;l<3;l++)addObject("coin",l,-85-i*3.3);
+}
+}
+}
+
+function spawnPower(){
+let types=["magnet","shield","double","speed"];
+addObject(types[Math.floor(Math.random()*types.length)],Math.floor(Math.random()*3));
+}
+
+function spawnChest(){
+addObject("chest",Math.floor(Math.random()*3));
+}
+
+/* =========================
+   JEU
+========================= */
+
+let playing=false;
+let paused=false;
+let lane=1;
+let score=0;
+let runCoins=0;
+let speed=.38;
+let spawnTimer=0;
+let coinTimer=0;
+let powerTimer=0;
+let chestTimer=0;
+let jumpY=0;
+let jumpV=0;
+let sliding=false;
+let slideTimer=0;
+let runTime=0;
+let magnetTime=0;
+let shieldTime=0;
+let doubleTime=0;
+let speedTime=0;
+let runDistance=0;
+let runBonus=0;
+let runHardMode=false;
+let missionDistanceRecorded=0;
+let footstepTimer=0;
+
+/* =========================
+   REVIVE
+========================= */
+
+let reviveUsed=false;
+let reviveProtection=0;
+
+const REVIVE_PRICE=2000;
+const REVIVE_PROTECTION_DURATION=3500;
+
+let reviveCountdownInterval=null;
+let reviveCountdownValue=5;
+
+function stopReviveCountdown(){
+if(reviveCountdownInterval!==null){
+clearInterval(reviveCountdownInterval);
+reviveCountdownInterval=null;
+}
+}
+
+function startReviveCountdown(){
+stopReviveCountdown();
+reviveCountdownValue=5;
+
+$("reviveCountdown").textContent="⏳ Retour au menu dans 5 secondes";
+$("reviveButton").disabled=coins<REVIVE_PRICE;
+
+$("reviveCostMessage").textContent=coins<REVIVE_PRICE
+?"❌ Il te faut 2 000 pièces pour revivre."
+:"Tu peux dépenser 2 000 pièces pour continuer.";
+
+reviveCountdownInterval=setInterval(()=>{
+reviveCountdownValue--;
+sfx("countdown");
+
+if(reviveCountdownValue<=0){
+stopReviveCountdown();
+$("reviveCountdown").textContent="Retour au menu...";
+finishRun(false,true,true);
+return;
+}
+
+$("reviveCountdown").textContent="⏳ Retour au menu dans "+reviveCountdownValue+" secondes";
+},1000);
+}
+
+const WORLD_DURATION=180000;
+const TOTAL_DURATION=WORLD_DURATION*worlds.length;
+
+/* =========================
+   COMMANDES
+========================= */
+
+function move(dir){
+if(!playing||paused)return;
+
+let oldLane=lane;
+lane=clamp(lane+dir,0,2);
+
+if(lane!==oldLane)sfx("lane");
+}
+
+function jump(){
+if(!playing||paused||jumpY>0||sliding)return;
+
+jumpV=.25;
+sfx("jump");
+burst(player.position,worlds[worldIndex].coin,5);
+}
+
+function slide(){
+if(!playing||paused||sliding)return;
+
+sliding=true;
+slideTimer=650;
+sfx("slide");
+}
+
+function toast(message){
+let el=$("toast");
+el.textContent=message;
+el.style.display="block";
+
+clearTimeout(toast.timer);
+toast.timer=setTimeout(()=>{
+el.style.display="none";
+},1800);
+}
+
+/* =========================
+   START GAME
+========================= */
+
+function startGame(){
+stopReviveCountdown();
+stopWorldCue();
+kairoxTrack.pause();
+frenchTrack.pause();
+
+if(!playerPseudo){
+showWelcome();
+return;
+}
+
+if(!playerDevice){
+showDeviceChoice();
+return;
+}
+
+applyDeviceMode();
+initAudio();
+stopLobbyMusic();
+
+hideScreens();
+
+playing=true;
+paused=false;
+
+lane=1;
+score=0;
+runCoins=0;
+speed=.38;
+
+spawnTimer=0;
+coinTimer=0;
+powerTimer=0;
+chestTimer=0;
+
+jumpY=0;
+jumpV=0;
+
+sliding=false;
+slideTimer=0;
+
+runTime=0;
+runDistance=0;
+runBonus=0;
+runHardMode=hardModeSelected;
+missionDistanceRecorded=0;
+footstepTimer=0;
+
+magnetTime=0;
+shieldTime=0;
+doubleTime=0;
+speedTime=0;
+
+reviveUsed=false;
+reviveProtection=0;
+
+$("reviveMessage").textContent="";
+$("reviveCountdown").textContent="⏳ Retour au menu dans 5 secondes";
+$("reviveButton").disabled=false;
+$("reviveCostMessage").textContent="";
+
+objects.forEach(o=>{
+scene.remove(o.group);
+disposeGameObject(o.group);
+});
+objects.length=0;
+
+particles.forEach(p=>scene.remove(p.mesh));
+particles.length=0;
+
+player.position.set(0,0,3);
+player.scale.y=1;
+playerStats.totalRuns++;
+
+$("hud").style.display="flex";
+$("controls").style.display=playerDevice==="mobile"?"flex":"none";
+
+$("timer").style.display="block";
+$("gameMenuButton").style.display="block";
+$("pauseButton").style.display="block";
+$("powerHud").style.display="block";
+$("missionHud").style.display="block";
+
+if(ownerUnlocked){
+$("ownerAdminButton").style.display="block";
+$("ownerAdminPanel").style.display="none";
+}else{
+$("ownerAdminButton").style.display="none";
+$("ownerAdminPanel").style.display="none";
+}
+
+setWorld(0);
+
+updateCoins();
+updateProfile();
+updatePowerHud();
+save();
+
+if(ownerUnlocked)updateOwnerState();
+
+sfx("start");
+}
+
+/* =========================
+   PAUSE
+========================= */
+
+function togglePause(){
+if(!playing)return;
+
+paused=!paused;
+
+$("pauseScreen").classList.toggle("hidden",!paused);
+$("pauseButton").textContent=paused?"▶ REPRENDRE":"⏸ PAUSE";
+
+if(paused){
+kairoxTrack.pause();
+frenchTrack.pause();
+stopWorldCue();
+
+$("ownerAdminPanel").style.display="none";
+
+sfx("click");
+}else{
+sfx("start");
+if(!playing)return;
+}
+}
+
+/* =========================
+   BONUS
+========================= */
+
+function updatePowerHud(){
+let active=[];
+
+if(magnetTime>0)active.push("🧲 AIMANT "+Math.ceil(magnetTime/1000)+"s");
+if(shieldTime>0)active.push("🛡️ BOUCLIER "+Math.ceil(shieldTime/1000)+"s");
+if(speedTime>0)active.push("⚡ VITESSE "+Math.ceil(speedTime/1000)+"s");
+if(doubleTime>0)active.push("🪙 PIÈCES X2 "+Math.ceil(doubleTime/1000)+"s");
+
+$("powerHud").textContent=active.join(" • ")||"⚡ AUCUN BONUS";
+}
+
+function createCoinFlash(position,amount){
+let vector=position.clone();
+vector.project(camera);
+
+let x=(vector.x*.5+.5)*innerWidth;
+let y=(-vector.y*.5+.5)*innerHeight;
+
+let el=document.createElement("div");
+el.className="coinFlash";
+el.textContent="+"+amount+" 🪙";
+el.style.left=x+"px";
+el.style.top=y+"px";
+
+document.body.appendChild(el);
+setTimeout(()=>el.remove(),700);
+}
+
+function collectCoin(){
+let amount=ownerCoinMultiplier*(doubleTime>0?2:1);
+
+runCoins+=amount;
+coins+=amount;
+playerStats.totalCoinsEarned+=amount;
+
+updateMission("coins",amount);
+unlockAchievement("first_coin");
+save();
+
+sfx("coin");
+return amount;
+}
+
+function collectChest(){
+let amount=(50+worldIndex*25)*ownerCoinMultiplier*(doubleTime>0?2:1);
+runCoins+=amount;
+coins+=amount;
+playerStats.chests++;
+playerStats.totalCoinsEarned+=amount;
+updateMission("coins",amount);
+updateMission("chests",1);
+save();
+toast("🗝️ COFFRE SECRET • +"+amount+" 🪙");
+sfx("mission");
+}
+
+function activatePower(type){
+if(type==="magnet"){
+magnetTime=9000+upgrades.magnet*2000;
+toast("🧲 AIMANT ACTIVÉ !");
+}
+
+if(type==="shield"){
+shieldTime=10000+upgrades.shield*2000;
+toast("🛡️ BOUCLIER ACTIVÉ !");
+}
+
+if(type==="double"){
+doubleTime=10000+upgrades.doubleCoins*2500;
+toast("🪙 PIÈCES X2 ACTIVÉES !");
+}
+
+if(type==="speed"){
+speedTime=8000+upgrades.speed*1500;
+toast("⚡ BOOST DE VITESSE ACTIVÉ !");
+}
+
+sfx("power");
+updatePowerHud();
+}
+
+/* =========================
+   FIN DE PARTIE
+========================= */
+
+function finishRun(won,forceGameOver=false,goToMenu=false){
+if(!playing&&!forceGameOver)return;
+
+if(!won&&!forceGameOver&&!reviveUsed){
+
+playing=false;
+paused=false;
+
+stopWorldCue();
+hideGameUI();
+hideScreens();
+
+$("reviveMessage").textContent="";
+$("revivePanel").classList.remove("hidden");
+
+sfx("dead");
+startReviveCountdown();
+return;
+}
+
+stopReviveCountdown();
+stopWorldCue();
+
+playing=false;
+paused=false;
+
+$("ownerAdminPanel").style.display="none";
+
+if(won){
+sfx("win");
+}else{
+sfx("gameover");
+}
+
+playerStats.completedRuns++;
+playerStats.bestScore=Math.max(playerStats.bestScore,score);
+playerStats.longestDistance=Math.max(playerStats.longestDistance,runDistance);
+playerStats.totalDistance+=runDistance;
+playerStats.mostCoins=Math.max(playerStats.mostCoins,runCoins);
+best=Math.max(best,score);
+updateMission("score",score);
+updateMission("runs",1);
+let remainingMissionDistance=runDistance-missionDistanceRecorded;
+if(remainingMissionDistance>0)updateMission("distance",remainingMissionDistance);
+if(won){
+updateMission("wins",1);
+unlockAchievement("all_worlds");
+if(runHardMode)unlockAchievement("hard_clear");
+}
+runBonus=Math.floor(runDistance/250)+Math.floor(score/1000)+(won?1000:0);
+coins+=runBonus;
+playerStats.totalCoinsEarned+=runBonus;
+saveRunToTops();
+
+save();
+updateProfile();
+
+hideGameUI();
+
+if(goToMenu){
+showMenu();
+return;
+}
+
+if(won){
+$("victoryScore").textContent=score;
+$("victoryCoins").textContent=runCoins;
+$("victoryBonus").textContent=runBonus;
+$("victory").classList.remove("hidden");
+}else{
+$("finalScore").textContent=score;
+$("finalBest").textContent=best;
+$("finalCoins").textContent=runCoins;
+$("finalDistance").textContent=Math.floor(runDistance);
+$("finalBonus").textContent=runBonus;
+$("overPlayer").textContent=playerPseudo;
+$("gameOver").classList.remove("hidden");
+}
+}
+
+/* =========================
+   RÉANIMATION
+========================= */
+
+function revivePlayer(){
+if(reviveUsed){
+$("reviveMessage").textContent="❌ Tu as déjà utilisé ta réanimation.";
+return;
+}
+
+if(coins<REVIVE_PRICE){
+$("reviveMessage").textContent="❌ Tu n'as pas assez de pièces !";
+return;
+}
+
+stopReviveCountdown();
+stopWorldCue();
+
+coins-=REVIVE_PRICE;
+reviveUsed=true;
+reviveProtection=REVIVE_PROTECTION_DURATION;
+
+save();
+
+for(let i=objects.length-1;i>=0;i--){
+let o=objects[i];
+
+if(o.group.position.z>-25){
+scene.remove(o.group);
+disposeGameObject(o.group);
+objects.splice(i,1);
+}
+}
+
+player.position.y=0;
+player.scale.y=1;
+
+jumpY=0;
+jumpV=0;
+sliding=false;
+slideTimer=0;
+
+hideScreens();
+
+playing=true;
+paused=false;
+
+$("hud").style.display="flex";
+$("controls").style.display=playerDevice==="mobile"?"flex":"none";
+
+$("timer").style.display="block";
+$("gameMenuButton").style.display="block";
+$("pauseButton").style.display="block";
+$("powerHud").style.display="block";
+$("missionHud").style.display="block";
+
+if(ownerUnlocked){
+$("ownerAdminButton").style.display="block";
+}
+
+$("pauseButton").textContent="⏸ PAUSE";
+$("worldBanner").classList.add("hidden");
+playWorldCue(worldIndex);
+
+updateCoins();
+updatePowerHud();
+
+if(ownerUnlocked)updateOwnerState();
+
+sfx("revive");
+burst(player.position,0x55ddff,28);
+toast("❤️ RÉANIMATION RÉUSSIE !");
+}
+
+/* =========================
+   UPDATE
+========================= */
+
+function update(dt){
+if(!playing||paused)return;
+
+if(reviveProtection>0){
+reviveProtection=Math.max(0,reviveProtection-dt);
+}
+
+runTime+=dt;
+
+let multiplier=doubleTime>0?2:1;
+
+score+=Math.floor(speed*dt*.04*multiplier);
+
+speed=Math.min(1.3,speed+dt*.000004);
+
+magnetTime=Math.max(0,magnetTime-dt);
+shieldTime=Math.max(0,shieldTime-dt);
+doubleTime=Math.max(0,doubleTime-dt);
+speedTime=Math.max(0,speedTime-dt);
+
+updatePowerHud();
+
+let nextWorld=Math.min(worlds.length-1,Math.floor(runTime/WORLD_DURATION));
+
+if(nextWorld!==worldIndex)setWorld(nextWorld);
+
+if(worldBannerTimer>0){
+worldBannerTimer-=dt;
+if(worldBannerTimer<=0)$("worldBanner").classList.add("hidden");
+}
+
+let elapsed=Math.min(runTime,TOTAL_DURATION);
+$("timer").textContent="⏱️ "+formatDuration(elapsed);
+
+if(runTime>=TOTAL_DURATION){
+finishRun(true);
+return;
+}
+
+/* =========================
+   OWNER SPEED
+========================= */
+
+let effectiveSpeed=speed*ownerSpeedMultiplier;
+if(runHardMode)effectiveSpeed*=1.18;
+if(speedTime>0)effectiveSpeed*=1.35+upgrades.speed*.05;
+runDistance+=effectiveSpeed*dt/16;
+
+/* spawn */
+
+spawnTimer+=dt;
+
+if(spawnTimer>Math.max(520,1100/effectiveSpeed)){
+spawnObject();
+spawnTimer=0;
+}
+
+coinTimer+=dt;
+
+if(coinTimer>1650){
+spawnCoinPattern();
+coinTimer=0;
+}
+
+powerTimer+=dt;
+
+if(powerTimer>11500){
+if(Math.random()<.75)spawnPower();
+powerTimer=0;
+}
+
+chestTimer+=dt;
+if(chestTimer>=28000){
+if(Math.random()<.65)spawnChest();
+chestTimer=0;
+}
+
+/* saut */
+
+if(jumpY>0||jumpV>0){
+jumpY+=jumpV*dt/16;
+jumpV-=.012*dt/16;
+
+if(jumpY<0){
+jumpY=0;
+jumpV=0;
+sfx("land");
+}
+}
+
+/* slide */
+
+if(sliding){
+slideTimer-=dt;
+if(slideTimer<=0)sliding=false;
+}
+
+/* mouvement joueur */
+
+let targetX=[-3,0,3][lane];
+
+player.position.x+=(targetX-player.position.x)*Math.min(1,dt*.012);
+player.position.y=jumpY;
+player.scale.y=sliding?.55:1;
+
+let run=runTime*.018;
+
+if(!sliding){
+legL.rotation.x=Math.sin(run)*.85;
+legR.rotation.x=Math.sin(run+Math.PI)*.85;
+armL.rotation.x=Math.sin(run+Math.PI)*.65;
+armR.rotation.x=Math.sin(run)*.65;
+}else{
+legL.rotation.x=-1.1;
+legR.rotation.x=-1.1;
+armL.rotation.x=-.5;
+armR.rotation.x=-.5;
+}
+
+if(jumpY===0&&!sliding){
+footstepTimer+=dt;
+if(footstepTimer>=430){
+footstepTimer=0;
+sfx("footstep");
+}
+}else{
+footstepTimer=0;
+}
+
+/* anneau joueur */
+
+playerRing.rotation.z+=.025;
+
+let ringPulse=1+Math.sin(runTime*.008)*.08;
+playerRing.scale.set(ringPulse,ringPulse,ringPulse);
+playerRing.material.opacity=shieldTime>0||ownerGodMode?.9:.45;
+
+/* traverses */
+
+for(let s of sleepers){
+s.position.z+=effectiveSpeed*dt/16;
+if(s.position.z>10)s.position.z-=198;
+}
+
+for(let tile of groundTiles){
+tile.position.z+=effectiveSpeed*dt/16;
+if(tile.position.z>45)tile.position.z-=400;
+}
+for(let tile of railTiles){
+tile.position.z+=effectiveSpeed*dt/16;
+if(tile.position.z>45)tile.position.z-=400;
+}
+
+/* ville */
+
+const cityMovement=effectiveSpeed*dt/16;
+
+for(let cityObject of cityObjects){
+cityObject.position.z+=cityMovement;
+if(cityObject.position.z>18)cityObject.position.z-=CITY_LENGTH;
+}
+
+let atmosphereAttribute=atmosphereGeometry.getAttribute("position");
+for(let i=0;i<atmosphereAttribute.count;i++){
+let z=atmosphereAttribute.getZ(i)+cityMovement*.72;
+if(z>15)z-=150;
+atmosphereAttribute.setZ(i,z);
+}
+atmosphereAttribute.needsUpdate=true;
+
+if(runDistance-missionDistanceRecorded>=25){
+let distanceProgress=runDistance-missionDistanceRecorded;
+updateMission("distance",distanceProgress);
+missionDistanceRecorded=runDistance;
+}
+
+/* objets */
+
+for(let i=objects.length-1;i>=0;i--){
+let o=objects[i];
+
+o.group.position.z+=effectiveSpeed*dt/16;
+
+if(o.type==="coin"||o.type==="magnet"||o.type==="shield"||o.type==="double"||o.type==="speed"){
+o.group.rotation.y+=.07;
+o.group.position.y=1.1+Math.sin(runTime*.006+i)*.12;
+}else if(o.type==="chest"){
+o.group.rotation.y=Math.sin(runTime*.0015+i)*.12;
+o.group.position.y=.08+Math.sin(runTime*.004+i)*.08;
+}
+
+let close=Math.abs(player.position.x-o.group.position.x)<1.35;
+
+/* aimant */
+
+let magnetRange=18+upgrades.magnet*4;
+if(o.type==="coin"&&magnetTime>0&&o.group.position.z>-magnetRange&&o.group.position.z<5){
+o.group.position.x+=(player.position.x-o.group.position.x)*.09;
+}
+
+if(o.group.position.z>1.8&&!o.passed){
+o.passed=true;
+
+if(close){
+
+if(o.type==="coin"){
+let amount=collectCoin();
+createCoinFlash(o.group.position,amount);
+
+burst(o.group.position,0xffe77a,16);
+burst(o.group.position,worlds[worldIndex].coin,8);
+
+scene.remove(o.group);
+disposeGameObject(o.group);
+objects.splice(i,1);
+continue;
+}
+
+if(o.type==="chest"){
+collectChest();
+burst(o.group.position,0xffd447,26);
+scene.remove(o.group);
+disposeGameObject(o.group);
+objects.splice(i,1);
+continue;
+}
+
+if(["magnet","shield","double","speed"].includes(o.type)){
+activatePower(o.type);
+
+burst(o.group.position,0x55ddff,22);
+burst(o.group.position,worlds[worldIndex].coin,8);
+
+scene.remove(o.group);
+disposeGameObject(o.group);
+objects.splice(i,1);
+continue;
+}
+
+if(["train","barrier","crate","overhead"].includes(o.type)){
+
+let hit=o.type==="overhead"
+?!sliding
+:(o.type==="barrier"||o.type==="crate")
+?jumpY<1.15
+:true;
+
+if(hit){
+
+if(ownerGodMode){
+
+burst(player.position,0xffd34e,18);
+toast("👑 OWNER : COLLISION IGNORÉE");
+
+}else if(reviveProtection>0){
+
+burst(player.position,0x55ddff,14);
+toast("🛡️ PROTECTION ACTIVE");
+
+}else if(shieldTime>0){
+
+shieldTime=0;
+sfx("shield");
+
+burst(player.position,0x40ffff,28);
+toast("🛡️ BOUCLIER : COLLISION ÉVITÉE !");
+
+}else{
+
+burst(player.position,0xff3366,20);
+finishRun(false);
+return;
+
+}
+}
+}
+}
+}
+
+if(o.group.position.z>17){
+scene.remove(o.group);
+disposeGameObject(o.group);
+objects.splice(i,1);
+}
+}
+
+/* particules */
+
+updateParticles(dt);
+
+/* affichage */
+
+$("score").textContent=score;
+$("best").textContent=best;
+$("runCoins").textContent=runCoins;
+$("runDistance").textContent=Math.floor(runDistance);
+
+updateMissionDisplay();
+
+if(ownerUnlocked){
+updateOwnerState();
+}
+}
+
+function updateMissionDisplay(){
+let daily=periodicMissionState.daily||{};
+$("missionHud").textContent="🎯 JOUR : 🪙 "+Math.floor(daily.coins||0)+"/30 • 📏 "+Math.floor(daily.distance||0)+"/1500 • 🏁 "+Math.floor(daily.runs||0)+"/1";
+}
+
+/* =========================
+   COMMANDES PC
+========================= */
+
+window.addEventListener("keydown",e=>{
+if(playerDevice!=="pc")return;
+
+let k=e.key.toLowerCase();
+
+if(["arrowup","arrowdown","arrowleft","arrowright"," "].includes(k)){
+e.preventDefault();
+}
+
+if(k==="escape"&&playing){
+togglePause();
+return;
+}
+
+if(!playing||paused)return;
+
+if(k==="arrowleft"||k==="a")move(-1);
+if(k==="arrowright"||k==="d")move(1);
+if(k==="w"||k==="arrowup"||k===" ")jump();
+if(k==="arrowdown"||k==="s")slide();
+});
+
+/* =========================
+   MOBILE
+========================= */
+
+let tx=0;
+let ty=0;
+
+renderer.domElement.addEventListener("touchstart",e=>{
+if(playerDevice!=="mobile"||!playing||paused)return;
+
+tx=e.changedTouches[0].clientX;
+ty=e.changedTouches[0].clientY;
+},{passive:true});
+
+renderer.domElement.addEventListener("touchend",e=>{
+if(playerDevice!=="mobile"||!playing||paused)return;
+
+let dx=e.changedTouches[0].clientX-tx;
+let dy=e.changedTouches[0].clientY-ty;
+
+if(Math.abs(dx)>35){
+move(dx>0?1:-1);
+}else if(Math.abs(dy)>35){
+if(dy<0)jump();
+else slide();
+}
+},{passive:true});
+
+/* =========================
+   ANIMATION
+========================= */
+
+let last=performance.now();
+
+function animate(now){
+requestAnimationFrame(animate);
+
+let dt=Math.min(now-last,40);
+last=now;
+
+update(dt);
+if(previewAvatar&&!$("shop").classList.contains("hidden")){
+previewAvatar.rotation.y+=dt*.0005;
+previewRenderer.render(previewScene,previewCamera);
+}
+
+/* caméra */
+
+let targetX=player.position.x*.22;
+camera.position.x+=(targetX-camera.position.x)*.06;
+
+camera.position.y+=(4.2+jumpY*.12-camera.position.y)*.08;
+
+camera.lookAt(player.position.x*.18,1.2,-12);
+
+if(playing&&!paused){
+let shake=shieldTime>0||ownerGodMode?.025:0;
+camera.position.x+=(Math.random()-.5)*shake;
+}
+
+renderer.render(scene,camera);
+}
+
+requestAnimationFrame(animate);
+
+/* =========================
+   RESIZE
+========================= */
+
+window.addEventListener("resize",()=>{
+camera.aspect=innerWidth/innerHeight;
+camera.updateProjectionMatrix();
+
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));
+renderer.setSize(innerWidth,innerHeight);
+});
+
+/* =========================
+   DÉMARRAGE
+========================= */
+
+function showWelcome(){
+stopReviveCountdown();
+stopWorldCue();
+
+hideScreens();
+$("welcome").classList.remove("hidden");
+$("pseudoInput").value="";
+$("pseudoMessage").textContent="Choisis ton pseudo pour commencer.";
+}
+
+updateCoins();
+updateProfile();
+applyDeviceMode();
+updateSettingsUI();
+
+if(!playerPseudo){
+showWelcome();
+}else if(!playerDevice){
+showDeviceChoice();
+}else{
+showMenu();
+}
+</script>
 </body>
 </html>
