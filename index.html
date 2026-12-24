@@ -2,64 +2,46 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>KAIROX RUSH BETA 1.2</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>KAIROX RUSH BETA 2.0</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;overflow:hidden;background:#080414;color:white;font-family:Arial}
+body{margin:0;overflow:hidden;background:#080414;color:white;font-family:Arial;touch-action:pan-y}
 canvas{display:block;width:100%;height:100%;touch-action:none}
-button{border:0;border-radius:12px;padding:14px 20px;background:linear-gradient(135deg,#b000ff,#6200ff);color:white;font-size:15px;font-weight:bold;cursor:pointer;box-shadow:0 0 18px #9b00ff66}
+button{border:1px solid #bd75ff55;border-radius:12px;padding:13px 18px;background:linear-gradient(135deg,#bd00ff,#6200ff);color:white;font-weight:900;cursor:pointer;box-shadow:0 0 18px #9b00ff55;transition:.2s}
+button:hover{filter:brightness(1.25);transform:translateY(-2px)}
 button:active{transform:scale(.96)}
+button:disabled{opacity:.45;cursor:not-allowed}
 .hidden{display:none!important}
-.screen{position:fixed;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;text-align:center;padding:18px;background:radial-gradient(ellipse at center,#52008a88,#080414ee)}
-.panel{width:min(450px,100%);max-height:90vh;overflow:auto;background:#130b22;border:1px solid #a34aff;border-radius:20px;padding:25px;box-shadow:0 0 35px #8b00ff55}
-#menu{background:radial-gradient(ellipse at 50% 40%,#8500d966,transparent 65%),linear-gradient(135deg,#080414,#1b0730)}
+.screen{position:fixed;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;text-align:center;padding:15px;background:radial-gradient(ellipse at center,#57008caa,#080414f5)}
+.panel{width:min(470px,100%);max-height:92vh;overflow:auto;background:#130b22ee;border:1px solid #a34aff;border-radius:20px;padding:23px;box-shadow:0 0 40px #8b00ff66;backdrop-filter:blur(15px)}
+#menu{background:radial-gradient(ellipse at 50% 40%,#8500d977,transparent 65%),linear-gradient(135deg,#080414,#1b0730)}
 .logo{font-size:clamp(50px,12vw,85px);font-weight:1000;font-style:italic;text-shadow:0 0 15px #b000ff,0 0 45px #8500ff;margin:0}
-.subtitle{letter-spacing:5px;color:#d4a0ff;margin:5px 0 20px}
+.subtitle{letter-spacing:4px;color:#d4a0ff;margin:8px 0 18px;font-size:12px}
 .menuContent{width:min(420px,100%)}
-.menuButtons{display:flex;flex-direction:column;gap:11px}
-.menuButtons button{width:100%;padding:15px}
+.menuButtons{display:flex;flex-direction:column;gap:10px}
+.menuButtons button{width:100%;padding:14px}
 .secondary{background:#ffffff12;border:1px solid #a34aff77;box-shadow:none}
-.coins{display:inline-block;padding:10px 20px;border-radius:30px;background:#ffffff14;color:#ffe77a;margin:12px}
-.shopGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0}
+.coins{display:inline-block;padding:10px 20px;border-radius:30px;background:#ffffff14;color:#ffe77a;margin:10px}
+.shopGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}
 .skin{background:#ffffff0b;border:1px solid #ffffff25;border-radius:13px;padding:12px}
 .skinColor{width:45px;height:45px;border-radius:50%;margin:0 auto 10px;box-shadow:0 0 20px currentColor}
 .skin button{font-size:12px;padding:9px;width:100%;margin-top:8px}
-#hud{position:fixed;z-index:3;top:12px;left:12px;display:none;gap:8px;flex-wrap:wrap}
-#hud div{background:#10051ddd;padding:10px;border-radius:9px;font-weight:bold}
+#hud{position:fixed;z-index:3;top:10px;left:10px;right:10px;display:none;gap:7px;flex-wrap:wrap;pointer-events:none}
+#hud div{background:#10051ddd;padding:9px;border:1px solid #a34aff44;border-radius:9px;font-weight:bold;font-size:13px}
 #controls{position:fixed;z-index:4;bottom:15px;left:0;right:0;display:none;justify-content:center;gap:8px}
-#controls button{padding:14px 15px}
+#controls button{padding:15px;min-width:60px}
 #soundButton{position:fixed;z-index:9;right:12px;top:12px;font-size:12px;padding:10px}
-#gameMenuButton{display:none;position:fixed;z-index:8;top:60px;right:12px;padding:11px 16px;font-size:13px}
-.supportLink{display:block;text-decoration:none;margin:14px 0}
+#gameMenuButton{display:none;position:fixed;z-index:8;top:58px;right:12px;padding:10px 15px;font-size:12px}
+#timer{position:fixed;z-index:3;top:60px;left:12px;background:#10051ddd;padding:9px 12px;border-radius:9px;font-weight:bold;display:none}
+#worldBanner{position:fixed;z-index:7;top:22%;left:50%;transform:translateX(-50%);padding:15px 25px;border:1px solid #fff8;border-radius:16px;background:#10051ddd;text-align:center;font-size:clamp(22px,6vw,38px);font-weight:900;letter-spacing:4px;text-shadow:0 0 18px currentColor;pointer-events:none;white-space:nowrap}
+#worldBanner small{display:block;font-size:12px;letter-spacing:2px;margin-top:8px;color:white}
+.deviceChoices{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.deviceCard{background:#ffffff0b;border:1px solid #a34aff77;border-radius:16px;padding:20px 8px;cursor:pointer}
+.deviceIcon{font-size:42px}
+.supportLink{display:block;text-decoration:none;margin:12px 0}
 .supportLink button{width:100%}
 input{outline:none}
-#worldBanner{position:fixed;z-index:7;top:22%;left:50%;transform:translateX(-50%);padding:16px 28px;border:1px solid #fff8;border-radius:16px;background:#10051ddd;text-align:center;font-size:clamp(22px,6vw,38px);font-weight:900;letter-spacing:4px;text-shadow:0 0 18px currentColor;pointer-events:none;white-space:nowrap}
-#worldBanner small{display:block;font-size:12px;letter-spacing:2px;margin-top:8px;color:#fff}
-#timer{position:fixed;z-index:3;top:65px;left:12px;background:#10051ddd;padding:9px 12px;border-radius:9px;font-weight:bold;display:none}
-.deviceChoices{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
-.deviceCard{background:#ffffff0b;border:1px solid #a34aff77;border-radius:16px;padding:22px 10px;cursor:pointer;transition:.2s}
-.deviceCard:hover{background:#8c20d833;transform:translateY(-3px)}
-.deviceIcon{font-size:48px;margin-bottom:12px}
-.deviceCard h3{margin:5px 0}
-.deviceCard p{font-size:12px;color:#cbb5df;margin:5px 0}
-#deviceChoice .panel{width:min(480px,100%)}
-
-/* KAIROX MUSIC */
-.musicInfo{color:#d4a0ff;font-size:13px}
-.musicPlayer{width:100%;margin:20px 0;padding:18px;background:#ffffff0b;border:1px solid #a34aff77;border-radius:15px}
-.musicPlayer audio{width:100%;margin-top:12px}
-.musicPlayer input[type=range]{width:100%;accent-color:#b000ff}
-#musicStatus{color:#d4a0ff;font-size:13px;min-height:20px}
-.musicTrack{font-weight:bold;color:#fff;margin:12px 0}
-.musicControls{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
-.musicControls button{padding:11px 14px}
-#musicCode{width:100%;padding:14px;margin:12px 0;border-radius:10px;border:1px solid #a34aff;background:#21112f;color:white;font-size:15px;text-align:center}
-#musicLockMessage{color:#ff6b9d;min-height:20px;font-size:13px}
-.musicDivider{border:0;border-top:1px solid #a34aff55;margin:22px 0}
-.musicSection{padding:12px 0}
-
-/* TOP 10 */
 .topTabs{display:flex;gap:8px;margin:18px 0}
 .topTabs button{flex:1;padding:12px 8px;font-size:12px}
 .topEntry{display:flex;align-items:center;gap:10px;text-align:left;background:#ffffff0b;border:1px solid #a34aff44;border-radius:12px;padding:12px;margin:9px 0}
@@ -69,26 +51,35 @@ input{outline:none}
 .topDetails small{color:#c5afd8}
 .topValue{font-weight:bold;color:#ffe77a;white-space:nowrap}
 .topEmpty{color:#bda8d0;padding:25px 5px}
-.topInfo{font-size:12px;color:#bda8d0;margin-top:15px}
-#topPanel .panel{width:min(480px,100%)}
-body.mobile-mode #controls button{padding:17px 18px;font-size:16px;min-width:65px}
-body.mobile-mode #controls{bottom:max(15px,env(safe-area-inset-bottom));gap:7px}
-body.mobile-mode #hud{top:8px;left:8px;right:8px;gap:5px}
-body.mobile-mode #hud div{padding:7px;font-size:12px}
-body.mobile-mode #timer{top:55px;left:8px;font-size:13px}
-body.mobile-mode #gameMenuButton{top:55px;right:8px}
-body.mobile-mode .panel{padding:19px}
-body.mobile-mode .menuButtons button{padding:13px}
-body.mobile-mode #worldBanner{font-size:22px;letter-spacing:2px;max-width:95vw;white-space:normal}
+.musicInfo{color:#d4a0ff;font-size:13px}
+.musicPlayer{width:100%;margin:15px 0;padding:16px;background:#ffffff0b;border:1px solid #a34aff77;border-radius:15px}
+.musicPlayer audio{width:100%;margin-top:12px}
+.musicPlayer input[type=range]{width:100%;accent-color:#b000ff}
+.musicControls{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.musicControls button{padding:10px}
+#musicCode{width:100%;padding:13px;margin:12px 0;border-radius:10px;border:1px solid #a34aff;background:#21112f;color:white;text-align:center}
+#musicStatus,#musicLockMessage{color:#d4a0ff;font-size:13px;min-height:20px}
+.musicDivider{border:0;border-top:1px solid #a34aff55;margin:18px 0}
+#powerHud{position:fixed;top:110px;left:12px;z-index:3;display:none;background:#10051ddd;border:1px solid #bd75ff;padding:9px 12px;border-radius:10px;font-size:12px;font-weight:bold}
+#missionHud{position:fixed;top:155px;left:12px;z-index:3;display:none;background:#10051ddd;border:1px solid #ffe77a66;padding:9px 12px;border-radius:10px;font-size:12px}
+#toast{position:fixed;z-index:10;top:20%;left:50%;transform:translateX(-50%);padding:12px 20px;border-radius:12px;background:#180729ee;border:1px solid #bd75ff;color:white;font-weight:bold;display:none;text-align:center}
+#pauseButton{position:fixed;z-index:8;top:58px;right:90px;display:none;padding:10px;font-size:12px}
+#revivePanel{z-index:12;background:radial-gradient(ellipse at center,#805000bb,#080414f5)}
+#revivePanel .panel{border:1px solid #ffcf45;box-shadow:0 0 40px #ffb70066}
+.reviveIcon{font-size:65px;margin:10px;filter:drop-shadow(0 0 15px #ffcf45)}
+.revivePrice{color:#ffe77a;font-size:28px;font-weight:1000;margin:18px}
+.reviveProtectionText{color:#75f5ff;font-size:12px}
+#reviveCountdown{color:#ffe77a;font-size:23px;font-weight:900;margin:15px 0}
+#reviveCostMessage{color:#ff9999;font-size:13px;min-height:18px}
+body.mobile-mode #controls{bottom:max(15px,env(safe-area-inset-bottom))}
+body.mobile-mode #controls button{padding:17px 14px;font-size:15px;min-width:65px}
+body.mobile-mode #hud div{padding:7px;font-size:11px}
 @media(max-width:600px){
- .deviceChoices{gap:8px}
- .deviceCard{padding:17px 7px}
- .deviceIcon{font-size:38px}
-}
-@media(max-height:650px){
- .logo{font-size:48px}
- .menuButtons{gap:7px}
- .menuButtons button{padding:11px}
+ .panel{padding:17px}
+ .deviceChoices{gap:7px}
+ .deviceCard{padding:15px 5px}
+ #worldBanner{font-size:21px;white-space:normal;width:90%;letter-spacing:2px}
+ #missionHud{top:145px}
 }
 </style>
 </head>
@@ -96,288 +87,246 @@ body.mobile-mode #worldBanner{font-size:22px;letter-spacing:2px;max-width:95vw;w
 
 <button id="soundButton" onclick="toggleSound()">🔊 SON ON</button>
 <button id="gameMenuButton" onclick="showMenu()">🏠 MENU</button>
+<button id="pauseButton" onclick="togglePause()">⏸ PAUSE</button>
 <div id="worldBanner" class="hidden"></div>
 <div id="timer">⏱️ 00:00</div>
+<div id="powerHud">⚡ AUCUN BONUS</div>
+<div id="missionHud">🎯 MISSION</div>
+<div id="toast"></div>
 
 <div id="welcome" class="screen hidden"><div class="panel">
-<h1 class="logo">KAIROX</h1>
-<h2 style="letter-spacing:4px;color:#d7a0ff">RUSH</h2>
-<p>Bienvenue dans le jeu !</p>
-<p>Choisis ton pseudo pour commencer.</p>
+<h1 class="logo">KAIROX</h1><h2 style="color:#d7a0ff">RUSH 2.0</h2>
+<p>Bienvenue dans la nouvelle version !</p>
 <input id="pseudoInput" maxlength="16" placeholder="Ton pseudo..." style="width:100%;padding:14px;border-radius:10px;border:1px solid #a34aff;background:#21112f;color:white;font-size:17px;margin:12px 0">
-<p id="pseudoMessage" style="color:#ff9df5"></p>
+<p id="pseudoMessage"></p>
 <button onclick="savePseudo()">CONFIRMER</button>
 </div></div>
 
 <div id="deviceChoice" class="screen hidden"><div class="panel">
 <h1 class="logo" style="font-size:48px">KAIROX</h1>
-<h2 style="color:#d7a0ff;letter-spacing:4px">CHOISIS TON APPAREIL</h2>
-<p>Sur quel appareil veux-tu jouer ?</p>
+<h2 style="color:#d7a0ff">CHOISIS TON APPAREIL</h2>
 <div class="deviceChoices">
 <div class="deviceCard" onclick="selectDevice('pc')"><div class="deviceIcon">🖥️</div><h3>PC</h3><p>Clavier et souris</p><button>CHOISIR</button></div>
-<div class="deviceCard" onclick="selectDevice('mobile')"><div class="deviceIcon">📱</div><h3>TÉLÉPHONE</h3><p>Commandes tactiles</p><button>CHOISIR</button></div>
+<div class="deviceCard" onclick="selectDevice('mobile')"><div class="deviceIcon">📱</div><h3>MOBILE</h3><p>Commandes tactiles</p><button>CHOISIR</button></div>
 </div>
-<p style="font-size:12px;color:#bda8d0;margin-top:20px">Tu pourras changer ton choix plus tard.</p>
+<button class="secondary" onclick="showMenu()">RETOUR</button>
 </div></div>
 
 <div id="menu" class="screen hidden"><div class="menuContent">
 <h1 class="logo">KAIROX</h1>
 <div style="font-size:29px;letter-spacing:8px;color:#d9a1ff;font-weight:900">RUSH</div>
-<p class="subtitle">BETA • RUN • JUMP • SURVIVE</p>
+<p class="subtitle">BETA 2.0 • RUN • JUMP • SURVIVE</p>
 <h3>👤 <span id="playerName">Joueur</span></h3>
 <div class="coins">🪙 <span id="menuCoins">0</span> PIÈCES</div>
 <div class="menuButtons">
 <button onclick="startTutorial()">▶ JOUER</button>
 <button class="secondary" onclick="showTop()">🏆 TOP 10</button>
-<button class="secondary" onclick="showShop()">🛍️ SHOP</button>
+<button class="secondary" onclick="showShop()">🛍️ BOUTIQUE</button>
+<button class="secondary" onclick="showMissions()">🎯 MISSIONS</button>
 <button class="secondary" onclick="showMusic()">🎵 KAIROX MUSIC</button>
 <button class="secondary" onclick="showHow()">❔ COMMENT JOUER</button>
 <button class="secondary" onclick="showSupport()">🛟 SUPPORT</button>
-<button class="secondary" onclick="changeDevice()">📱 CHANGER D'APPAREIL</button>
+<button class="secondary" onclick="changeDevice()">📱 APPAREIL</button>
 </div>
-<p style="color:#bda8d0;font-size:12px;margin-top:20px">BATS TON RECORD !</p>
+<p style="color:#bda8d0;font-size:12px;margin-top:16px">KAIROX RUSH • VERSION 2.0</p>
 </div></div>
 
-<!-- CLASSEMENT TOP 10 -->
 <div id="topPanel" class="screen hidden"><div class="panel">
-<h2>🏆 KAIROX RUSH TOP 10</h2>
-<p style="color:#d4a0ff;font-size:13px">Les meilleures performances enregistrées.</p>
-
+<h2>🏆 TOP 10 KAIROX</h2>
 <div class="topTabs">
-<button id="topMoneyTab" onclick="showTopCategory('money')">🪙 TOP ARGENT</button>
-<button class="secondary" id="topTimeTab" onclick="showTopCategory('time')">⏱️ TOP TEMPS</button>
+<button id="topMoneyTab" onclick="showTopCategory('money')">🪙 ARGENT</button>
+<button class="secondary" id="topTimeTab" onclick="showTopCategory('time')">⏱️ TEMPS</button>
 </div>
-
 <div id="topList"></div>
-<p class="topInfo">TOP 10 • Classement enregistré sur cet appareil.</p>
-<button class="secondary" onclick="showMenu()">← RETOUR AU MENU</button>
+<p style="font-size:12px;color:#bda8d0">Classement enregistré sur cet appareil.</p>
+<button class="secondary" onclick="showMenu()">RETOUR</button>
 </div></div>
 
 <div id="shop" class="screen hidden"><div class="panel">
-<h2>🛍️ BOUTIQUE KAIROX</h2>
-<div class="coins">🪙 <span id="shopCoins">0</span> PIÈCES</div>
+<h2>🛍️ BOUTIQUE</h2>
+<div class="coins">🪙 <span id="shopCoins">0</span></div>
 <div class="shopGrid" id="skinGrid"></div>
-<div class="skin" style="margin-top:15px">
-<h3>✏️ CHANGER DE PSEUDO</h3>
-<p>Ton pseudo actuel : <b id="shopPseudo">Joueur</b></p>
-<p>Prix : <b style="color:#ffe77a">5 000 🪙</b></p>
-<button onclick="changePseudo()">CHANGER MON PSEUDO</button>
-</div>
-<h2 style="margin-top:30px;color:#bd7cff;letter-spacing:5px">SOON...</h2>
-<p style="color:#a995bd;font-size:12px">De nouvelles nouveautés arrivent bientôt !</p>
-<button class="secondary" onclick="showMenu()">← RETOUR AU MENU</button>
+<button class="secondary" onclick="showMenu()">RETOUR</button>
+</div></div>
+
+<div id="missions" class="screen hidden"><div class="panel">
+<h2>🎯 MISSIONS</h2>
+<div id="missionList"></div>
+<button class="secondary" onclick="showMenu()">RETOUR</button>
 </div></div>
 
 <div id="how" class="screen hidden"><div class="panel">
 <h2>COMMENT JOUER ?</h2>
-<p>⬅️ ➡️ : changer de voie</p><p>W / ESPACE / ↑ : sauter</p><p>↓ : glisser</p>
-<p>📱 Téléphone : utilise les boutons ou les gestes tactiles.</p>
-<p>🪙 Ramasse les pièces.</p><p>🚆 Évite les trains et les obstacles.</p>
-<p>🌆 Survis dans 3 mondes de 3 minutes chacun !</p>
+<p>⬅️ ➡️ : changer de voie</p>
+<p>W / ESPACE / ↑ : sauter</p>
+<p>↓ : glisser</p>
+<p>🪙 Ramasse les pièces.</p>
+<p>🧲 Aimant : attire les pièces.</p>
+<p>🛡️ Bouclier : protège d'une collision.</p>
+<p>⚡ Multiplicateur : double ton score.</p>
+<p>Survis aux 3 mondes de 3 minutes !</p>
 <button onclick="showMenu()">RETOUR</button>
 </div></div>
 
 <div id="support" class="screen hidden"><div class="panel">
-<h2>🛟 SUPPORT KAIROX</h2><p>Rejoins notre communauté !</p>
-<a class="supportLink" href="https://discord.gg/sYYptVGMp" target="_blank" rel="noopener"><button>💬 REJOINDRE LE DISCORD</button></a>
+<h2>🛟 SUPPORT KAIROX</h2>
+<a class="supportLink" href="https://discord.gg/sYYptVGMp" target="_blank" rel="noopener"><button>💬 DISCORD</button></a>
 <a class="supportLink" href="https://www.roblox.com/communities/60820106/Kairox-Game" target="_blank" rel="noopener"><button>🎮 GROUPE ROBLOX</button></a>
-<button class="secondary" onclick="showMenu()">← RETOUR AU MENU</button>
+<button class="secondary" onclick="showMenu()">RETOUR</button>
 </div></div>
 
-<!-- KAIROX MUSIC AVEC CODE SECRET -->
 <div id="musicPanel" class="screen hidden"><div class="panel">
 <h2>🔐 KAIROX MUSIC</h2>
 <p class="musicInfo">ACCÈS PRIVÉ • KAIROX RUSH</p>
-
 <div class="musicPlayer" id="musicLock">
 <h3>🔒 ACCÈS AU LECTEUR</h3>
-<p class="musicInfo">Entre le code secret pour accéder à la musique.</p>
-<input id="musicCode" type="password" placeholder="ENTRE LE CODE SECRET" autocomplete="off">
+<input id="musicCode" type="password" placeholder="CODE SECRET" autocomplete="off">
 <button onclick="unlockKairoxMusic()">DÉVERROUILLER</button>
 <p id="musicLockMessage"></p>
 </div>
-
 <div class="musicPlayer hidden" id="musicPlayer">
-<div class="musicSection">
-<div class="musicTrack">🎧 MUSIC LARP FOR MASKO</div>
-<audio id="kairoxTrack" preload="metadata" loop>
-<source src="./uhq.mp3" type="audio/mpeg">
-Ton navigateur ne peut pas lire ce fichier audio.
-</audio>
+<h3>🎧 MUSIC LARP FOR MASKO</h3>
+<audio id="kairoxTrack" preload="metadata" loop><source src="./uhq.mp3" type="audio/mpeg"></audio>
 <div class="musicControls">
 <button onclick="playKairoxMusic()">▶ LIRE</button>
 <button class="secondary" onclick="pauseKairoxMusic()">⏸ PAUSE</button>
 <button class="secondary" onclick="stopKairoxMusic()">⏹ STOP</button>
 </div>
-<label for="musicVolume">🔊 VOLUME</label>
-<input id="musicVolume" type="range" min="0" max="1" step="0.01" value="0.7">
-</div>
-
+<label>VOLUME</label><input id="musicVolume" type="range" min="0" max="1" step=".01" value=".7">
 <hr class="musicDivider">
-
-<div class="musicSection">
-<div class="musicTrack">🇫🇷 FRENCH CONNECTION</div>
-<p class="musicInfo">TIMAR - FRENCH CONNEXION PART.3</p>
-<audio id="frenchTrack" preload="metadata" loop>
-<source src="./TIMAR%20-%20FRENCH%20CONNEXION%20PART.3.mp3" type="audio/mpeg">
-Ton navigateur ne peut pas lire ce fichier audio.
-</audio>
+<h3>🇫🇷 FRENCH CONNECTION</h3>
+<audio id="frenchTrack" preload="metadata" loop><source src="./TIMAR%20-%20FRENCH%20CONNEXION%20PART.3.mp3" type="audio/mpeg"></audio>
 <div class="musicControls">
 <button onclick="playFrenchMusic()">▶ LIRE</button>
 <button class="secondary" onclick="pauseFrenchMusic()">⏸ PAUSE</button>
 <button class="secondary" onclick="stopFrenchMusic()">⏹ STOP</button>
 </div>
-<label for="frenchVolume">🔊 VOLUME</label>
-<input id="frenchVolume" type="range" min="0" max="1" step="0.01" value="0.7">
-</div>
+<label>VOLUME</label><input id="frenchVolume" type="range" min="0" max="1" step=".01" value=".7">
 <p id="musicStatus">Lecteur prêt.</p>
 </div>
-
-<button class="secondary" onclick="showMenu()">← RETOUR AU MENU</button>
+<button class="secondary" onclick="showMenu()">RETOUR</button>
 </div></div>
 
 <div id="tutorial" class="screen hidden"><div class="panel">
-<h2>🎓 TUTORIEL</h2><p id="tutoStep">ÉTAPE 1 / 3</p>
-<h3 id="tutoText">Bienvenue dans KAIROX RUSH !</h3>
+<h2>🎓 TUTORIEL 2.0</h2>
+<p id="tutoStep">ÉTAPE 1 / 3</p>
+<h3 id="tutoText"></h3>
 <button onclick="nextTutorial()" id="nextTuto">SUIVANT</button><br><br>
-<button class="secondary" onclick="startGame()">PASSER LE TUTO</button>
+<button class="secondary" onclick="startGame()">PASSER</button>
+</div></div>
+
+<div id="pauseScreen" class="screen hidden"><div class="panel">
+<h1>⏸ PAUSE</h1>
+<p>Ta partie est en pause.</p>
+<button onclick="togglePause()">▶ REPRENDRE</button><br><br>
+<button class="secondary" onclick="startGame()">RECOMMENCER</button><br><br>
+<button class="secondary" onclick="showMenu()">QUITTER</button>
 </div></div>
 
 <div id="gameOver" class="screen hidden"><div class="panel">
-<h1 style="color:#ff65e8">GAME OVER</h1><h2 id="overPlayer">Joueur</h2>
-<h2>Score : <span id="finalScore">0</span></h2><p>Record : <span id="finalBest">0</span></p>
+<h1 style="color:#ff65e8">GAME OVER</h1>
+<h2 id="overPlayer">Joueur</h2>
+<h2>Score : <span id="finalScore">0</span></h2>
+<p>Record : <span id="finalBest">0</span></p>
 <p>Pièces gagnées : 🪙 <span id="finalCoins">0</span></p>
-<button onclick="startGame()">REJOUER</button><br><br><button class="secondary" onclick="showMenu()">MENU</button>
+<button onclick="startGame()">REJOUER</button><br><br>
+<button class="secondary" onclick="showMenu()">MENU</button>
+</div></div>
+
+<div id="revivePanel" class="screen hidden"><div class="panel">
+<div class="reviveIcon">❤️</div>
+<h1 style="color:#ffe77a">REVIVE KAIROX</h1>
+<h2>Tu as perdu !</h2>
+<p>Veux-tu continuer ta partie ?</p>
+<div class="revivePrice">🪙 2 000 PIÈCES</div>
+<p>Ton score et tes pièces seront conservés.</p>
+<p class="reviveProtectionText">🛡️ Protection temporaire après la réanimation.</p>
+<p id="reviveCountdown">⏳ Retour au menu dans 5 secondes</p>
+<p id="reviveCostMessage"></p>
+<button id="reviveButton" onclick="revivePlayer()">❤️ REVIVRE</button><br><br>
+<button class="secondary" onclick="finishRun(false,true)">ABANDONNER</button>
+<p id="reviveMessage" style="color:#ff7777"></p>
 </div></div>
 
 <div id="victory" class="screen hidden"><div class="panel">
-<h1 style="color:#ffe77a">🏆 VICTOIRE !</h1><h2>Tu as terminé les 3 mondes !</h2>
-<p>Score : <b id="victoryScore">0</b></p><p>Pièces gagnées : 🪙 <b id="victoryCoins">0</b></p>
-<button onclick="startGame()">REJOUER</button><br><br><button class="secondary" onclick="showMenu()">MENU</button>
+<h1 style="color:#ffe77a">🏆 VICTOIRE !</h1>
+<h2>Tu as terminé les 3 mondes !</h2>
+<p>Score : <b id="victoryScore">0</b></p>
+<p>Pièces : 🪙 <b id="victoryCoins">0</b></p>
+<button onclick="startGame()">REJOUER</button><br><br>
+<button class="secondary" onclick="showMenu()">MENU</button>
 </div></div>
 
 <div id="hud">
-<div>👤 <span id="hudPseudo">Joueur</span></div><div>⭐ <span id="score">0</span></div>
-<div>🏆 <span id="best">0</span></div><div>🪙 <span id="runCoins">0</span></div>
+<div>👤 <span id="hudPseudo">Joueur</span></div>
+<div>⭐ <span id="score">0</span></div>
+<div>🏆 <span id="best">0</span></div>
+<div>🪙 <span id="runCoins">0</span></div>
 <div id="worldHud">🌆 NEO NOVA</div>
 </div>
 
 <div id="controls">
-<button onclick="move(-1)">⬅</button><button onclick="jump()">⬆ SAUT</button>
-<button onclick="slide()">⬇ GLISSE</button><button onclick="move(1)">➡</button>
+<button onclick="move(-1)">⬅</button>
+<button onclick="jump()">⬆ SAUT</button>
+<button onclick="slide()">⬇</button>
+<button onclick="move(1)">➡</button>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 <script>
-if(!window.THREE)alert("Impossible de charger le moteur 3D. Vérifie ta connexion Internet.");
+"use strict";
 const $=id=>document.getElementById(id);
-
-function readNumber(key,fallback=0){
- const v=Number(localStorage.getItem(key));
- return Number.isFinite(v)&&v>=0?v:fallback;
-}
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function readNumber(k,f=0){let v=Number(localStorage.getItem(k));return Number.isFinite(v)&&v>=0?v:f}
 
 let coins=readNumber("kr_coins"),best=readNumber("kr_best");
 let playerPseudo=localStorage.getItem("kr_pseudo")||"";
 let playerDevice=localStorage.getItem("kr_device")||"";
-let owned;
-try{owned=JSON.parse(localStorage.getItem("kr_skins")||'["violet"]');if(!Array.isArray(owned))owned=["violet"]}
-catch(e){owned=["violet"]}
+let owned=[];
+try{owned=JSON.parse(localStorage.getItem("kr_skins")||'["violet"]');if(!Array.isArray(owned))owned=["violet"]}catch(e){owned=["violet"]}
 let equipped=localStorage.getItem("kr_equipped")||"violet";
-
-/* SAUVEGARDE DES CLASSEMENTS */
 let moneyTop=[],timeTop=[];
 try{
- moneyTop=JSON.parse(localStorage.getItem("kr_top_money")||"[]");
- timeTop=JSON.parse(localStorage.getItem("kr_top_time")||"[]");
- if(!Array.isArray(moneyTop))moneyTop=[];
- if(!Array.isArray(timeTop))timeTop=[];
+moneyTop=JSON.parse(localStorage.getItem("kr_top_money")||"[]");
+timeTop=JSON.parse(localStorage.getItem("kr_top_time")||"[]");
+if(!Array.isArray(moneyTop))moneyTop=[];
+if(!Array.isArray(timeTop))timeTop=[];
 }catch(e){moneyTop=[];timeTop=[]}
 
 function saveTops(){
- localStorage.setItem("kr_top_money",JSON.stringify(moneyTop));
- localStorage.setItem("kr_top_time",JSON.stringify(timeTop));
+localStorage.setItem("kr_top_money",JSON.stringify(moneyTop));
+localStorage.setItem("kr_top_time",JSON.stringify(timeTop));
 }
-
 function formatDuration(ms){
- const totalSeconds=Math.floor(ms/1000);
- const minutes=Math.floor(totalSeconds/60);
- const seconds=totalSeconds%60;
- return String(minutes).padStart(2,"0")+":"+String(seconds).padStart(2,"0");
+let s=Math.floor(ms/1000);
+return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
 }
-
 function saveRunToTops(){
- const entry={
-  name:playerPseudo||"Joueur",
-  coins:runCoins,
-  time:Math.min(runTime,TOTAL_DURATION),
-  score:score,
-  date:new Date().toLocaleDateString("fr-CA")
- };
-
- moneyTop.push({...entry});
- timeTop.push({...entry});
-
- moneyTop.sort((a,b)=>b.coins-a.coins||b.time-a.time);
- timeTop.sort((a,b)=>b.time-a.time||b.coins-a.coins);
-
- moneyTop=moneyTop.slice(0,10);
- timeTop=timeTop.slice(0,10);
-
- saveTops();
+let entry={name:playerPseudo||"Joueur",coins:runCoins,time:Math.min(runTime,TOTAL_DURATION),score,date:new Date().toLocaleDateString("fr-CA")};
+moneyTop.push({...entry});timeTop.push({...entry});
+moneyTop.sort((a,b)=>b.coins-a.coins||b.time-a.time);
+timeTop.sort((a,b)=>b.time-a.time||b.coins-a.coins);
+moneyTop=moneyTop.slice(0,10);timeTop=timeTop.slice(0,10);saveTops();
 }
-
 function showTop(){
- playing=false;
- stopMusic();
- hideScreens();
- $("topPanel").classList.remove("hidden");
- showTopCategory("money");
+playing=false;stopLobbyMusic();stopWorldCue();hideScreens();
+$("topPanel").classList.remove("hidden");showTopCategory("money");
 }
-
-function showTopCategory(category){
- const list=$("topList");
- const moneyButton=$("topMoneyTab");
- const timeButton=$("topTimeTab");
-
- moneyButton.classList.toggle("secondary",category!=="money");
- timeButton.classList.toggle("secondary",category!=="time");
-
- const entries=category==="money"?moneyTop:timeTop;
- list.innerHTML="";
-
- if(entries.length===0){
-  list.innerHTML='<div class="topEmpty">🏆 Aucun résultat pour le moment.<br><br>Joue une partie pour commencer le classement !</div>';
-  return;
- }
-
- entries.forEach((entry,index)=>{
-  const row=document.createElement("div");
-  row.className="topEntry";
-
-  const rank=document.createElement("div");
-  rank.className="topRank";
-  rank.textContent="#"+(index+1);
-
-  const details=document.createElement("div");
-  details.className="topDetails";
-
-  const name=document.createElement("b");
-  name.textContent=entry.name||"Joueur";
-
-  const info=document.createElement("small");
-  info.textContent="Score : "+(entry.score||0)+" • "+(entry.date||"");
-
-  const value=document.createElement("div");
-  value.className="topValue";
-  value.textContent=category==="money"
-   ?"🪙 "+entry.coins
-   :"⏱️ "+formatDuration(entry.time);
-
-  details.append(name,info);
-  row.append(rank,details,value);
-  list.appendChild(row);
- });
+function showTopCategory(cat){
+$("topMoneyTab").classList.toggle("secondary",cat!=="money");
+$("topTimeTab").classList.toggle("secondary",cat!=="time");
+let entries=cat==="money"?moneyTop:timeTop,list=$("topList");list.innerHTML="";
+if(!entries.length){list.innerHTML='<div class="topEmpty">🏆 Aucun résultat pour le moment.<br><br>Joue une partie pour commencer !</div>';return}
+entries.forEach((e,i)=>{
+let row=document.createElement("div");row.className="topEntry";
+let rank=document.createElement("div");rank.className="topRank";rank.textContent="#"+(i+1);
+let details=document.createElement("div");details.className="topDetails";
+let name=document.createElement("b");name.textContent=e.name||"Joueur";
+let info=document.createElement("small");info.textContent="Score : "+(e.score||0)+" • "+(e.date||"");
+let value=document.createElement("div");value.className="topValue";
+value.textContent=cat==="money"?"🪙 "+e.coins:"⏱️ "+formatDuration(e.time);
+details.append(name,info);row.append(rank,details,value);list.append(row);
+});
 }
 
 const skins=[
@@ -386,545 +335,1121 @@ const skins=[
 {id:"blue",name:"Cyber bleu",color:0x20baff,price:200},
 {id:"green",name:"Toxique",color:0x55ff70,price:350},
 {id:"gold",name:"Légende dorée",color:0xffd447,price:600},
-{id:"pink",name:"Néon rose",color:0xff38cf,price:850}
+{id:"pink",name:"Néon rose",color:0xff38cf,price:850},
+{id:"ice",name:"Ice Phantom",color:0x9df7ff,price:1200},
+{id:"dark",name:"Dark Matter",color:0x542080,price:1800}
 ];
 
-function applyDeviceMode(){document.body.classList.toggle("mobile-mode",playerDevice==="mobile")}
 function save(){
- localStorage.setItem("kr_coins",String(coins));localStorage.setItem("kr_best",String(best));
- localStorage.setItem("kr_pseudo",playerPseudo);localStorage.setItem("kr_device",playerDevice);
- localStorage.setItem("kr_skins",JSON.stringify(owned));localStorage.setItem("kr_equipped",equipped);
- updateCoins();
+localStorage.setItem("kr_coins",coins);
+localStorage.setItem("kr_best",best);
+localStorage.setItem("kr_pseudo",playerPseudo);
+localStorage.setItem("kr_device",playerDevice);
+localStorage.setItem("kr_skins",JSON.stringify(owned));
+localStorage.setItem("kr_equipped",equipped);
+updateCoins();
 }
 function updateCoins(){
- $("menuCoins").textContent=coins;$("shopCoins").textContent=coins;
- $("runCoins").textContent=runCoins;$("best").textContent=best;
- $("shopPseudo").textContent=playerPseudo||"Joueur";
+$("menuCoins").textContent=coins;
+$("shopCoins").textContent=coins;
+$("runCoins").textContent=runCoins;
+$("best").textContent=best;
 }
 function updateProfile(){
- $("playerName").textContent=playerPseudo||"Joueur";
- $("hudPseudo").textContent=playerPseudo||"Joueur";
- $("shopPseudo").textContent=playerPseudo||"Joueur";
+$("playerName").textContent=playerPseudo||"Joueur";
+$("hudPseudo").textContent=playerPseudo||"Joueur";
 }
+function applyDeviceMode(){document.body.classList.toggle("mobile-mode",playerDevice==="mobile")}
 function savePseudo(){
- const p=$("pseudoInput").value.trim();
- if(p.length<3||p.length>16||!/^[a-zA-Z0-9_ -]+$/.test(p)){
-  $("pseudoMessage").textContent="Pseudo invalide : 3 à 16 caractères, lettres, chiffres, espaces, _ ou -.";return;
- }
- playerPseudo=p;save();updateProfile();showDeviceChoice();
+let p=$("pseudoInput").value.trim();
+if(p.length<3||p.length>16||!/^[a-zA-Z0-9_ -]+$/.test(p)){
+$("pseudoMessage").textContent="Pseudo invalide : 3 à 16 caractères.";return;
+}
+playerPseudo=p;save();updateProfile();showDeviceChoice();
 }
 function showDeviceChoice(){hideScreens();$("deviceChoice").classList.remove("hidden")}
-function selectDevice(device){
- if(device!=="pc"&&device!=="mobile")return;
- playerDevice=device;applyDeviceMode();save();showMenu();
-}
+function selectDevice(d){playerDevice=d;applyDeviceMode();save();showMenu()}
 function changeDevice(){playing=false;showDeviceChoice()}
-function changePseudo(){
- if(coins<5000){alert("Il te faut 5 000 pièces !");return}
- const p=prompt("Nouveau pseudo (3 à 16 caractères) :");if(p===null)return;
- const v=p.trim();
- if(v.length<3||v.length>16||!/^[a-zA-Z0-9_ -]+$/.test(v)){alert("Pseudo invalide.");return}
- if(!confirm("Changer ton pseudo pour 5 000 pièces ?"))return;
- coins-=5000;playerPseudo=v;save();updateProfile();alert("Pseudo changé !");
-}
 
-/* AUDIO DU JEU */
-let audio=null,musicTimer=null,note=0,sound=true;
-function initAudio(){
- if(!audio)audio=new(window.AudioContext||window.webkitAudioContext)();
- if(audio.state==="suspended")audio.resume();
-}
-function tone(f,d=.2,v=.06,type="sine",delay=0){
- if(!audio||!sound)return;
- const o=audio.createOscillator(),g=audio.createGain();
- o.type=type;o.frequency.value=f;
- g.gain.setValueAtTime(.001,audio.currentTime+delay);
- g.gain.exponentialRampToValueAtTime(v,audio.currentTime+delay+.02);
- g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+delay+d);
- o.connect(g);g.connect(audio.destination);
- o.start(audio.currentTime+delay);o.stop(audio.currentTime+delay+d+.03);
-}
-function sfx(n){
- if(n==="click"){tone(600,.08,.07);tone(900,.08,.04,"sine",.05)}
- if(n==="coin"){tone(880,.12,.1);tone(1320,.18,.07,"sine",.08)}
- if(n==="jump"){tone(280,.13,.09,"triangle");tone(500,.18,.06,"triangle",.07)}
- if(n==="dead")tone(220,.5,.1,"sawtooth");
-}
-function lobbyMusic(){
- if(!sound||!audio||musicTimer||!kairoxTrack.paused||!frenchTrack.paused)return;
- const ns=[261,329,392,523,392,329,293,349];
- musicTimer=setInterval(()=>{tone(ns[note%8],.25,.04,"triangle");tone(130,.18,.04);note++},260);
-}
-function stopMusic(){clearInterval(musicTimer);musicTimer=null}
-function toggleSound(){
- sound=!sound;$("soundButton").textContent=sound?"🔊 SON ON":"🔇 SON OFF";
- if(sound){initAudio();if(!playing&&kairoxTrack.paused&&frenchTrack.paused)lobbyMusic()}else stopMusic();
-}
-
-/* LECTEUR MUSIQUE AVEC CODE SECRET */
-let musicUnlockedThisSession=false;
-const kairoxTrack=$("kairoxTrack");
-const frenchTrack=$("frenchTrack");
-const MUSIC_SECRET_CODE="KRX-9VQ7-MX42-ZP8L-6TN5";
-
-function unlockKairoxMusic(){
- const entered=$("musicCode").value.trim();
- if(entered===MUSIC_SECRET_CODE){
-  musicUnlockedThisSession=true;
-  $("musicLock").classList.add("hidden");
-  $("musicPlayer").classList.remove("hidden");
-  $("musicLockMessage").textContent="";
-  $("musicCode").value="";
- }else{
-  $("musicLockMessage").textContent="❌ CODE INCORRECT. RÉESSAYE.";
-  $("musicCode").value="";
- }
-}
-function playKairoxMusic(){
- stopMusic();frenchTrack.pause();
- kairoxTrack.volume=Number($("musicVolume").value);
- kairoxTrack.play().then(()=>{
-  $("musicStatus").textContent="▶ Lecture en cours : MUSIC LARP FOR MASKO";
- }).catch(error=>{
-  $("musicStatus").textContent="Impossible de lire uhq.mp3. Vérifie le fichier.";
-  console.error("Erreur audio KAIROX :",error);
- });
-}
-function pauseKairoxMusic(){
- kairoxTrack.pause();
- $("musicStatus").textContent="⏸ MUSIC LARP FOR MASKO en pause";
-}
-function stopKairoxMusic(){
- kairoxTrack.pause();kairoxTrack.currentTime=0;
- $("musicStatus").textContent="⏹ MUSIC LARP FOR MASKO arrêtée";
-}
-function playFrenchMusic(){
- stopMusic();kairoxTrack.pause();
- frenchTrack.volume=Number($("frenchVolume").value);
- frenchTrack.play().then(()=>{
-  $("musicStatus").textContent="▶ Lecture en cours : FRENCH CONNECTION";
- }).catch(error=>{
-  $("musicStatus").textContent="Impossible de lire le MP3 French Connection. Vérifie son nom.";
-  console.error("Erreur audio French Connection :",error);
- });
-}
-function pauseFrenchMusic(){
- frenchTrack.pause();
- $("musicStatus").textContent="⏸ FRENCH CONNECTION en pause";
-}
-function stopFrenchMusic(){
- frenchTrack.pause();frenchTrack.currentTime=0;
- $("musicStatus").textContent="⏹ FRENCH CONNECTION arrêtée";
-}
-$("musicVolume").addEventListener("input",()=>{
- kairoxTrack.volume=Number($("musicVolume").value);
-});
-$("frenchVolume").addEventListener("input",()=>{
- frenchTrack.volume=Number($("frenchVolume").value);
-});
-kairoxTrack.addEventListener("error",()=>{
- $("musicStatus").textContent="Fichier uhq.mp3 introuvable ou format audio non compatible.";
-});
-frenchTrack.addEventListener("error",()=>{
- $("musicStatus").textContent="Fichier TIMAR - FRENCH CONNEXION PART.3.mp3 introuvable.";
-});
-kairoxTrack.addEventListener("ended",()=>{
- $("musicStatus").textContent="MUSIC LARP FOR MASKO terminée";
-});
-frenchTrack.addEventListener("ended",()=>{
- $("musicStatus").textContent="FRENCH CONNECTION terminée";
-});
-
-/* MENUS */
 function hideScreens(){
- ["welcome","deviceChoice","menu","topPanel","shop","how","support","musicPanel","tutorial","gameOver","victory"]
- .forEach(x=>$(x).classList.add("hidden"));
+["welcome","deviceChoice","menu","topPanel","shop","missions","how","support","musicPanel","tutorial","pauseScreen","gameOver","revivePanel","victory"].forEach(x=>$(x).classList.add("hidden"));
+}
+function hideGameUI(){
+$("hud").style.display="none";$("controls").style.display="none";
+$("timer").style.display="none";$("gameMenuButton").style.display="none";
+$("pauseButton").style.display="none";$("powerHud").style.display="none";
+$("missionHud").style.display="none";$("worldBanner").classList.add("hidden");
 }
 function showMenu(){
- playing=false;
- stopMusic();
- hideScreens();
- $("menu").classList.remove("hidden");
- $("hud").style.display="none";$("controls").style.display="none";
- $("timer").style.display="none";$("gameMenuButton").style.display="none";
- $("worldBanner").classList.add("hidden");
- applyDeviceMode();updateCoins();updateProfile();
- if(sound&&(!kairoxTrack.paused||!frenchTrack.paused))return;
- if(sound){initAudio();lobbyMusic()}
+stopReviveCountdown();
+stopWorldCue();
+playing=false;paused=false;stopLobbyMusic();hideScreens();hideGameUI();
+$("menu").classList.remove("hidden");applyDeviceMode();updateCoins();updateProfile();
+if(sound&&kairoxTrack.paused&&frenchTrack.paused)lobbyMusic();
 }
 function showHow(){sfx("click");hideScreens();$("how").classList.remove("hidden")}
 function showSupport(){sfx("click");hideScreens();$("support").classList.remove("hidden")}
 function showShop(){sfx("click");hideScreens();$("shop").classList.remove("hidden");renderShop()}
+function showMissions(){sfx("click");hideScreens();$("missions").classList.remove("hidden");renderMissions()}
 function showMusic(){
- stopMusic();hideScreens();
- if(musicUnlockedThisSession){
-  $("musicLock").classList.add("hidden");
-  $("musicPlayer").classList.remove("hidden");
- }else{
-  $("musicLock").classList.remove("hidden");
-  $("musicPlayer").classList.add("hidden");
- }
- $("musicCode").value="";
- $("musicLockMessage").textContent="";
- $("musicPanel").classList.remove("hidden");
+sfx("click");stopLobbyMusic();stopWorldCue();hideScreens();
+$("musicLock").classList.toggle("hidden",musicUnlockedThisSession);
+$("musicPlayer").classList.toggle("hidden",!musicUnlockedThisSession);
+$("musicCode").value="";$("musicLockMessage").textContent="";
+$("musicPanel").classList.remove("hidden");
 }
+
 function renderShop(){
- const grid=$("skinGrid");grid.innerHTML="";
- skins.forEach(s=>{
-  const isOwned=owned.includes(s.id),selected=equipped===s.id;
-  const card=document.createElement("div");card.className="skin";
-  card.innerHTML=`<div class="skinColor" style="background:#${s.color.toString(16).padStart(6,"0")};color:#${s.color.toString(16).padStart(6,"0")}"></div><b>${s.name}</b><p>🪙 ${s.price}</p><button>${selected?"ÉQUIPÉ":isOwned?"ÉQUIPER":"ACHETER"}</button>`;
-  card.querySelector("button").onclick=()=>{
-   sfx("click");
-   if(isOwned)equipped=s.id;
-   else if(coins>=s.price){coins-=s.price;owned.push(s.id);equipped=s.id}
-   else{alert("Pas assez de pièces !");return}
-   save();applySkin();renderShop();
-  };
-  grid.appendChild(card);
- });
- updateCoins();
+let grid=$("skinGrid");grid.innerHTML="";
+skins.forEach(s=>{
+let isOwned=owned.includes(s.id),selected=equipped===s.id;
+let card=document.createElement("div");card.className="skin";
+let color=document.createElement("div");color.className="skinColor";
+color.style.background="#"+s.color.toString(16).padStart(6,"0");
+color.style.color=color.style.background;
+let title=document.createElement("b");title.textContent=s.name;
+let price=document.createElement("p");price.textContent="🪙 "+s.price;
+let btn=document.createElement("button");btn.textContent=selected?"ÉQUIPÉ":isOwned?"ÉQUIPER":"ACHETER";
+btn.onclick=()=>{
+sfx("click");
+if(isOwned)equipped=s.id;
+else if(coins>=s.price){coins-=s.price;owned.push(s.id);equipped=s.id}
+else{toast("Pas assez de pièces !");return}
+save();applySkin();renderShop();
+};
+card.append(color,title,price,btn);grid.append(card);
+});
 }
+
+/* MISSIONS */
+let missionProgress=JSON.parse(localStorage.getItem("kr_missions")||'{"coins":0,"score":0,"runs":0}');
+const missions=[
+{id:"coins",name:"Collectionneur",desc:"Ramasse 100 pièces au total.",goal:100,reward:250},
+{id:"score",name:"Champion",desc:"Atteins 5 000 points en une partie.",goal:5000,reward:350},
+{id:"runs",name:"Persévérant",desc:"Termine 5 parties.",goal:5,reward:200}
+];
+let missionClaimed=JSON.parse(localStorage.getItem("kr_claimed")||"[]");
+function renderMissions(){
+let box=$("missionList");box.innerHTML="";
+missions.forEach(m=>{
+let value=missionProgress[m.id]||0;
+let done=value>=m.goal,claimed=missionClaimed.includes(m.id);
+let card=document.createElement("div");card.className="skin";card.style.margin="10px 0";
+let title=document.createElement("h3");title.textContent=m.name;
+let desc=document.createElement("p");desc.textContent=m.desc;
+let progress=document.createElement("p");progress.textContent=Math.min(value,m.goal)+" / "+m.goal;
+let btn=document.createElement("button");
+btn.textContent=claimed?"RÉCOMPENSE RÉCUPÉRÉE":done?"RÉCUPÉRER "+m.reward+" 🪙":"EN COURS";
+btn.disabled=!done||claimed;
+btn.onclick=()=>{if(done&&!claimed){coins+=m.reward;missionClaimed.push(m.id);localStorage.setItem("kr_claimed",JSON.stringify(missionClaimed));save();renderMissions();toast("Mission terminée ! +"+m.reward+" pièces");sfx("mission")}};
+card.append(title,desc,progress,btn);box.append(card);
+});
+}
+function updateMission(id,amount){
+missionProgress[id]=(missionProgress[id]||0)+amount;
+localStorage.setItem("kr_missions",JSON.stringify(missionProgress));
+}
+
+/* AUDIO + SFX + MUSIQUES DES MONDES */
+let audio=null,musicTimer=null,note=0,sound=true;
+let noiseBuffer=null;
+let worldCueTimer=null,worldCueTimeout=null;
+let worldCueStep=0;
+
+function initAudio(){
+try{
+if(!audio){
+audio=new(window.AudioContext||window.webkitAudioContext)();
+noiseBuffer=audio.createBuffer(1,audio.sampleRate*2,audio.sampleRate);
+let data=noiseBuffer.getChannelData(0);
+for(let i=0;i<data.length;i++)data[i]=Math.random()*2-1;
+}
+if(audio.state==="suspended")audio.resume();
+}catch(e){console.warn("Audio indisponible :",e)}
+}
+
+function tone(f,d=.2,v=.06,type="sine",delay=0){
+if(!audio||!sound)return;
+try{
+let o=audio.createOscillator(),g=audio.createGain();
+o.type=type;
+o.frequency.setValueAtTime(f,audio.currentTime+delay);
+g.gain.setValueAtTime(.001,audio.currentTime+delay);
+g.gain.exponentialRampToValueAtTime(Math.max(.001,v),audio.currentTime+delay+.015);
+g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+delay+d);
+o.connect(g);g.connect(audio.destination);
+o.start(audio.currentTime+delay);
+o.stop(audio.currentTime+delay+d+.03);
+}catch(e){}
+}
+
+function sweep(start,end,duration,volume=.07,type="sawtooth"){
+if(!audio||!sound)return;
+try{
+let o=audio.createOscillator(),g=audio.createGain();
+o.type=type;
+o.frequency.setValueAtTime(start,audio.currentTime);
+o.frequency.exponentialRampToValueAtTime(Math.max(1,end),audio.currentTime+duration);
+g.gain.setValueAtTime(.001,audio.currentTime);
+g.gain.exponentialRampToValueAtTime(volume,audio.currentTime+.015);
+g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+duration);
+o.connect(g);g.connect(audio.destination);
+o.start();o.stop(audio.currentTime+duration+.03);
+}catch(e){}
+}
+
+function noiseBurst(duration=.12,volume=.04,filterType="highpass",frequency=1200){
+if(!audio||!sound||!noiseBuffer)return;
+try{
+let src=audio.createBufferSource();
+src.buffer=noiseBuffer;
+let filter=audio.createBiquadFilter();
+filter.type=filterType;
+filter.frequency.value=frequency;
+let gain=audio.createGain();
+gain.gain.setValueAtTime(.001,audio.currentTime);
+gain.gain.exponentialRampToValueAtTime(Math.max(.001,volume),audio.currentTime+.01);
+gain.gain.exponentialRampToValueAtTime(.001,audio.currentTime+duration);
+src.connect(filter);filter.connect(gain);gain.connect(audio.destination);
+src.start();src.stop(audio.currentTime+duration+.02);
+}catch(e){}
+}
+
+function stopWorldCue(){
+if(worldCueTimer!==null){clearInterval(worldCueTimer);worldCueTimer=null}
+if(worldCueTimeout!==null){clearTimeout(worldCueTimeout);worldCueTimeout=null}
+worldCueStep=0;
+}
+
+function playWorldCue(index){
+stopWorldCue();
+stopLobbyMusic();
+
+if(!sound)return;
+initAudio();
+if(!audio)return;
+
+worldCueStep=0;
+
+/* SAKURA BAY : MÉLODIE JAPONAISE */
+if(index===1){
+const melody=[523,587,784,880,784,587,523,392,523,659,784,880,988,880,784,659,587,523,392,523,659,784,880,784,659,587,523,392,440,523];
+const bass=[131,0,196,0,147,0,220,0,131,0,196,0,147,0,220,0];
+worldCueTimer=setInterval(()=>{
+if(!sound||!playing){stopWorldCue();return}
+let s=worldCueStep%melody.length;
+tone(melody[s],.22,.035,"sine");
+if(s%2===0)tone(melody[s]*2,.13,.012,"triangle",.025);
+if(s%4===0)tone(bass[Math.floor(s/2)%bass.length]||131,.28,.025,"triangle");
+if(s%8===0)noiseBurst(.12,.009,"highpass",3500);
+worldCueStep++;
+},170);
+}
+
+/* SOL AZTECA : MUSIQUE ÉPIQUE */
+else if(index===2){
+const melody=[196,233,294,392,349,294,233,196,147,196,294,392,466,392,349,294,233,196,147,175,233,294,349,392,466,392,294,233,196,147];
+const bass=[73,0,73,0,87,0,98,0,65,0,73,0,87,0,98,0];
+worldCueTimer=setInterval(()=>{
+if(!sound||!playing){stopWorldCue();return}
+let s=worldCueStep%melody.length;
+tone(melody[s],.28,.045,"sawtooth");
+tone(melody[s]*2,.2,.018,"triangle",.025);
+if(s%2===0)tone(bass[Math.floor(s/2)%bass.length]||73,.32,.055,"triangle");
+if(s%4===0){
+noiseBurst(.18,.035,"lowpass",260);
+tone(95,.12,.025,"sine");
+}
+worldCueStep++;
+},170);
+}
+
+worldCueTimeout=setTimeout(()=>{
+stopWorldCue();
+},5000);
+}
+
+function sfx(n){
+if(!sound)return;
+initAudio();
+if(!audio)return;
+
+switch(n){
+case "click":
+tone(620,.055,.035,"sine");
+tone(900,.045,.018,"sine",.025);
+break;
+case "lane":
+sweep(500,250,.09,.035,"triangle");
+tone(760,.045,.025,"sine",.035);
+break;
+case "coin":
+tone(880,.12,.075,"sine");
+tone(1320,.16,.065,"sine",.07);
+tone(1760,.10,.025,"triangle",.13);
+break;
+case "jump":
+sweep(220,620,.19,.065,"triangle");
+noiseBurst(.055,.018,"highpass",1800);
+break;
+case "land":
+noiseBurst(.12,.075,"lowpass",500);
+tone(90,.13,.045,"sine");
+break;
+case "slide":
+noiseBurst(.22,.045,"bandpass",900);
+sweep(420,180,.18,.025,"triangle");
+break;
+case "power":
+tone(440,.16,.05,"triangle");
+tone(660,.2,.06,"sine",.08);
+tone(990,.28,.055,"sine",.16);
+break;
+case "dead":
+sweep(260,55,.55,.085,"sawtooth");
+noiseBurst(.35,.045,"lowpass",400);
+break;
+case "gameover":
+sweep(320,65,.8,.09,"sawtooth");
+tone(110,.55,.05,"triangle",.3);
+noiseBurst(.25,.025,"lowpass",350);
+break;
+case "shield":
+tone(250,.16,.055,"triangle");
+tone(520,.22,.06,"sine",.08);
+tone(850,.3,.05,"sine",.16);
+break;
+case "revive":
+tone(330,.16,.055,"sine");
+tone(494,.18,.06,"sine",.12);
+tone(659,.22,.065,"sine",.24);
+tone(988,.35,.07,"triangle",.36);
+break;
+case "world":
+tone(220,.3,.04,"sine");
+tone(330,.3,.045,"triangle",.16);
+tone(440,.4,.05,"sine",.32);
+tone(660,.5,.045,"triangle",.48);
+break;
+case "countdown":
+tone(660,.12,.055,"sine");
+tone(880,.1,.025,"triangle",.03);
+break;
+case "start":
+tone(330,.16,.05,"triangle");
+tone(440,.16,.055,"triangle",.12);
+tone(660,.25,.065,"sine",.24);
+tone(880,.35,.055,"sine",.36);
+break;
+case "win":
+tone(523,.2,.06,"sine");
+tone(659,.2,.06,"sine",.14);
+tone(784,.25,.065,"sine",.28);
+tone(1046,.45,.07,"triangle",.42);
+break;
+case "mission":
+tone(660,.12,.045,"sine");
+tone(880,.16,.05,"sine",.1);
+tone(1100,.25,.06,"triangle",.2);
+break;
+case "footstep":
+noiseBurst(.045,.018,"lowpass",300);
+tone(75,.055,.018,"sine");
+break;
+}
+}
+
+/* MUSIQUE DU LOBBY : ARCADE / ACTION */
+function lobbyMusic(){
+if(!sound||!audio||musicTimer||!kairoxTrack.paused||!frenchTrack.paused)return;
+
+stopWorldCue();
+note=0;
+
+const lead=[
+659,0,784,0,988,880,784,0,
+659,0,784,0,1175,988,880,0,
+784,0,988,0,1175,1318,1175,0,
+988,0,880,0,784,659,587,0
+];
+
+const bass=[
+82,0,82,0,110,0,98,0,
+82,0,82,0,130,0,98,0,
+73,0,73,0,98,0,110,0,
+82,0,98,0,110,0,73,0
+];
+
+const chords=[330,392,440,392,330,440,494,392];
+
+musicTimer=setInterval(()=>{
+if(!sound||playing){
+stopLobbyMusic();
+return;
+}
+
+let step=note%lead.length;
+
+if(lead[step]){
+tone(lead[step],.12,.035,"sawtooth");
+tone(lead[step]*2,.07,.012,"triangle",.015);
+}
+
+if(step%4===0){
+tone(bass[step]||82,.19,.065,"triangle");
+noiseBurst(.075,.035,"lowpass",150);
+}
+
+if(step%4===2){
+noiseBurst(.07,.022,"bandpass",2300);
+}
+
+if(step%2===0){
+tone(chords[Math.floor(step/4)%chords.length],.09,.018,"square");
+}
+
+note++;
+},115);
+}
+
+function stopLobbyMusic(){
+if(musicTimer!==null){
+clearInterval(musicTimer);
+musicTimer=null;
+}
+}
+
+function toggleSound(){
+sound=!sound;
+$("soundButton").textContent=sound?"🔊 SON ON":"🔇 SON OFF";
+
+if(sound){
+initAudio();
+if(!playing)lobbyMusic();
+sfx("click");
+}else{
+stopLobbyMusic();
+stopWorldCue();
+}
+}
+
+/* MUSIQUE PRIVÉE */
+const kairoxTrack=$("kairoxTrack"),frenchTrack=$("frenchTrack");
+let musicUnlockedThisSession=false;
+const MUSIC_SECRET_CODE="KRX-9VQ7-MX42-ZP8L-6TN5";
+
+function unlockKairoxMusic(){
+initAudio();
+if($("musicCode").value.trim()===MUSIC_SECRET_CODE){
+musicUnlockedThisSession=true;
+$("musicLock").classList.add("hidden");
+$("musicPlayer").classList.remove("hidden");
+$("musicLockMessage").textContent="";
+$("musicCode").value="";
+sfx("power");
+}else{
+$("musicLockMessage").textContent="❌ CODE INCORRECT.";
+$("musicCode").value="";
+sfx("dead");
+}
+}
+
+function playKairoxMusic(){
+initAudio();stopLobbyMusic();stopWorldCue();
+frenchTrack.pause();
+kairoxTrack.volume=Number($("musicVolume").value);
+kairoxTrack.play().then(()=>$("musicStatus").textContent="▶ MUSIC LARP FOR MASKO").catch(()=>$("musicStatus").textContent="Vérifie le fichier uhq.mp3.");
+}
+function pauseKairoxMusic(){kairoxTrack.pause();$("musicStatus").textContent="⏸ Pause";sfx("click")}
+function stopKairoxMusic(){kairoxTrack.pause();kairoxTrack.currentTime=0;$("musicStatus").textContent="⏹ Arrêtée";sfx("click")}
+
+function playFrenchMusic(){
+initAudio();stopLobbyMusic();stopWorldCue();
+kairoxTrack.pause();
+frenchTrack.volume=Number($("frenchVolume").value);
+frenchTrack.play().then(()=>$("musicStatus").textContent="▶ FRENCH CONNECTION").catch(()=>$("musicStatus").textContent="Vérifie le fichier MP3.");
+}
+function pauseFrenchMusic(){frenchTrack.pause();$("musicStatus").textContent="⏸ Pause";sfx("click")}
+function stopFrenchMusic(){frenchTrack.pause();frenchTrack.currentTime=0;$("musicStatus").textContent="⏹ Arrêtée";sfx("click")}
+
+$("musicVolume").oninput=()=>kairoxTrack.volume=Number($("musicVolume").value);
+$("frenchVolume").oninput=()=>frenchTrack.volume=Number($("frenchVolume").value);
 
 /* TUTORIEL */
 const tuto=[
- "Bienvenue dans KAIROX RUSH ! Évite les trains et les obstacles.",
- "Utilise les flèches gauche et droite pour changer de voie.",
- "Appuie sur W ou ESPACE pour sauter et sur BAS pour glisser."
+"Bienvenue dans KAIROX RUSH 2.0 ! Évite les obstacles.",
+"Change de voie pour éviter les trains et ramasser des pièces.",
+"Saute, glisse et utilise les bonus pour survivre."
 ];
 let tutoIndex=0;
-function startTutorial(){initAudio();stopMusic();tutoIndex=0;hideScreens();$("tutorial").classList.remove("hidden");updateTuto()}
-function updateTuto(){
- $("tutoStep").textContent=`ÉTAPE ${tutoIndex+1} / 3`;
- $("tutoText").textContent=tuto[tutoIndex];
- $("nextTuto").textContent=tutoIndex===2?"COMMENCER !":"SUIVANT →";
-}
-function nextTutorial(){sfx("click");if(tutoIndex<2){tutoIndex++;updateTuto()}else startGame()}
 
-/* MOTEUR 3D */
-const renderer=new THREE.WebGLRenderer({antialias:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+function startTutorial(){
+initAudio();sfx("click");stopLobbyMusic();stopWorldCue();
+tutoIndex=0;hideScreens();
+$("tutorial").classList.remove("hidden");
+updateTuto();
+}
+function updateTuto(){
+$("tutoStep").textContent="ÉTAPE "+(tutoIndex+1)+" / 3";
+$("tutoText").textContent=tuto[tutoIndex];
+$("nextTuto").textContent=tutoIndex===2?"COMMENCER !":"SUIVANT →";
+}
+function nextTutorial(){
+sfx("click");
+if(tutoIndex<2){tutoIndex++;updateTuto()}
+else startGame();
+}
+
+/* THREE.JS */
+if(!window.THREE){alert("Impossible de charger Three.js. Vérifie Internet.");}
+const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:"high-performance"});
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));
 renderer.setSize(innerWidth,innerHeight);
+renderer.shadowMap.enabled=true;
+renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 document.body.insertBefore(renderer.domElement,document.body.firstChild);
 
 const scene=new THREE.Scene();
 scene.background=new THREE.Color(0x10051e);
-scene.fog=new THREE.Fog(0x10051e,35,110);
-const camera=new THREE.PerspectiveCamera(68,innerWidth/innerHeight,.1,180);
-camera.position.set(0,4.2,9);camera.lookAt(0,1,-10);
+scene.fog=new THREE.Fog(0x10051e,35,115);
+const camera=new THREE.PerspectiveCamera(68,innerWidth/innerHeight,.1,200);
+camera.position.set(0,4.2,9);
 scene.add(new THREE.HemisphereLight(0xb78cff,0x21102d,2));
-const sun=new THREE.DirectionalLight(0xffffff,2);sun.position.set(-5,12,5);scene.add(sun);
-const neon=new THREE.PointLight(0x9b00ff,30,50);neon.position.set(0,6,-10);scene.add(neon);
-const groundMat=new THREE.MeshStandardMaterial({color:0x171323});
-const ground=new THREE.Mesh(new THREE.PlaneGeometry(12,180),groundMat);
-ground.rotation.x=-Math.PI/2;ground.position.set(0,-.12,-55);scene.add(ground);
+const sun=new THREE.DirectionalLight(0xffffff,2.2);
+sun.position.set(-5,12,5);sun.castShadow=true;scene.add(sun);
+const neon=new THREE.PointLight(0x9b00ff,30,55);
+neon.position.set(0,6,-10);scene.add(neon);
 
-for(const x of [-1.5,1.5]){
- const rail=new THREE.Mesh(new THREE.BoxGeometry(.12,.12,180),new THREE.MeshStandardMaterial({color:0xaaaabb,metalness:.8,roughness:.3}));
- rail.position.set(x,0,-55);scene.add(rail);
+const groundMat=new THREE.MeshStandardMaterial({color:0x171323,roughness:.9});
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(12,200),groundMat);
+ground.rotation.x=-Math.PI/2;ground.position.set(0,-.12,-55);ground.receiveShadow=true;scene.add(ground);
+
+const railMat=new THREE.MeshStandardMaterial({color:0xaaaabb,metalness:.8,roughness:.3});
+for(let x of [-1.5,1.5]){
+let rail=new THREE.Mesh(new THREE.BoxGeometry(.12,.12,200),railMat);
+rail.position.set(x,0,-55);scene.add(rail);
 }
 const sleepers=[];
-for(let z=8;z>-150;z-=2){
- const s=new THREE.Mesh(new THREE.BoxGeometry(5,.12,.35),new THREE.MeshStandardMaterial({color:0x66556f}));
- s.position.set(0,-.04,z);scene.add(s);sleepers.push(s);
+const sleeperMat=new THREE.MeshStandardMaterial({color:0x66556f});
+for(let z=8;z>-190;z-=2){
+let s=new THREE.Mesh(new THREE.BoxGeometry(5,.12,.35),sleeperMat);
+s.position.set(0,-.04,z);scene.add(s);sleepers.push(s);
 }
 
 /* VILLE */
 const buildings=[];
-for(const side of [-1,1])for(let i=0;i<35;i++){
- const h=7+Math.random()*18,w=3+Math.random()*3;
- const mat=new THREE.MeshStandardMaterial({color:side===-1?0x291343:0x182044,emissive:0x17002d});
- const b=new THREE.Mesh(new THREE.BoxGeometry(w,h,4),mat);
- b.position.set(side*(9+Math.random()*3),h/2,-i*7-10);scene.add(b);buildings.push({mesh:b,mat});
- for(let y=2;y<h-1;y+=2){
-  const win=new THREE.Mesh(new THREE.BoxGeometry(.35,.5,.05),new THREE.MeshBasicMaterial({color:Math.random()>.5?0x9c5aff:0x35bfff}));
-  win.position.set(b.position.x,y,b.position.z+2.03);scene.add(win);
- }
+for(let side of [-1,1])for(let i=0;i<35;i++){
+let h=7+Math.random()*18,w=3+Math.random()*3;
+let mat=new THREE.MeshStandardMaterial({color:0x291343,emissive:0x17002d});
+let b=new THREE.Mesh(new THREE.BoxGeometry(w,h,4),mat);
+b.position.set(side*(9+Math.random()*3),h/2,-i*7-10);
+scene.add(b);buildings.push({mesh:b,mat});
+for(let y=2;y<h-1;y+=2){
+let win=new THREE.Mesh(new THREE.BoxGeometry(.35,.5,.05),new THREE.MeshBasicMaterial({color:Math.random()>.5?0x9c5aff:0x35bfff}));
+win.position.set(b.position.x,y,b.position.z+2.03);scene.add(win);
 }
+}
+
 const worlds=[
- {name:"NEO NOVA",subtitle:"VILLE FUTURISTE",sky:0x10051e,fog:0x10051e,ground:0x171323,coin:0xb34cff,light:0x9b00ff,building:0x291343},
- {name:"SAKURA BAY",subtitle:"VILLE DES CERISIERS",sky:0x260d28,fog:0x35152e,ground:0x241322,coin:0xff75c8,light:0xff5ebd,building:0x4b203f},
- {name:"SOL AZTECA",subtitle:"CITÉ DU SOLEIL",sky:0x2a1608,fog:0x4a260c,ground:0x30200f,coin:0xffd34e,light:0xffa51e,building:0x503017}
+{name:"NEO NOVA",subtitle:"VILLE FUTURISTE",sky:0x10051e,fog:0x10051e,ground:0x171323,coin:0xb34cff,light:0x9b00ff,building:0x291343},
+{name:"SAKURA BAY",subtitle:"VILLE DES CERISIERS",sky:0x260d28,fog:0x35152e,ground:0x241322,coin:0xff75c8,light:0xff5ebd,building:0x4b203f},
+{name:"SOL AZTECA",subtitle:"CITÉ DU SOLEIL",sky:0x2a1608,fog:0x4a260c,ground:0x30200f,coin:0xffd34e,light:0xffa51e,building:0x503017}
 ];
+
 let worldIndex=0,worldBannerTimer=0;
-function setWorld(index){
- worldIndex=index;const w=worlds[index];
- scene.background.setHex(w.sky);scene.fog.color.setHex(w.fog);
- groundMat.color.setHex(w.ground);neon.color.setHex(w.light);
- buildings.forEach(({mat})=>{
-  mat.color.setHex(w.building);
-  mat.emissive.setHex(index===0?0x17002d:index===1?0x2b0820:0x2c1604);
- });
- $("worldHud").textContent=["🌆 ","🌸 ","☀️ "][index]+w.name;
- $("worldBanner").innerHTML=`${w.name}<small>${w.subtitle} • ${index+1}/3</small>`;
- $("worldBanner").style.color="#"+w.coin.toString(16).padStart(6,"0");
- $("worldBanner").classList.remove("hidden");worldBannerTimer=5000;
+
+function setWorld(i){
+worldIndex=i;
+let w=worlds[i];
+
+scene.background.setHex(w.sky);
+scene.fog.color.setHex(w.fog);
+groundMat.color.setHex(w.ground);
+neon.color.setHex(w.light);
+
+buildings.forEach(b=>{
+b.mat.color.setHex(w.building);
+b.mat.emissive.setHex(i===0?0x17002d:i===1?0x2b0820:0x2c1604);
+});
+
+$("worldHud").textContent=["🌆 ","🌸 ","☀️ "][i]+w.name;
+$("worldBanner").innerHTML=w.name+"<small>"+w.subtitle+" • "+(i+1)+"/3</small>";
+$("worldBanner").style.color="#"+w.coin.toString(16).padStart(6,"0");
+$("worldBanner").classList.remove("hidden");
+worldBannerTimer=4500;
+
+/* Musique spéciale à l'entrée des mondes 2 et 3 */
+if(i===1||i===2){
+playWorldCue(i);
+}else{
+stopWorldCue();
+}
+sfx("world");
 }
 
 /* PERSONNAGE */
 const player=new THREE.Group();scene.add(player);player.position.set(0,0,3);
-const bodyMat=new THREE.MeshStandardMaterial({color:0x9b35ff,emissive:0x4c00a0,emissiveIntensity:.2});
+const bodyMat=new THREE.MeshStandardMaterial({color:0x9b35ff,emissive:0x4c00a0,emissiveIntensity:.3});
 const darkMat=new THREE.MeshStandardMaterial({color:0x171020});
-const head=new THREE.Mesh(new THREE.SphereGeometry(.34,20,20),darkMat);head.position.y=1.65;player.add(head);
-const body=new THREE.Mesh(new THREE.BoxGeometry(.7,.85,.4),bodyMat);body.position.y=1.05;player.add(body);
+const head=new THREE.Mesh(new THREE.SphereGeometry(.34,20,20),darkMat);
+head.position.y=1.65;player.add(head);
+const body=new THREE.Mesh(new THREE.BoxGeometry(.7,.85,.4),bodyMat);
+body.position.y=1.05;player.add(body);
+
 function limb(w,h,d,mat,x,y){
- const p=new THREE.Group();p.position.set(x,y,0);
- const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.y=-h/2;p.add(m);player.add(p);return p;
+let p=new THREE.Group();p.position.set(x,y,0);
+let m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);
+m.position.y=-h/2;p.add(m);player.add(p);return p;
 }
 const legL=limb(.25,.7,.3,darkMat,-.2,.72);
 const legR=limb(.25,.7,.3,darkMat,.2,.72);
 const armL=limb(.2,.65,.25,bodyMat,-.48,1.35);
 const armR=limb(.2,.65,.25,bodyMat,.48,1.35);
+
 function applySkin(){
- const s=skins.find(x=>x.id===equipped)||skins[0];
- bodyMat.color.setHex(s.color);bodyMat.emissive.setHex(s.color);bodyMat.emissiveIntensity=.2;
+let s=skins.find(x=>x.id===equipped)||skins[0];
+bodyMat.color.setHex(s.color);
+bodyMat.emissive.setHex(s.color);
 }
 applySkin();
 
+/* EFFETS */
+const particles=[];
+function burst(position,color,count=12){
+for(let i=0;i<count;i++){
+let mesh=new THREE.Mesh(new THREE.SphereGeometry(.055,6,6),new THREE.MeshBasicMaterial({color}));
+mesh.position.copy(position);
+scene.add(mesh);
+particles.push({mesh,life:500+Math.random()*300,v:new THREE.Vector3((Math.random()-.5)*.16,Math.random()*.15,(Math.random()-.5)*.16)});
+}
+}
+function updateParticles(dt){
+for(let i=particles.length-1;i>=0;i--){
+let p=particles[i];p.life-=dt;p.mesh.position.addScaledVector(p.v,dt/16);
+p.mesh.scale.multiplyScalar(.98);
+if(p.life<=0){scene.remove(p.mesh);particles.splice(i,1)}
+}
+}
+
+/* OBSTACLES ET BONUS */
 const objects=[];
-function makeTrain(group){
- const shell=new THREE.MeshStandardMaterial({color:0x303044,metalness:.65,roughness:.3,emissive:0x16002c});
- const front=new THREE.MeshStandardMaterial({color:0x9b35ff,emissive:0x4b00aa,emissiveIntensity:.8});
- const glass=new THREE.MeshStandardMaterial({color:0x35cfff,emissive:0x087ca0,emissiveIntensity:.7});
- const wheelMat=new THREE.MeshStandardMaterial({color:0x111118});
- for(let car=0;car<3;car++){
-  const z=-5+car*5.7,length=car===0?5.4:5;
-  const base=new THREE.Mesh(new THREE.BoxGeometry(2.45,2.9,length),car===0?front:shell);
-  base.position.set(0,1.65,z);group.add(base);
-  const roof=new THREE.Mesh(new THREE.BoxGeometry(2.5,.18,length+.15),shell);roof.position.set(0,3.13,z);group.add(roof);
-  for(const x of [-.78,.78]){
-   const win=new THREE.Mesh(new THREE.BoxGeometry(.08,.72,1.05),glass);win.position.set(x,2.1,z-(car===0?1.1:0));group.add(win);
-  }
-  for(const x of [-.85,.85])for(const zz of [z-length*.32,z+length*.32]){
-   const wheel=new THREE.Mesh(new THREE.CylinderGeometry(.28,.28,.16,12),wheelMat);
-   wheel.rotation.z=Math.PI/2;wheel.position.set(x,.35,zz);group.add(wheel);
-  }
-  if(car===0)for(const x of [-.72,.72]){
-   const lamp=new THREE.Mesh(new THREE.SphereGeometry(.18,10,10),new THREE.MeshBasicMaterial({color:0xfff0a0}));
-   lamp.position.set(x,1.2,-7.72);group.add(lamp);
-  }
- }
+const shellMat=new THREE.MeshStandardMaterial({color:0x303044,metalness:.65,roughness:.3,emissive:0x16002c});
+const trainFront=new THREE.MeshStandardMaterial({color:0x9b35ff,emissive:0x4b00aa,emissiveIntensity:.8});
+const glassMat=new THREE.MeshStandardMaterial({color:0x35cfff,emissive:0x087ca0,emissiveIntensity:.7});
+
+function makeTrain(g){
+for(let car=0;car<3;car++){
+let z=-5+car*5.7,len=car===0?5.4:5;
+let base=new THREE.Mesh(new THREE.BoxGeometry(2.45,2.9,len),car===0?trainFront:shellMat);
+base.position.set(0,1.65,z);g.add(base);
+let roof=new THREE.Mesh(new THREE.BoxGeometry(2.5,.18,len+.15),shellMat);
+roof.position.set(0,3.13,z);g.add(roof);
+for(let x of [-.78,.78]){
+let win=new THREE.Mesh(new THREE.BoxGeometry(.08,.72,1.05),glassMat);
+win.position.set(x,2.1,z-(car===0?1.1:0));g.add(win);
 }
+}
+}
+
 function addObject(type,lane,z=-85){
- const group=new THREE.Group();group.position.set([-3,0,3][lane],0,z);
- if(type==="coin"){
-  const color=worlds[worldIndex].coin;
-  const m=new THREE.Mesh(new THREE.TorusGeometry(.38,.12,8,18),new THREE.MeshStandardMaterial({color,emissive:color,emissiveIntensity:1.2}));
-  m.position.y=1.1;group.add(m);
- }else if(type==="barrier"){
-  const m=new THREE.Mesh(new THREE.BoxGeometry(1.7,1.05,.8),new THREE.MeshStandardMaterial({color:0xff3030,emissive:0x660000}));
-  m.position.y=.53;group.add(m);
-  const stripe=new THREE.Mesh(new THREE.BoxGeometry(1.75,.16,.84),new THREE.MeshBasicMaterial({color:0xffffff}));
-  stripe.position.y=.7;group.add(stripe);
- }else if(type==="overhead"){
-  const m=new THREE.Mesh(new THREE.BoxGeometry(2.2,.55,.8),new THREE.MeshStandardMaterial({color:0x29bfff,emissive:0x005577}));
-  m.position.y=1.8;group.add(m);
-  const postMat=new THREE.MeshStandardMaterial({color:0x29bfff});
-  for(const x of [-.95,.95]){
-   const p=new THREE.Mesh(new THREE.BoxGeometry(.15,2,.15),postMat);p.position.set(x,1,0);group.add(p);
-  }
- }else if(type==="crate"){
-  const m=new THREE.Mesh(new THREE.BoxGeometry(1.5,1.4,1.3),new THREE.MeshStandardMaterial({color:0xc47a35}));
-  m.position.y=.7;group.add(m);
-  const bar=new THREE.Mesh(new THREE.BoxGeometry(1.55,.14,1.35),new THREE.MeshBasicMaterial({color:0xffd36b}));
-  bar.position.y=.7;group.add(bar);
- }else makeTrain(group);
- scene.add(group);objects.push({group,type,lane,passed:false});
+let group=new THREE.Group();group.position.set([-3,0,3][lane],0,z);
+
+if(type==="coin"){
+let color=worlds[worldIndex].coin;
+let m=new THREE.Mesh(new THREE.TorusGeometry(.38,.12,8,18),new THREE.MeshStandardMaterial({color,emissive:color,emissiveIntensity:1.4}));
+m.position.y=1.1;group.add(m);
+}else if(type==="barrier"||type==="crate"){
+let m=new THREE.Mesh(new THREE.BoxGeometry(1.7,1.05,.8),new THREE.MeshStandardMaterial({color:type==="crate"?0xc47a35:0xff3030,emissive:0x550000}));
+m.position.y=.53;group.add(m);
+}else if(type==="overhead"){
+let m=new THREE.Mesh(new THREE.BoxGeometry(2.2,.55,.8),new THREE.MeshStandardMaterial({color:0x29bfff,emissive:0x005577}));
+m.position.y=1.8;group.add(m);
+for(let x of [-.95,.95]){
+let p=new THREE.Mesh(new THREE.BoxGeometry(.15,2,.15),glassMat);
+p.position.set(x,1,0);group.add(p);
 }
+}else if(type==="train"){
+makeTrain(group);
+}else if(type==="magnet"||type==="shield"||type==="double"){
+let color=type==="magnet"?0x42dfff:type==="shield"?0x42ffad:0xffd447;
+let m=new THREE.Mesh(new THREE.OctahedronGeometry(.65),new THREE.MeshStandardMaterial({color,emissive:color,emissiveIntensity:1.5,metalness:.5,roughness:.2}));
+m.position.y=1.3;group.add(m);
+let ring=new THREE.Mesh(new THREE.TorusGeometry(.85,.06,8,20),new THREE.MeshBasicMaterial({color}));
+ring.position.y=1.3;group.add(ring);
+}
+
+scene.add(group);objects.push({group,type,lane,passed:false});
+}
+
 function spawnObject(){
- const r=Math.random(),lane=Math.floor(Math.random()*3);
- const type=r<.37?"barrier":r<.61?"overhead":r<.78?"crate":"train";
- addObject(type,lane);
+let r=Math.random(),lane=Math.floor(Math.random()*3);
+let type=r<.32?"barrier":r<.52?"overhead":r<.68?"crate":"train";
+addObject(type,lane);
 }
 function spawnCoinPattern(){
- const pattern=Math.floor(Math.random()*3),lane=Math.floor(Math.random()*3);
- if(pattern===0){for(let i=0;i<12;i++)addObject("coin",lane,-85-i*2.7)}
- else if(pattern===1){for(let i=0;i<12;i++)addObject("coin",i%2===0?0:2,-85-i*2.6)}
- else{for(let i=0;i<7;i++)for(let l=0;l<3;l++)addObject("coin",l,-85-i*3.1)}
+let lane=Math.floor(Math.random()*3),pattern=Math.floor(Math.random()*3);
+if(pattern===0){for(let i=0;i<10;i++)addObject("coin",lane,-85-i*2.8)}
+else if(pattern===1){for(let i=0;i<10;i++)addObject("coin",i%2===0?0:2,-85-i*2.8)}
+else{for(let i=0;i<6;i++)for(let l=0;l<3;l++)addObject("coin",l,-85-i*3.3)}
+}
+function spawnPower(){
+let types=["magnet","shield","double"];
+addObject(types[Math.floor(Math.random()*types.length)],Math.floor(Math.random()*3));
 }
 
 /* JEU */
-let playing=false,lane=1,score=0,runCoins=0,speed=.38;
-let spawnTimer=0,coinTimer=0,jumpY=0,jumpV=0,sliding=false,slideTimer=0,runTime=0;
+let playing=false,paused=false,lane=1,score=0,runCoins=0,speed=.38;
+let spawnTimer=0,coinTimer=0,powerTimer=0;
+let jumpY=0,jumpV=0,sliding=false,slideTimer=0,runTime=0;
+let magnetTime=0,shieldTime=0,doubleTime=0;
+let footstepTimer=0;
+
+/* ÉTAT DE RÉANIMATION */
+let reviveUsed=false;
+let reviveProtection=0;
+const REVIVE_PRICE=2000;
+const REVIVE_PROTECTION_DURATION=3500;
+let reviveCountdownInterval=null;
+let reviveCountdownValue=5;
+
+function stopReviveCountdown(){
+if(reviveCountdownInterval!==null){
+clearInterval(reviveCountdownInterval);
+reviveCountdownInterval=null;
+}
+}
+function startReviveCountdown(){
+stopReviveCountdown();
+reviveCountdownValue=5;
+$("reviveCountdown").textContent="⏳ Retour au menu dans 5 secondes";
+$("reviveButton").disabled=coins<REVIVE_PRICE;
+$("reviveCostMessage").textContent=coins<REVIVE_PRICE
+?"❌ Il te faut 2 000 pièces pour revivre."
+:"Tu peux dépenser 2 000 pièces pour continuer.";
+
+reviveCountdownInterval=setInterval(()=>{
+reviveCountdownValue--;
+sfx("countdown");
+if(reviveCountdownValue<=0){
+stopReviveCountdown();
+$("reviveCountdown").textContent="Retour au menu...";
+finishRun(false,true,true);
+return;
+}
+$("reviveCountdown").textContent="⏳ Retour au menu dans "+reviveCountdownValue+" secondes";
+},1000);
+}
+
 const WORLD_DURATION=180000,TOTAL_DURATION=WORLD_DURATION*3;
 
-function move(dir){if(!playing)return;lane=Math.max(0,Math.min(2,lane+dir));sfx("click")}
-function jump(){if(!playing||jumpY>0||sliding)return;jumpV=.25;sfx("jump")}
-function slide(){if(!playing||sliding)return;sliding=true;slideTimer=550}
+function move(dir){
+if(!playing||paused)return;
+let oldLane=lane;
+lane=clamp(lane+dir,0,2);
+if(lane!==oldLane)sfx("lane");
+}
+function jump(){
+if(!playing||paused||jumpY>0||sliding)return;
+jumpV=.25;sfx("jump");
+}
+function slide(){
+if(!playing||paused||sliding)return;
+sliding=true;slideTimer=650;sfx("slide");
+}
+function toast(message){
+let el=$("toast");el.textContent=message;el.style.display="block";
+clearTimeout(toast.timer);
+toast.timer=setTimeout(()=>el.style.display="none",1800);
+}
 
 function startGame(){
- if(!playerPseudo){showWelcome();return}
- if(!playerDevice){showDeviceChoice();return}
+stopReviveCountdown();
+stopWorldCue();
 
- applyDeviceMode();initAudio();stopMusic();hideScreens();
- playing=true;lane=1;score=0;runCoins=0;speed=.38;
- spawnTimer=0;coinTimer=0;jumpY=0;jumpV=0;sliding=false;slideTimer=0;runTime=0;
- $("timer").textContent="⏱️ 00:00";
- objects.forEach(o=>scene.remove(o.group));objects.length=0;
- player.position.set(0,0,3);player.scale.y=1;
- $("hud").style.display="flex";$("controls").style.display=playerDevice==="mobile"?"flex":"none";
- $("timer").style.display="block";$("gameMenuButton").style.display="block";
- setWorld(0);updateCoins();updateProfile();
-}
-function collectCoin(){runCoins++;coins++;save();sfx("coin")}
+if(!playerPseudo){showWelcome();return}
+if(!playerDevice){showDeviceChoice();return}
 
-function finishRun(won){
- if(!playing)return;
- playing=false;
- if(!won)sfx("dead");
+applyDeviceMode();initAudio();stopLobbyMusic();hideScreens();
+playing=true;paused=false;lane=1;score=0;runCoins=0;speed=.38;
+spawnTimer=0;coinTimer=0;powerTimer=0;jumpY=0;jumpV=0;
+sliding=false;slideTimer=0;runTime=0;footstepTimer=0;
+magnetTime=0;shieldTime=0;doubleTime=0;
 
- /* ENREGISTRE LA PARTIE DANS LES DEUX TOPS */
- saveRunToTops();
+reviveUsed=false;
+reviveProtection=0;
+$("reviveMessage").textContent="";
+$("reviveCountdown").textContent="⏳ Retour au menu dans 5 secondes";
+$("reviveButton").disabled=false;
+$("reviveCostMessage").textContent="";
 
- best=Math.max(best,score);save();
- $("hud").style.display="none";$("controls").style.display="none";
- $("timer").style.display="none";$("gameMenuButton").style.display="none";
- $("worldBanner").classList.add("hidden");
+objects.forEach(o=>scene.remove(o.group));objects.length=0;
+particles.forEach(p=>scene.remove(p.mesh));particles.length=0;
+player.position.set(0,0,3);player.scale.y=1;
 
- if(won){
-  $("victoryScore").textContent=score;
-  $("victoryCoins").textContent=runCoins;
-  $("victory").classList.remove("hidden");
- }else{
-  $("finalScore").textContent=score;
-  $("finalBest").textContent=best;
-  $("finalCoins").textContent=runCoins;
-  $("overPlayer").textContent=playerPseudo;
-  $("gameOver").classList.remove("hidden");
- }
+$("hud").style.display="flex";
+$("controls").style.display=playerDevice==="mobile"?"flex":"none";
+$("timer").style.display="block";
+$("gameMenuButton").style.display="block";
+$("pauseButton").style.display="block";
+$("powerHud").style.display="block";
+$("missionHud").style.display="block";
+
+setWorld(0);
+updateCoins();updateProfile();updatePowerHud();
+sfx("start");
 }
 
-/* UPDATE DU JEU */
+function togglePause(){
+if(!playing)return;
+paused=!paused;
+$("pauseScreen").classList.toggle("hidden",!paused);
+$("pauseButton").textContent=paused?"▶ REPRENDRE":"⏸ PAUSE";
+if(paused){
+kairoxTrack.pause();frenchTrack.pause();
+stopWorldCue();
+sfx("click");
+}else{
+sfx("start");
+}
+}
+
+function updatePowerHud(){
+let active=[];
+if(magnetTime>0)active.push("🧲 AIMANT "+Math.ceil(magnetTime/1000)+"s");
+if(shieldTime>0)active.push("🛡️ BOUCLIER "+Math.ceil(shieldTime/1000)+"s");
+if(doubleTime>0)active.push("⚡ X2 "+Math.ceil(doubleTime/1000)+"s");
+$("powerHud").textContent=active.join(" • ")||"⚡ AUCUN BONUS";
+}
+function collectCoin(){
+runCoins++;coins++;updateMission("coins",1);save();sfx("coin");
+}
+function activatePower(type){
+if(type==="magnet"){magnetTime=9000;toast("🧲 AIMANT ACTIVÉ !")}
+if(type==="shield"){shieldTime=10000;toast("🛡️ BOUCLIER ACTIVÉ !")}
+if(type==="double"){doubleTime=10000;toast("⚡ SCORE X2 ACTIVÉ !")}
+sfx("power");updatePowerHud();
+}
+
+/* FIN DE PARTIE */
+function finishRun(won,forceGameOver=false,goToMenu=false){
+if(!playing&&!forceGameOver)return;
+
+if(!won&&!forceGameOver&&!reviveUsed){
+playing=false;
+paused=false;
+stopWorldCue();
+hideGameUI();
+hideScreens();
+$("reviveMessage").textContent="";
+$("revivePanel").classList.remove("hidden");
+sfx("dead");
+startReviveCountdown();
+return;
+}
+
+stopReviveCountdown();
+stopWorldCue();
+playing=false;
+paused=false;
+if(won)sfx("win");
+else sfx("gameover");
+
+saveRunToTops();
+best=Math.max(best,score);
+updateMission("runs",1);
+save();
+hideGameUI();
+
+if(goToMenu){
+showMenu();
+return;
+}
+
+if(won){
+$("victoryScore").textContent=score;
+$("victoryCoins").textContent=runCoins;
+$("victory").classList.remove("hidden");
+}else{
+$("finalScore").textContent=score;
+$("finalBest").textContent=best;
+$("finalCoins").textContent=runCoins;
+$("overPlayer").textContent=playerPseudo;
+$("gameOver").classList.remove("hidden");
+}
+}
+
+/* RÉANIMATION */
+function revivePlayer(){
+if(reviveUsed){
+$("reviveMessage").textContent="❌ Tu as déjà utilisé ta réanimation.";
+return;
+}
+if(coins<REVIVE_PRICE){
+$("reviveMessage").textContent="❌ Tu n'as pas assez de pièces !";
+return;
+}
+
+stopReviveCountdown();
+stopWorldCue();
+
+coins-=REVIVE_PRICE;
+reviveUsed=true;
+reviveProtection=REVIVE_PROTECTION_DURATION;
+save();
+
+for(let i=objects.length-1;i>=0;i--){
+let o=objects[i];
+if(o.group.position.z>-25){
+scene.remove(o.group);
+objects.splice(i,1);
+}
+}
+
+player.position.y=0;
+player.scale.y=1;
+jumpY=0;
+jumpV=0;
+sliding=false;
+slideTimer=0;
+
+hideScreens();
+playing=true;
+paused=false;
+
+$("hud").style.display="flex";
+$("controls").style.display=playerDevice==="mobile"?"flex":"none";
+$("timer").style.display="block";
+$("gameMenuButton").style.display="block";
+$("pauseButton").style.display="block";
+$("powerHud").style.display="block";
+$("missionHud").style.display="block";
+
+$("pauseButton").textContent="⏸ PAUSE";
+$("worldBanner").classList.add("hidden");
+updateCoins();
+updatePowerHud();
+
+sfx("revive");
+toast("❤️ RÉANIMATION RÉUSSIE !");
+}
+
+/* UPDATE */
 function update(dt){
- if(!playing)return;
- runTime+=dt;score+=Math.floor(speed*dt*.04);
- speed=Math.min(1.25,speed+dt*.000004);
+if(!playing||paused)return;
 
- const nextWorld=Math.min(2,Math.floor(runTime/WORLD_DURATION));
- if(nextWorld!==worldIndex)setWorld(nextWorld);
-
- if(worldBannerTimer>0){
-  worldBannerTimer-=dt;
-  if(worldBannerTimer<=0)$("worldBanner").classList.add("hidden");
- }
-
- const elapsed=Math.min(runTime,TOTAL_DURATION);
- const mins=Math.floor(elapsed/60000);
- const secs=Math.floor((elapsed%60000)/1000);
- $("timer").textContent=`⏱️ ${String(mins).padStart(2,"0")}:${String(secs).padStart(2,"0")}`;
-
- if(runTime>=TOTAL_DURATION){finishRun(true);return}
-
- spawnTimer+=dt;
- if(spawnTimer>1050/speed){spawnObject();spawnTimer=0}
- coinTimer+=dt;
- if(coinTimer>1750){spawnCoinPattern();coinTimer=0}
-
- if(jumpY>0||jumpV>0){
-  jumpY+=jumpV*dt/16;jumpV-=.012*dt/16;
-  if(jumpY<0){jumpY=0;jumpV=0}
- }
- if(sliding){slideTimer-=dt;if(slideTimer<=0)sliding=false}
-
- const targetX=[-3,0,3][lane];
- player.position.x+=(targetX-player.position.x)*Math.min(1,dt*.012);
- player.position.y=jumpY;player.scale.y=sliding?.55:1;
- const run=runTime*.018;
-
- if(!sliding){
-  legL.rotation.x=Math.sin(run)*.85;
-  legR.rotation.x=Math.sin(run+Math.PI)*.85;
-  armL.rotation.x=Math.sin(run+Math.PI)*.65;
-  armR.rotation.x=Math.sin(run)*.65;
- }else{
-  legL.rotation.x=-1.1;legR.rotation.x=-1.1;
-  armL.rotation.x=-.5;armR.rotation.x=-.5;
- }
-
- for(const s of sleepers){
-  s.position.z+=speed*dt/16;
-  if(s.position.z>10)s.position.z-=158;
- }
-
- for(let i=objects.length-1;i>=0;i--){
-  const o=objects[i];
-  o.group.position.z+=speed*dt/16;
-  if(o.type==="coin")o.group.rotation.y+=.08;
-
-  if(o.group.position.z>1.8&&!o.passed){
-   o.passed=true;
-   if(Math.abs(player.position.x-o.group.position.x)<1.3){
-    if(o.type==="coin"){
-     collectCoin();scene.remove(o.group);objects.splice(i,1);continue;
-    }else if(o.type==="train"){
-     finishRun(false);return;
-    }else if((o.type==="barrier"||o.type==="crate")&&jumpY<1.15){
-     finishRun(false);return;
-    }else if(o.type==="overhead"&&!sliding){
-     finishRun(false);return;
-    }
-   }
-  }
-  if(o.group.position.z>17){
-   scene.remove(o.group);objects.splice(i,1);
-  }
- }
- $("score").textContent=score;
- $("best").textContent=best;
- $("runCoins").textContent=runCoins;
+if(reviveProtection>0){
+reviveProtection=Math.max(0,reviveProtection-dt);
 }
 
-/* COMMANDES PC */
+runTime+=dt;
+let multiplier=doubleTime>0?2:1;
+score+=Math.floor(speed*dt*.04*multiplier);
+speed=Math.min(1.3,speed+dt*.000004);
+magnetTime=Math.max(0,magnetTime-dt);
+shieldTime=Math.max(0,shieldTime-dt);
+doubleTime=Math.max(0,doubleTime-dt);
+updatePowerHud();
+
+let nextWorld=Math.min(2,Math.floor(runTime/WORLD_DURATION));
+if(nextWorld!==worldIndex)setWorld(nextWorld);
+
+if(worldBannerTimer>0){
+worldBannerTimer-=dt;
+if(worldBannerTimer<=0)$("worldBanner").classList.add("hidden");
+}
+
+let elapsed=Math.min(runTime,TOTAL_DURATION);
+$("timer").textContent="⏱️ "+formatDuration(elapsed);
+if(runTime>=TOTAL_DURATION){finishRun(true);return}
+
+spawnTimer+=dt;
+if(spawnTimer>Math.max(520,1100/speed)){spawnObject();spawnTimer=0}
+coinTimer+=dt;
+if(coinTimer>1650){spawnCoinPattern();coinTimer=0}
+powerTimer+=dt;
+if(powerTimer>11500){if(Math.random()<.75)spawnPower();powerTimer=0}
+
+if(jumpY>0||jumpV>0){
+jumpY+=jumpV*dt/16;jumpV-=.012*dt/16;
+if(jumpY<0){
+jumpY=0;jumpV=0;
+sfx("land");
+}
+}
+if(sliding){slideTimer-=dt;if(slideTimer<=0)sliding=false}
+
+let targetX=[-3,0,3][lane];
+player.position.x+=(targetX-player.position.x)*Math.min(1,dt*.012);
+player.position.y=jumpY;
+player.scale.y=sliding?.55:1;
+
+let run=runTime*.018;
+if(!sliding){
+legL.rotation.x=Math.sin(run)*.85;
+legR.rotation.x=Math.sin(run+Math.PI)*.85;
+armL.rotation.x=Math.sin(run+Math.PI)*.65;
+armR.rotation.x=Math.sin(run)*.65;
+}else{
+legL.rotation.x=-1.1;legR.rotation.x=-1.1;
+armL.rotation.x=-.5;armR.rotation.x=-.5;
+}
+
+if(jumpY===0&&!sliding){
+footstepTimer+=dt;
+if(footstepTimer>=430){
+footstepTimer=0;
+sfx("footstep");
+}
+}else{
+footstepTimer=0;
+}
+
+for(let s of sleepers){
+s.position.z+=speed*dt/16;
+if(s.position.z>10)s.position.z-=198;
+}
+
+for(let i=objects.length-1;i>=0;i--){
+let o=objects[i];
+o.group.position.z+=speed*dt/16;
+
+if(o.type==="coin"||o.type==="magnet"||o.type==="shield"||o.type==="double"){
+o.group.rotation.y+=.07;
+o.group.position.y=1.1+Math.sin(runTime*.006+i)*.12;
+}
+
+let close=Math.abs(player.position.x-o.group.position.x)<1.35;
+
+if(o.type==="coin"&&magnetTime>0&&o.group.position.z>-18&&o.group.position.z<5){
+o.group.position.x+=(player.position.x-o.group.position.x)*.09;
+}
+
+if(o.group.position.z>1.8&&!o.passed){
+o.passed=true;
+if(close){
+if(o.type==="coin"){
+collectCoin();
+burst(o.group.position,worlds[worldIndex].coin,5);
+scene.remove(o.group);objects.splice(i,1);continue;
+}
+if(["magnet","shield","double"].includes(o.type)){
+activatePower(o.type);
+burst(o.group.position,0x55ddff,14);
+scene.remove(o.group);objects.splice(i,1);continue;
+}
+if(["train","barrier","crate","overhead"].includes(o.type)){
+let hit=o.type==="overhead"?!sliding:
+(o.type==="barrier"||o.type==="crate")?jumpY<1.15:true;
+
+if(hit){
+if(reviveProtection>0){
+burst(player.position,0x55ddff,5);
+}else if(shieldTime>0){
+shieldTime=0;
+sfx("shield");
+burst(player.position,0x40ffff,20);
+toast("🛡️ BOUCLIER : COLLISION ÉVITÉE !");
+}else{
+finishRun(false);
+return;
+}
+}
+}
+}
+}
+if(o.group.position.z>17){
+scene.remove(o.group);
+objects.splice(i,1);
+}
+}
+
+updateParticles(dt);
+$("score").textContent=score;
+$("best").textContent=best;
+$("runCoins").textContent=runCoins;
+updateMissionDisplay();
+}
+
+function updateMissionDisplay(){
+$("missionHud").textContent="🎯 PIÈCES TOTALES : "+(missionProgress.coins||0);
+}
+
+/* COMMANDES */
 window.addEventListener("keydown",e=>{
- if(playerDevice!=="pc"||!playing)return;
- const k=e.key.toLowerCase();
- if(["arrowup","arrowdown","arrowleft","arrowright"," "].includes(k))e.preventDefault();
- if(k==="arrowleft"||k==="a")move(-1);
- if(k==="arrowright"||k==="d")move(1);
- if(k==="w"||k==="arrowup"||k===" ")jump();
- if(k==="arrowdown"||k==="s")slide();
+if(playerDevice!=="pc")return;
+let k=e.key.toLowerCase();
+if(["arrowup","arrowdown","arrowleft","arrowright"," "].includes(k))e.preventDefault();
+if(k==="escape"&&playing){togglePause();return}
+if(!playing||paused)return;
+if(k==="arrowleft"||k==="a")move(-1);
+if(k==="arrowright"||k==="d")move(1);
+if(k==="w"||k==="arrowup"||k===" ")jump();
+if(k==="arrowdown"||k==="s")slide();
 });
 
-/* COMMANDES TACTILES */
 let tx=0,ty=0;
 renderer.domElement.addEventListener("touchstart",e=>{
- if(playerDevice!=="mobile"||!playing)return;
- tx=e.changedTouches[0].clientX;ty=e.changedTouches[0].clientY;
+if(playerDevice!=="mobile"||!playing||paused)return;
+tx=e.changedTouches[0].clientX;
+ty=e.changedTouches[0].clientY;
 },{passive:true});
+
 renderer.domElement.addEventListener("touchend",e=>{
- if(playerDevice!=="mobile"||!playing)return;
- const dx=e.changedTouches[0].clientX-tx;
- const dy=e.changedTouches[0].clientY-ty;
- if(Math.abs(dx)>35)move(dx>0?1:-1);
- else if(Math.abs(dy)>35){if(dy<0)jump();else slide()}
+if(playerDevice!=="mobile"||!playing||paused)return;
+let dx=e.changedTouches[0].clientX-tx;
+let dy=e.changedTouches[0].clientY-ty;
+if(Math.abs(dx)>35)move(dx>0?1:-1);
+else if(Math.abs(dy)>35){
+if(dy<0)jump();
+else slide();
+}
 },{passive:true});
 
 /* ANIMATION */
 let last=performance.now();
+
 function animate(now){
- requestAnimationFrame(animate);
- const dt=Math.min(now-last,40);last=now;update(dt);
- camera.position.x+=(player.position.x*.22-camera.position.x)*.06;
- camera.position.y=4.2+jumpY*.12;
- camera.lookAt(player.position.x*.18,1.2,-12);
- renderer.render(scene,camera);
+requestAnimationFrame(animate);
+let dt=Math.min(now-last,40);
+last=now;
+
+update(dt);
+
+let targetX=player.position.x*.22;
+camera.position.x+=(targetX-camera.position.x)*.06;
+camera.position.y+=(4.2+jumpY*.12-camera.position.y)*.08;
+camera.lookAt(player.position.x*.18,1.2,-12);
+
+if(playing&&!paused){
+let shake=shieldTime>0?.025:0;
+camera.position.x+=(Math.random()-.5)*shake;
+}
+
+renderer.render(scene,camera);
 }
 requestAnimationFrame(animate);
 
 window.addEventListener("resize",()=>{
- camera.aspect=innerWidth/innerHeight;
- camera.updateProjectionMatrix();
- renderer.setSize(innerWidth,innerHeight);
+camera.aspect=innerWidth/innerHeight;
+camera.updateProjectionMatrix();
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));
+renderer.setSize(innerWidth,innerHeight);
 });
 
-/* PREMIÈRE CONNEXION */
+/* DÉMARRAGE */
 function showWelcome(){
- hideScreens();
- $("welcome").classList.remove("hidden");
- $("pseudoInput").value="";
- $("pseudoMessage").textContent="Choisis ton pseudo pour commencer.";
+stopReviveCountdown();
+stopWorldCue();
+hideScreens();
+$("welcome").classList.remove("hidden");
+$("pseudoInput").value="";
+$("pseudoMessage").textContent="Choisis ton pseudo pour commencer.";
 }
-updateCoins();updateProfile();applyDeviceMode();
+
+updateCoins();
+updateProfile();
+applyDeviceMode();
+
 if(!playerPseudo)showWelcome();
 else if(!playerDevice)showDeviceChoice();
 else showMenu();
